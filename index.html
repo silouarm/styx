@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>범죄 아카데미의 경찰 | STYX & NEW SEOUL ARCHIVE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #07080d;
+      --bg-panel: #10121b;
+      --accent-crimson: #e11d48;
+      --accent-cyan: #06b6d4;
+      --accent-gold: #f59e0b;
+    }
+    body {
+      background-color: var(--bg-dark);
+      color: #e2e8f0;
+      font-family: 'Noto Sans KR', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Scanlines & Noir Grid */
+    .scanlines {
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.25) 50%
+      );
+      background-size: 100% 4px;
+    }
+    .cyber-grid {
+      background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    /* Interactive Map Pin Pop-out */
+    .map-hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 10;
+    }
+    .map-hotspot:hover, .map-hotspot.active {
+      transform: translate(-50%, -62%) scale(1.18);
+      z-index: 30;
+    }
+    .map-hotspot .pin-badge {
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+    }
+    .map-hotspot:hover .pin-badge, .map-hotspot.active .pin-badge {
+      box-shadow: 0 0 22px rgba(225, 29, 72, 0.85), 0 8px 20px rgba(0, 0, 0, 0.9);
+      border-color: #fda4af;
+    }
+    .map-hotspot.seoul-pin:hover .pin-badge, .map-hotspot.seoul-pin.active .pin-badge {
+      box-shadow: 0 0 22px rgba(6, 182, 212, 0.85), 0 8px 20px rgba(0, 0, 0, 0.9);
+      border-color: #67e8f9;
+    }
+    /* Lupin Glitch Animations */
+    @keyframes glitch-shake {
+      0% { transform: translate(0, 0) skew(0deg); }
+      20% { transform: translate(-4px, 2px) skew(-2deg); }
+      40% { transform: translate(4px, -2px) skew(2deg); }
+      60% { transform: translate(-3px, -1px) skew(1deg); }
+      80% { transform: translate(3px, 2px) skew(-1deg); }
+      100% { transform: translate(0, 0) skew(0deg); }
+    }
+    @keyframes glitch-flicker {
+      0%, 100% { opacity: 1; }
+      45% { opacity: 0.85; }
+      50% { opacity: 0.2; }
+      55% { opacity: 0.95; }
+      75% { opacity: 0.4; }
+    }
+    .glitch-active {
+      animation: glitch-shake 0.16s infinite, glitch-flicker 0.3s infinite;
+    }
+    .lupin-card-glow {
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.25);
+    }
+    .lupin-card-glow:hover {
+      animation: glitch-shake 0.25s infinite;
+      box-shadow: -3px 0 15px rgba(225, 29, 72, 0.6), 3px 0 15px rgba(6, 182, 212, 0.6);
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0b10; }
+    ::-webkit-scrollbar-thumb { background: #272a3a; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #e11d48; }
+    /* Spoiler blur */
+    .spoiler-blur {
+      filter: blur(7px);
+      user-select: none;
+      transition: filter 0.3s ease;
+    }
+    .spoiler-revealed {
+      filter: blur(0);
+      user-select: text;
+    }
+  </style>
+</head>
+<body class="cyber-grid min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-[#07080d]/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchMainTab('home')">
+        <div class="w-9 h-9 rounded bg-gradient-to-br from-rose-600 to-cyan-500 flex items-center justify-center font-black text-white text-sm shadow-lg shadow-rose-900/40">
+          STX
+        </div>
+        <div>
+          <h1 class="font-black text-base sm:text-lg tracking-tight text-white leading-none">범죄 아카데미의 경찰</h1>
+          <p class="text-[11px] font-mono-code text-slate-400 mt-0.5">2100 NEO-SEOUL // UNDERCITY DB</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1 sm:gap-2">
+        <button data-tab="home" onclick="switchMainTab('home')" class="main-tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-rose-600 text-white shadow-lg shadow-rose-600/30">
+          홈
+        </button>
+        <button data-tab="world" onclick="switchMainTab('world')" class="main-tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:bg-white/10">
+          세계관
+        </button>
+        <button data-tab="chars" onclick="switchMainTab('chars')" class="main-tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:bg-white/10">
+          인물
+        </button>
+        <button data-tab="cmds" onclick="switchMainTab('cmds')" class="main-tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:bg-white/10">
+          명령어
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- ==================== 1. HOME TAB ==================== -->
+    <section id="tab-home" class="tab-section space-y-10">
+      <!-- Hero Banner -->
+      <div class="relative rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-br from-[#131522] via-[#0c0d14] to-[#1a0b12] p-6 sm:p-12 shadow-2xl">
+        <div class="absolute inset-0 scanlines opacity-30 pointer-events-none"></div>
+        <div class="relative z-10 max-w-3xl space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-mono-code">
+            <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+            2100년 한국 · 범죄 + 누아르 + 블랙코미디
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-black text-white leading-tight tracking-tight">
+            지상의 <span class="text-cyan-400">감시 도시</span>, 지하 150m <span class="text-rose-500">범죄 아카데미</span>에 잠입하다.
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            AI <strong class="text-white">아르고스</strong>가 모든 시민을 1~5등급으로 통제하는 첨단 메가시티 <strong class="text-cyan-300">신서울</strong>. 그리고 등급 미달자와 버려진 자들이 지하 150m에 세운 30만 인구의 불법 도시 <strong class="text-rose-300">언더시티</strong>.<br/>
+            당신은 NSPD(신서울 경찰청)의 비밀 임무를 받고 언더시티 7구의 범죄 교육기관 <strong class="text-amber-300">스틱스(STYX) 아카데미</strong>에 잠입한 경찰입니다. 들키면 죽음, 낙제하면 늪지대 행—살아남기 위해 누구보다 완벽하게 범죄를 수행해야 합니다.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="switchMainTab('world')" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-cyan-500/20">
+              세계관 & 지도 탐색 →
+            </button>
+            <button onclick="switchMainTab('chars')" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/15 transition">
+              등장인물 32인 프로필
+            </button>
+            <button onclick="switchMainTab('cmds')" class="px-5 py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 font-bold text-sm border border-rose-500/30 transition">
+              플레이 명령어 가이드
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Worlds & Modes -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="rounded-2xl bg-[#10121b] border border-cyan-500/20 p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono-code text-cyan-400">ABOVE GROUND // 12 DISTRICTS</span>
+            <span class="px-2 py-0.5 text-[11px] rounded bg-cyan-500/10 text-cyan-300">생체인증 통제사회</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">신서울 (New Seoul)</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            인구 1,000만의 초첨단 스마트 메가시티. AI 아르고스가 범죄를 예측하고 시민을 1~5등급으로 나눕니다. 화려한 마천루 뒤편에서는 시장 <strong class="text-slate-200">윤세아</strong>의 직속 부대 '팬텀'과 방산기업 '에이펙스', 부패 경찰과 엘리트 권력층의 암투가 벌어집니다.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-[#10121b] border border-rose-500/20 p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono-code text-rose-400">UNDERGROUND -150M // 10 DISTRICTS</span>
+            <span class="px-2 py-0.5 text-[11px] rounded bg-rose-500/10 text-rose-300">아르고스 감시 사각지대</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">언더시티 & 스틱스 아카데미</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            "부자 혐오, 빈민 환영." 자치회(도건우), 백정가(마도준), 란(나연화), 래빗 풋 등 수많은 범죄 세력이 공존하는 지하 150m 도시. 7구 학원가의 <strong class="text-slate-200">스틱스 아카데미</strong>에서는 잠입·정보·기만·기술공작을 가르치며, 매달 28일 합법적 약탈의 밤 <strong class="text-rose-300">'퍼지 나이트'</strong>가 열립니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- Styx Clubs & Play Modes -->
+      <div class="grid lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 rounded-2xl bg-[#10121b] border border-white/10 p-6 space-y-4">
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <span class="w-1.5 h-5 bg-rose-500 rounded-full"></span>
+            스틱스 아카데미 5대 비밀 동아리
+          </h3>
+          <div class="grid sm:grid-cols-2 gap-3 text-sm">
+            <div class="p-3.5 rounded-xl bg-white/5 border border-white/5">
+              <div class="font-bold text-amber-300">로봇을 다시 위대하게 (로다위)</div>
+              <div class="text-xs text-slate-400 mt-1">위장: 로봇 봉사부 / 실체: 폐기 휴머노이드 해방 전선 & 무기 밀매</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/5 border border-white/5">
+              <div class="font-bold text-rose-300">미화부</div>
+              <div class="text-xs text-slate-400 mt-1">위장: 교내 청소 / 실체: 혈흔·시체 인멸('런드리' 하청) & 변장실</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/5 border border-white/5">
+              <div class="font-bold text-cyan-300">방송부 (SBS)</div>
+              <div class="text-xs text-slate-400 mt-1">위장: 교내 언론 / 실체: 전 구역 도청, 흑역사 협박, 언더갤 여론 조작</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/5 border border-white/5">
+              <div class="font-bold text-purple-300">독한 미식가</div>
+              <div class="text-xs text-slate-400 mt-1">위장: 다도·미식부 / 실체: 상류층 식당 무장 습격 & 화약·탄약 취급</div>
+            </div>
+            <div class="sm:col-span-2 p-3.5 rounded-xl bg-white/5 border border-white/5">
+              <div class="font-bold text-emerald-300">우편배달부</div>
+              <div class="text-xs text-slate-400 mt-1">위장: 연애편지 배달 / 실체: 통금 이후 금지 물품·무기·시험지 유통 최대 밀수 카르텔</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#10121b] border border-white/10 p-6 space-y-4">
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <span class="w-1.5 h-5 bg-cyan-500 rounded-full"></span>
+            아카데미 플레이 모드
+          </h3>
+          <div class="space-y-3 text-sm">
+            <div class="p-3.5 rounded-xl bg-cyan-950/30 border border-cyan-500/20">
+              <div class="font-bold text-cyan-300">📚 아카데미 모드 (!아카)</div>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                하은율과 청운학원 소꿉친구 설정. 불독이 유일하게 유저 정체를 아는 상사. 목표: 루팡 찾기 & 4/2 건도제 테러 음모 파헤치기.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-rose-950/30 border border-rose-500/20">
+              <div class="font-bold text-rose-300">🧧 일반 아카데미 모드 (!입학)</div>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                하은율과 소꿉친구 설정 없는 순수 입학 루트. 기본 100CR 소지, 월~목 수업 및 금요일 주간청부를 통해 자유롭게 성장.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-950/30 border border-amber-500/20">
+              <div class="font-bold text-amber-300">🎨 커스텀 모드 (!커스텀)</div>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                유저의 의도와 설정에 따라 NSPD 경찰, 브로커, 타 세력 등 자유로운 시나리오로 진행.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. WORLDVIEW TAB ==================== -->
+    <section id="tab-world" class="tab-section hidden space-y-6">
+      <!-- Sub-tabs -->
+      <div class="flex flex-wrap gap-2 border-b border-white/10 pb-4">
+        <button onclick="switchWorldSub('timeline')" data-wsub="timeline" class="world-sub-btn px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-950">연표</button>
+        <button onclick="switchWorldSub('region')" data-wsub="region" class="world-sub-btn px-4 py-2 rounded-lg text-sm font-bold bg-white/5 text-slate-300 hover:bg-white/10">지역 지도</button>
+        <button onclick="switchWorldSub('religion')" data-wsub="religion" class="world-sub-btn px-4 py-2 rounded-lg text-sm font-bold bg-white/5 text-slate-300 hover:bg-white/10">종교</button>
+        <button onclick="switchWorldSub('economy')" data-wsub="economy" class="world-sub-btn px-4 py-2 rounded-lg text-sm font-bold bg-white/5 text-slate-300 hover:bg-white/10">경제 · 시민등급</button>
+        <button onclick="switchWorldSub('system')" data-wsub="system" class="world-sub-btn px-4 py-2 rounded-lg text-sm font-bold bg-white/5 text-slate-300 hover:bg-white/10">위험도 · 종족 · 일정</button>
+      </div>
+
+      <!-- 2-1. Timeline -->
+      <div id="wsub-timeline" class="world-sub-panel space-y-6">
+        <div class="rounded-2xl bg-[#10121b] border border-white/10 p-6 sm:p-8">
+          <h3 class="text-2xl font-black text-white mb-6">2040 ~ 2100 서울 대격변 연표</h3>
+          <div class="relative border-l-2 border-rose-500/40 ml-3 sm:ml-6 space-y-8 pl-6 sm:pl-8">
+            <div class="relative">
+              <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-slate-800 border-2 border-cyan-400"></span>
+              <div class="text-xs font-mono-code text-cyan-400 font-bold">2040년대</div>
+              <h4 class="text-lg font-bold text-white mt-1">기후 위기와 서울 인구 대폭발</h4>
+              <p class="text-sm text-slate-400 mt-1">기후 위기와 부동산 폭등이 맞물리며 생존권을 찾아 수도권으로 인구가 폭발적으로 팽창했습니다.</p>
+            </div>
+            <div class="relative">
+              <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-slate-800 border-2 border-cyan-400"></span>
+              <div class="text-xs font-mono-code text-cyan-400 font-bold">2050년대</div>
+              <h4 class="text-lg font-bold text-white mt-1">"신서울 프로젝트" 착수</h4>
+              <p class="text-sm text-slate-400 mt-1">지상을 초고층 첨단 스마트시티로 전면 재건하기 시작하며, AI 아르고스 초기 통제 모델이 도입되었습니다.</p>
+            </div>
+            <div class="relative">
+              <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-slate-800 border-2 border-amber-400"></span>
+              <div class="text-xs font-mono-code text-amber-400 font-bold">2060년대</div>
+              <h4 class="text-lg font-bold text-white mt-1">지하 유입의 시작</h4>
+              <p class="text-sm text-slate-400 mt-1">재개발에서 밀려나고 등급제에서 탈락한 빈곤층이 폐쇄된 구 지하철 노선과 거대 하수도로 유입되기 시작했습니다.</p>
+            </div>
+            <div class="relative">
+              <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-slate-800 border-2 border-rose-500"></span>
+              <div class="text-xs font-mono-code text-rose-400 font-bold">2070년대</div>
+              <h4 class="text-lg font-bold text-white mt-1">"언더 시티"의 탄생</h4>
+              <p class="text-sm text-slate-400 mt-1">지하 거주민이 급증하며 10개 구역에 걸친 자생적 공동체가 형성되었고, 지상과 단절된 '언더 시티'가 탄생했습니다.</p>
+            </div>
+            <div class="relative">
+              <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-slate-800 border-2 border-rose-500"></span>
+              <div class="text-xs font-mono-code text-rose-400 font-bold">2080년대</div>
+              <h4 class="text-lg font-bold text-white mt-1">지하 질서 및 스틱스 아카데미 설립</h4>
+              <p class="text-sm text-slate-400 mt-1">언더시티 규모가 확대되며 자체 경제(크레딧 칩), 치안(자경단), 교육기관(범죄 아카데미 '스틱스')을 구축했습니다.</p>
+            </div>
+            <div class="relative">
+              <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-rose-500 shadow-[0_0_12px_#e11d48]"></span>
+              <div class="text-xs font-mono-code text-rose-400 font-bold">2100년 (현재)</div>
+              <h4 class="text-lg font-bold text-white mt-1">고조되는 두 도시의 긴장</h4>
+              <p class="text-sm text-slate-300 mt-1">지상 신서울은 1,000만 인구의 초첨단 감시 도시, 지하 언더시티는 30만 인구의 불법 도시로 대립 중입니다. 4월 2일 건도제를 앞두고 거대한 폭풍이 다가오고 있습니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-2. Regions (Interactive Maps) -->
+      <div id="wsub-region" class="world-sub-panel hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex gap-2">
+            <button onclick="switchMapMode('undercity')" id="btn-map-under" class="px-4 py-2 rounded-xl font-bold text-sm bg-rose-600 text-white shadow-lg shadow-rose-600/30 transition">
+              언더시티 지도 (지하 150m · 10개 구)
+            </button>
+            <button onclick="switchMapMode('seoul')" id="btn-map-seoul" class="px-4 py-2 rounded-xl font-bold text-sm bg-white/10 text-slate-300 hover:bg-white/20 transition">
+              신서울 지도 (지상 · 12개 구)
+            </button>
+          </div>
+          <p class="text-xs text-slate-400">💡 지도 위 구역에 마우스를 올리면 튀어나오며, 클릭 시 상세 정보를 열람할 수 있습니다.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <!-- Interactive Map Canvas -->
+          <div class="lg:col-span-7 rounded-2xl bg-[#0d0f17] border border-white/10 p-3 relative overflow-hidden">
+            <div id="map-viewport" class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-black flex items-center justify-center">
+              <img id="map-image" src="https://itimg.kr/2094/bg/umap.webp" referrerpolicy="no-referrer" alt="지역 지도" class="w-full h-full object-contain opacity-90 transition duration-300" />
+              <div id="map-hotspots-layer" class="absolute inset-0"></div>
+            </div>
+            <!-- Quick District Buttons synced with Map -->
+            <div id="district-pills" class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-white/10"></div>
+          </div>
+
+          <!-- District Detail Card -->
+          <div id="district-detail-panel" class="lg:col-span-5 rounded-2xl bg-[#10121b] border border-white/10 p-6 space-y-4 min-h-[380px]">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-3. Religion -->
+      <div id="wsub-religion" class="world-sub-panel hidden grid md:grid-cols-2 gap-6">
+        <div class="rounded-2xl bg-[#10121b] border border-cyan-500/30 p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono-code text-cyan-400">NEW SEOUL OFFICIAL</span>
+            <span class="px-2.5 py-0.5 text-xs rounded-full bg-cyan-500/15 text-cyan-300">관제 종교</span>
+          </div>
+          <h3 class="text-2xl font-black text-white">아르고스교</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            신서울 정부 수립과 동시에 창설된 기술 신앙. 도시 통제 AI <strong class="text-cyan-300">'아르고스'</strong>를 전지전능한 신으로 추앙하며, 알고리즘에 의한 완벽한 감시와 등급 질서를 절대시합니다.
+          </p>
+          <div class="p-4 rounded-xl bg-black/40 border border-white/5 space-y-2 text-xs text-slate-300">
+            <div><strong class="text-cyan-400">핵심 교리:</strong> 감시, 질서, 기술, 알고리즘의 무오류성</div>
+            <div><strong class="text-cyan-400">거점 시설:</strong> 성동 아르고스 재단 / 서초 교회 '세인트아르고스'</div>
+            <div><strong class="text-rose-400">실체:</strong> 시민들의 자유 의지를 억압하고 등급 차별을 정당화하는 정부의 통제 도구</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#10121b] border border-amber-500/30 p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono-code text-amber-400">UNDERCITY UNDERGROUND</span>
+            <span class="px-2.5 py-0.5 text-xs rounded-full bg-amber-500/15 text-amber-300">비공인 민간 신앙</span>
+          </div>
+          <h3 class="text-2xl font-black text-white">루팡교</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            언더시티 하층민들 사이에 깊이 뿌리내린 민간 신앙. 스틱스의 설립자이자 전설의 괴도 <strong class="text-amber-300">'루팡'</strong>을 억압으로부터 자신들을 해방시킬 메시아로 추앙합니다. 루팡 실종 이후 세력이 급성장했습니다.
+          </p>
+          <div class="p-4 rounded-xl bg-black/40 border border-white/5 space-y-2 text-xs text-slate-300">
+            <div><strong class="text-amber-400">핵심 교리:</strong> 반질서, "절도는 신성한 노동이다", 메시아 루팡의 재림</div>
+            <div><strong class="text-amber-400">성지/상징:</strong> 7구 스틱스 일대 / 까마귀와 실크 모자, 까치 은화</div>
+            <div><strong class="text-slate-400">특징:</strong> 스틱스 학칙상 루팡 언급은 터부시되나, 5/15 스승의 날 등엔 신도들이 몰려와 기괴한 찬송가를 부름</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-4. Economy & Citizen Grades -->
+      <div id="wsub-economy" class="world-sub-panel hidden space-y-6">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="rounded-2xl bg-[#10121b] border border-white/10 p-6 space-y-3">
+            <h4 class="font-bold text-amber-400 text-lg">화폐 & 결제 시스템</h4>
+            <ul class="text-sm text-slate-300 space-y-2">
+              <li>• <strong class="text-white">화폐 단위:</strong> 크레딧(CR) — <span class="text-amber-300">1 CR ≈ 1,000원</span></li>
+              <li>• <strong class="text-cyan-300">신서울:</strong> 100% 생체인증 전자결제</li>
+              <li>• <strong class="text-rose-300">언더시티:</strong> 무기명 '크레딧 칩'(현금성) 또는 암호화폐</li>
+              <li>• <strong class="text-white">환전:</strong> 3구 '블랙뱅크' 등에서 수수료 15~30% 공제 후 환전</li>
+              <li>• <strong class="text-white">중고거래:</strong> 암시장 플랫폼 <strong class="text-rose-400">단검마켓</strong></li>
+            </ul>
+          </div>
+          <div class="rounded-2xl bg-[#10121b] border border-white/10 p-6 space-y-3">
+            <h4 class="font-bold text-cyan-400 text-lg">에너지 & 보급</h4>
+            <ul class="text-sm text-slate-300 space-y-2">
+              <li>• <strong class="text-white">전력:</strong> 언더시티 자체 발전소 無 ➔ 서울 고압선 태핑(도전)</li>
+              <li>• <strong class="text-white">위험:</strong> 전력 차단 시 즉각 대정전 및 대규모 폭동 발생</li>
+              <li>• <strong class="text-white">생필품:</strong> 영등포 물류허브~1구 게이트 경유 밀수 반입</li>
+              <li>• <strong class="text-white">주식:</strong> 밀수품 + 합성 배양육 (진짜 고기·채소는 고가 사치품)</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl bg-[#10121b] border border-white/10 p-6 space-y-3">
+            <h4 class="font-bold text-rose-400 text-lg">지하 교통 (순환 트램)</h4>
+            <ul class="text-sm text-slate-300 space-y-2">
+              <li>• <strong class="text-white">노선:</strong> 언더시티 1~9구 순환 (구간 8~15분)</li>
+              <li>• <strong class="text-white">운행:</strong> 04:00~25:00 / 요금 1 CR</li>
+              <li>• <strong class="text-white">특징:</strong> 시속 30km. 생체인식 태그로 탑승 기록 저장 (사실상 감시 목적)</li>
+              <li>• <strong class="text-white">성수 심야차:</strong> 23:50 성수역 차고지 단 1회 운행 (지상-지하 유일 관문)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- 물가 & 보수 -->
+          <div class="rounded-2xl bg-[#10121b] border border-white/10 p-6 space-y-4">
+            <h4 class="font-bold text-white text-lg">물가 및 의뢰 보수 (CR)</h4>
+            <div class="space-y-2 text-xs sm:text-sm">
+              <div class="flex justify-between p-2.5 rounded bg-white/5"><span class="text-slate-300">합성 영양바, 편의점 스낵</span><span class="font-mono-code text-amber-300">1 ~ 5 CR</span></div>
+              <div class="flex justify-between p-2.5 rounded bg-white/5"><span class="text-slate-300">일반식당 1끼, 여관 1박, 일용직 시급</span><span class="font-mono-code text-amber-300">10 ~ 30 CR</span></div>
+              <div class="flex justify-between p-2.5 rounded bg-white/5"><span class="text-slate-300">싸구려 장비 (락픽, 케이블타이, 연막탄)</span><span class="font-mono-code text-amber-300">20 ~ 100 CR</span></div>
+              <div class="flex justify-between p-2.5 rounded bg-white/5"><span class="text-slate-300">진짜 고기·채소, 고급술, 단칸방 월세</span><span class="font-mono-code text-amber-300">100 ~ 300 CR</span></div>
+              <div class="flex justify-between p-2.5 rounded bg-white/5"><span class="text-slate-300">실전 장비 (권총, 소음기, 방검조끼, 각성제)</span><span class="font-mono-code text-amber-300">300 ~ 1,500 CR</span></div>
+              <div class="flex justify-between p-2.5 rounded bg-white/5"><span class="text-slate-300">전문 장비 (군용 무기, 사이버웨어 시술)</span><span class="font-mono-code text-amber-300">3,000 ~ 10,000 CR</span></div>
+            </div>
+            <div class="pt-2 border-t border-white/10 flex flex-wrap gap-2 text-xs font-mono-code">
+              <span class="px-2 py-1 rounded bg-slate-800 text-slate-300">D급: 50~200</span>
+              <span class="px-2 py-1 rounded bg-emerald-950 text-emerald-300">C급: 200~1천</span>
+              <span class="px-2 py-1 rounded bg-cyan-950 text-cyan-300">B급: 1천~1만</span>
+              <span class="px-2 py-1 rounded bg-rose-950 text-rose-300">A급: 1만~10만</span>
+              <span class="px-2 py-1 rounded bg-amber-950 text-amber-300">S급: 10만+</span>
+            </div>
+          </div>
+
+          <!-- 시민 등급 -->
+          <div class="rounded-2xl bg-[#10121b] border border-white/10 p-6 space-y-4">
+            <h4 class="font-bold text-white text-lg">신서울 시민 등급제</h4>
+            <div class="space-y-2.5 text-sm">
+              <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex justify-between items-center">
+                <div><strong class="text-amber-300">1등급 · 금성 시민</strong><div class="text-xs text-slate-400">상위 5%. 기업 임원·정치인·고위 공무원</div></div>
+                <span class="text-xs font-mono-code text-amber-200">전 구역 자유</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-300/10 border border-slate-300/20 flex justify-between items-center">
+                <div><strong class="text-slate-200">2등급 · 은성 시민</strong><div class="text-xs text-slate-400">상위 20%. 전문직·고소득자</div></div>
+                <span class="text-xs font-mono-code text-slate-300">1~11구</span>
+              </div>
+              <div class="p-3 rounded-xl bg-orange-900/20 border border-orange-500/20 flex justify-between items-center">
+                <div><strong class="text-orange-300">3등급 · 동성 시민</strong><div class="text-xs text-slate-400">대부분의 일반 시민</div></div>
+                <span class="text-xs font-mono-code text-orange-200">5~12구 (1~4구 제한)</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-800/60 border border-white/10 flex justify-between items-center">
+                <div><strong class="text-slate-300">4등급 · 철성 시민</strong><div class="text-xs text-slate-400">저소득 노동자층</div></div>
+                <span class="text-xs font-mono-code text-slate-400">7~10구 한정</span>
+              </div>
+              <div class="p-3 rounded-xl bg-rose-950/40 border border-rose-500/30 flex justify-between items-center">
+                <div><strong class="text-rose-400">5등급 · 무등급</strong><div class="text-xs text-slate-400">시스템 미등록 · 지하 강제 추방자</div></div>
+                <span class="text-xs font-mono-code text-rose-300">언더시티</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-5. System (Threat, Species, Schedule) -->
+      <div id="wsub-system" class="world-sub-panel hidden space-y-6">
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="rounded-2xl bg-[#10121b] border border-white/10 p-6 space-y-3">
+            <h4 class="font-bold text-white text-lg">위험도 등급 (D ~ SS)</h4>
+            <div class="space-y-2 text-sm">
+              <div class="flex gap-3 items-center"><span class="w-10 text-center font-mono-code font-bold py-0.5 rounded bg-slate-700 text-slate-200">D</span><span class="text-slate-300">비전투원, 단순 노동자, 신체 미개조자</span></div>
+              <div class="flex gap-3 items-center"><span class="w-10 text-center font-mono-code font-bold py-0.5 rounded bg-emerald-900 text-emerald-300">C</span><span class="text-slate-300">냉병기 및 기초 총기 능숙</span></div>
+              <div class="flex gap-3 items-center"><span class="w-10 text-center font-mono-code font-bold py-0.5 rounded bg-cyan-900 text-cyan-300">B</span><span class="text-slate-300">다수 상대 가능, 사이버웨어 기초 무장</span></div>
+              <div class="flex gap-3 items-center"><span class="w-10 text-center font-mono-code font-bold py-0.5 rounded bg-purple-900 text-purple-300">A</span><span class="text-slate-300">중화기 대응 및 단독 생존 가능</span></div>
+              <div class="flex gap-3 items-center"><span class="w-10 text-center font-mono-code font-bold py-0.5 rounded bg-rose-900 text-rose-300">S</span><span class="text-slate-300">인간 초월, 정규군 1개 부대 전멸 가능</span></div>
+              <div class="flex gap-3 items-center"><span class="w-10 text-center font-mono-code font-bold py-0.5 rounded bg-amber-600 text-white">SS</span><span class="text-amber-200 font-semibold">도시 전체를 뒤흔드는 규격 외 존재</span></div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-[#10121b] border border-white/10 p-6 space-y-3">
+            <h4 class="font-bold text-white text-lg">4대 종족</h4>
+            <div class="space-y-3 text-sm">
+              <div class="p-3 rounded-xl bg-white/5"><strong class="text-white">🧑 인간:</strong> 신체적 특성은 평범하나 잠재력과 정신적 고점이 가장 높음.</div>
+              <div class="p-3 rounded-xl bg-white/5"><strong class="text-cyan-300">🦾 강화인간:</strong> 신체 사이버화. 압도적 무력을 지녔으나 정신 공격 취약 및 수술 부작용(약물·과열 등) 보유.</div>
+              <div class="p-3 rounded-xl bg-white/5"><strong class="text-purple-300">🧬 뮤턴트:</strong> 물리법칙 초월 이능력자(인구 0.01% 극소수). 신체 변이가 나타나며 수명이 짧음.</div>
+              <div class="p-3 rounded-xl bg-white/5"><strong class="text-amber-300">🤖 휴머노이드:</strong> 인간형 기계. 정밀한 연산과 내구성을 지녔으나 해킹 및 EMP에 취약.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#10121b] border border-white/10 p-6">
+          <h4 class="font-bold text-white text-lg mb-4">연간 공용 & 스틱스 학사 일정</h4>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+            <div class="p-2.5 rounded bg-white/5"><span class="font-mono-code text-cyan-400">01/15</span> <strong>대점검의 날</strong> — 아르고스 업데이트 & 감시 공백</div>
+            <div class="p-2.5 rounded bg-white/5"><span class="font-mono-code text-cyan-400">02/14</span> <strong>환락제</strong> — 쾌락 축제 및 정보 경매</div>
+            <div class="p-2.5 rounded bg-rose-500/10 border border-rose-500/20"><span class="font-mono-code text-rose-400">03/02</span> <strong>입학식 & 수강신청</strong> (6층 옥상)</div>
+            <div class="p-2.5 rounded bg-rose-500/10 border border-rose-500/20"><span class="font-mono-code text-rose-400">03/03</span> <strong>신입 신고식</strong> (사탕 뺏기/편의점)</div>
+            <div class="p-2.5 rounded bg-rose-500/10 border border-rose-500/20"><span class="font-mono-code text-rose-400">03/07</span> <strong>동아리 박람회</strong> (본관 1층 로비)</div>
+            <div class="p-2.5 rounded bg-rose-500/10 border border-rose-500/20"><span class="font-mono-code text-rose-400">03/15</span> <strong>공장견학</strong> (무기/냉동창고 실습)</div>
+            <div class="p-2.5 rounded bg-amber-500/15 border border-amber-500/30"><span class="font-mono-code text-amber-300">04/02</span> <strong>건도제</strong> — ★핵심 테러 음모 예정일</div>
+            <div class="p-2.5 rounded bg-rose-500/10 border border-rose-500/20"><span class="font-mono-code text-rose-400">04/04</span> <strong>해킹 대회</strong> (9구 전선숲 합동)</div>
+            <div class="p-2.5 rounded bg-white/5"><span class="font-mono-code text-cyan-400">05/05</span> <strong>래빗 데이</strong> — 래빗 풋 휴전 및 습격일</div>
+            <div class="p-2.5 rounded bg-rose-500/10 border border-rose-500/20"><span class="font-mono-code text-rose-400">05/08</span> <strong>늪지대 탐사</strong> (10구 블랙드레인)</div>
+            <div class="p-2.5 rounded bg-rose-500/10 border border-rose-500/20"><span class="font-mono-code text-rose-400">05/15</span> <strong>루팡(스승)의 날</strong> (교수 방 털기)</div>
+            <div class="p-2.5 rounded bg-rose-500/10 border border-rose-500/20"><span class="font-mono-code text-rose-400">06/06</span> <strong>카지노 축제</strong> (2층 카지노 확장장)</div>
+            <div class="p-2.5 rounded bg-white/5"><span class="font-mono-code text-cyan-400">08/31</span> <strong>제로 데이</strong> — 전산망 해킹 게릴라전</div>
+            <div class="p-2.5 rounded bg-rose-500/10 border border-rose-500/20"><span class="font-mono-code text-rose-400">09/09</span> <strong>취업 박람회</strong> (세력 스카우트)</div>
+            <div class="p-2.5 rounded bg-white/5"><span class="font-mono-code text-cyan-400">09/15</span> <strong>수확제</strong> — 대규모 밀수 및 투기장</div>
+            <div class="p-2.5 rounded bg-rose-500/10 border border-rose-500/20"><span class="font-mono-code text-rose-400">10/10</span> <strong>장물 경매</strong> (3구 시장가 암시장)</div>
+            <div class="p-2.5 rounded bg-rose-500/10 border border-rose-500/20"><span class="font-mono-code text-rose-400">10/20</span> <strong>철골촌 봉사활동</strong> (4구 아르센/메디제로)</div>
+            <div class="p-2.5 rounded bg-white/5"><span class="font-mono-code text-cyan-400">10/31</span> <strong>괴도의 밤</strong> — 가면 모방범죄 급증</div>
+            <div class="p-2.5 rounded bg-rose-500/10 border border-rose-500/20"><span class="font-mono-code text-rose-400">11/11</span> <strong>파수의 날 & 리버티 만찬</strong></div>
+            <div class="p-2.5 rounded bg-rose-500/10 border border-rose-500/20"><span class="font-mono-code text-rose-400">11/20</span> <strong>백정의 밤</strong> (6구 블러드케이지)</div>
+            <div class="p-2.5 rounded bg-white/5"><span class="font-mono-code text-cyan-400">12/24</span> <strong>다크 이브</strong> — 빚·수배 세탁 야시장</div>
+            <div class="p-2.5 rounded bg-white/5"><span class="font-mono-code text-cyan-400">12/31</span> <strong>연말청소</strong> — 대규모 추방 및 숙청</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. CHARACTERS TAB ==================== -->
+    <section id="tab-chars" class="tab-section hidden space-y-6">
+      <!-- Filter & Search -->
+      <div class="rounded-2xl bg-[#10121b] border border-white/10 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row gap-3 justify-between">
+          <div class="relative flex-1 max-w-md">
+            <input id="char-search" type="text" oninput="renderCharacters()" placeholder="이름, 코드(a1), 능력, 키워드 검색..." class="w-full bg-black/50 border border-white/15 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-rose-500 transition" />
+            <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <div class="text-xs text-slate-400 flex items-center gap-2">
+            <span class="px-2 py-1 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">⚠️ 중요 비밀은 블러(스포일러 방지) 처리되어 있습니다</span>
+          </div>
+        </div>
+
+        <div id="faction-filters" class="flex flex-wrap gap-2">
+          <button onclick="setFactionFilter('all')" data-fac="all" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white">전체 (32)</button>
+          <button onclick="setFactionFilter('1학년')" data-fac="1학년" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10">스틱스 1학년</button>
+          <button onclick="setFactionFilter('2학년')" data-fac="2학년" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10">스틱스 2학년</button>
+          <button onclick="setFactionFilter('3학년')" data-fac="3학년" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10">스틱스 3학년</button>
+          <button onclick="setFactionFilter('교수진')" data-fac="교수진" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10">스틱스 교수진</button>
+          <button onclick="setFactionFilter('언더시티')" data-fac="언더시티" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10">언더시티 세력</button>
+          <button onclick="setFactionFilter('NSPD')" data-fac="NSPD" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10">NSPD (경찰)</button>
+          <button onclick="setFactionFilter('시청')" data-fac="시청" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10">시청 · 팬텀</button>
+        </div>
+      </div>
+
+      <!-- Character Grid -->
+      <div id="char-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
+    </section>
+
+    <!-- ==================== 4. COMMANDS TAB ==================== -->
+    <section id="tab-cmds" class="tab-section hidden space-y-6">
+      <div class="rounded-2xl bg-[#10121b] border border-white/10 p-6 space-y-2">
+        <h3 class="text-2xl font-black text-white">시스템 & 에셋 호출 명령어</h3>
+        <p class="text-sm text-slate-400">대화 중 아래 명령어나 키워드를 입력하면 특수 UI(단검마켓, 언더갤, 다크웹 의뢰판, 전술 미션창 등)가 출력됩니다. 복사 버튼을 눌러 바로 사용해 보세요.</p>
+      </div>
+
+      <div id="commands-grid" class="grid md:grid-cols-2 gap-5"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== CHARACTER DETAIL MODAL ==================== -->
+  <div id="char-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-2 sm:p-6">
+    <div class="relative w-full max-w-5xl max-h-[92vh] bg-[#0f111a] border border-white/15 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <!-- Modal Top Bar with Prev/Next -->
+      <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 bg-[#090a0f] border-b border-white/10">
+        <div class="flex items-center gap-2">
+          <button onclick="navigateChar(-1)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs font-bold text-slate-200 border border-white/10 transition flex items-center gap-1">
+            ◀ 이전
+          </button>
+          <button onclick="navigateChar(1)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs font-bold text-slate-200 border border-white/10 transition flex items-center gap-1">
+            다음 ▶
+          </button>
+          <span id="modal-counter" class="text-xs font-mono-code text-slate-500 ml-2">1 / 32</span>
+        </div>
+        <button onclick="closeCharModal()" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-rose-600 text-slate-300 hover:text-white flex items-center justify-center font-bold transition">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div id="modal-body" class="flex-1 overflow-y-auto p-4 sm:p-6 grid lg:grid-cols-12 gap-6">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LUPIN HACK GLITCH OVERLAY ==================== -->
+  <div id="hack-overlay" class="fixed inset-0 z-[60] hidden flex-col items-center justify-center bg-black/95 text-center p-6 select-none">
+    <div class="absolute inset-0 scanlines opacity-60"></div>
+    <div class="relative z-10 max-w-lg w-full border-2 border-rose-500 bg-black/90 p-6 rounded-xl shadow-[0_0_50px_rgba(225,29,72,0.6)] glitch-active space-y-4">
+      <div class="text-rose-500 font-mono-code font-black text-xl tracking-widest animate-pulse">
+        ⚠ SYSTEM INTRUSION DETECTED ⚠
+      </div>
+      <div id="hack-log" class="text-left font-mono-code text-xs sm:text-sm text-emerald-400 space-y-1 bg-black p-3 rounded border border-emerald-500/30 min-h-[110px]"></div>
+      <div class="text-[11px] font-mono-code text-amber-400">
+        BYPASSING STYX CLASSIFIED ARCHIVE: [FILE_P0 // LUPIN]
+      </div>
+    </div>
+  </div>
+
+  <!-- Copy Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[70] hidden px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm shadow-xl">
+    클립보드에 복사되었습니다!
+  </div>
+
+  <script>
+    // ================= 1. DATA: REGIONS =================
+    const UNDERCITY_DISTRICTS = [
+      { id: 'u1', num: '1구', name: '1구 · 게이트', x: 24, y: 18, type: '관문 · 검문',
+        desc: '어둡고 습한 지하 터널이자 지상(성수역 차고지)으로 향하는 유일한 공식 관문. 열차가 도착하는 시각마다 밀입국자와 브로커로 북적인다.',
+        facilities: ['검문소', '여관 \'막차\'', '파수 제1초소', '추방자 인계소 \'나락역\''],
+        note: '서울 침투 및 밀항 창구. 폐신호소에서 신서울 통신이 유일하게 잡힌다.' },
+      { id: 'u2', num: '2구', name: '2구 · 네온가', x: 50, y: 18, type: '유흥 · 향락',
+        desc: '퇴폐적인 네온 조명과 음악, 마약이 흐르는 밤의 도시. 신서울 고위층 스폰서들이 은밀히 내려와 욕망을 푸는 해방구다.',
+        facilities: ['카지노·향락가 \'란(蘭)\'', 'VIP 바', '암약국'],
+        note: '나연화의 본거지. 지상의 고위직 비밀과 비자금이 모인다.' },
+      { id: 'u3', num: '3구', name: '3구 · 시장가', x: 76, y: 18, type: '암시장 · 정보',
+        desc: '좁은 골목마다 노점과 장물이 빽빽한 상업 지구. 사기와 절도가 빈발하며 크레딧만 있으면 구하지 못할 것이 없다.',
+        facilities: ['무기암시장', '흥신소 \'대길\'', '청소부 \'런드리\'', '환전소 \'블랙뱅크\''],
+        note: '범죄 청부 발주처이자 단검마켓의 오프라인 본산.' },
+      { id: 'u4', num: '4구', name: '4구 · 철골촌', x: 24, y: 44, type: '주거 · 빈민',
+        desc: '녹슨 컨테이너를 다층으로 적재해 만든 빈민촌. 추방자들과 고아들이 모여 살며 소매치기가 일상적이다.',
+        facilities: ['성당 \'아르센\'', '무허가 진료소 \'메디-제로\''],
+        note: '그레이스, 백도아 등의 출신지. 고아와 소매치기 밀집 구역.' },
+      { id: 'u5', num: '5구', name: '5구 · 자치회', x: 50, y: 44, type: '행정 · 권력',
+        desc: '언더시티에서 유일하게 대리석 바닥과 정돈된 질서를 유지하는 구역. 주민들은 "여기선 침도 함부로 못 뱉는다"고 말한다.',
+        facilities: ['자치회 본청 \'리버티\'', '자경단 파수 본부', '플랜트 \'에어-돔\''],
+        note: '도건우 집무실 위치. 구역 내 청부 수행 절대 금지.' },
+      { id: 'u6', num: '6구', name: '6구 · 도살장', x: 76, y: 44, type: '폭력 · 마약',
+        desc: '비린 피 냄새와 쇠 갈리는 소리가 진동하는 무법지대. 마도준의 허가 없이는 외부인이 발을 들일 수조차 없다.',
+        facilities: ['격투장 \'블러드케이지\'', '불법 개조소', '냉동창고'],
+        note: '백정가 본진. 비윤리적 사이버웨어 시술과 인신매매 소문이 끊이지 않는다.' },
+      { id: 'u7', num: '7구', name: '7구 · 학원가', x: 24, y: 70, type: '대학 · 유원지',
+        desc: '학생들의 활기와 살벌한 범죄 규율이 공존하는 구역. 자치회와의 동맹으로 치안이 비교적 보장된다.',
+        facilities: ['스틱스(STYX) 본관', '상점가 \'루브릿지\'', '폐놀이공원 \'래빗랜드\''],
+        note: '범죄 아카데미와 가출팸 래빗 풋의 영역이 맞닿아 있다.' },
+      { id: 'u8', num: '8구', name: '8구 · 공장지대', x: 50, y: 70, type: '제조 · 공작',
+        desc: '24시간 프레스 쇳소리, 용접 불꽃, 붉은 매연이 자욱한 구역. 언더시티의 모든 엔지니어와 무기상이 집결한다.',
+        facilities: ['무기공장 \'러스트\'', '사제폭약 공방', '고철 성당'],
+        note: '지상 에이펙스 불량·밀수 부품이 암시장으로 흘러드는 물리적 관문.' },
+      { id: 'u9', num: '9구', name: '9구 · 전선숲', x: 76, y: 70, type: '전파 · 언론',
+        desc: '거대 서버와 엉킨 전선 더미, 냉각팬 굉음이 울리는 디지털 정글. 언더시티의 전산망과 해적방송이 이곳에서 나온다.',
+        facilities: ['해커길드 \'포맷\'', '렉카연합 송신타워 \'렉카타워\''],
+        note: '마코토 방송국, 글리치와 포맷 해커들의 아지트. 불법 도청의 중심.' },
+      { id: 'u10', num: '10구', name: '10구 · 늪지대', x: 50, y: 90, type: '최하층 · 위험',
+        desc: '지상의 모든 산업 폐기물과 오수가 쏟아지는 최하층 미탐사 구역. 악취와 독가스 속에 흉폭한 변이체들이 서식한다.',
+        facilities: ['폐기물 방류구 \'블랙드레인\'', '탈주 은거지 \'하이브\''],
+        note: '스틱스 하위권 학생들의 \'특별교육\' 유배지이자 버려진 자들의 소굴.' }
+    ];
+
+    const SEOUL_DISTRICTS = [
+      { id: 's1', num: '종로', name: '종로구', x: 47, y: 36, type: '행정 · 정치 (최상)',
+        desc: '최고 보안 등급과 최상위 감시 밀도를 자랑하는 권력의 정점. 허가되지 않은 하층민의 접근 자체가 차단된다.',
+        facilities: ['관저 \'천궁\'', '시청', '신서울 정부청사', '등급심사청·추방국'],
+        note: '시장 윤세아의 본거지. 팬텀 부대가 24시간 수호한다.' },
+      { id: 's2', num: '중구', name: '중구', x: 51, y: 46, type: '관광 · 외교 (상)',
+        desc: '화려한 네온 야경과 외국인·외교관이 밀집한 지구. 치외법권 구역이 다수 존재해 아르고스의 눈이 살짝 비켜간다.',
+        facilities: ['특급호텔 \'노아팰리스\'', '외국 대사관가'],
+        note: '각국 스파이와 지상-지하 비밀 브로커들의 접선 장소.' },
+      { id: 's3', num: '용산', name: '용산구', x: 47, y: 56, type: '군사 · 치안 (상)',
+        desc: '중장갑 순찰차가 상시 대기하는 군사화 구역. 신서울 치안의 총본산이지만 내부의 부패와 실적 압박도 극심하다.',
+        facilities: ['NSPD 본청 \'아이언월\'', '방위사령부'],
+        note: '불독, 아이린, 주보리가 속한 특수수사과 관할.' },
+      { id: 's4', num: '마포', name: '마포구', x: 32, y: 48, type: '문화 · 미디어 (중)',
+        desc: '네온사인과 연예계 유동 인구가 과밀한 미디어 중심지. 화려한 스포트라이트 뒤로 마약과 스캔들 정보 유출이 잦다.',
+        facilities: ['메가클럽 \'프리즘\'', '\'VOS\' 방송국', '\'하이원\' 엔터'],
+        note: '유하진의 전 활동 무대이자 언더시티 마약이 유입되는 접점.' },
+      { id: 's5', num: '성동', name: '성동구', x: 64, y: 48, type: '기술 · 제조 (중)',
+        desc: '기계 구동음과 고밀도 보안 방화벽이 집중된 첨단 기술 구역. 해커들이 가장 빈번하게 노리는 타깃이다.',
+        facilities: ['AI공장 \'오토마타\'', '아르고스 재단', '성수역 지하 유령 승강장'],
+        note: '매일 23:50 언더시티로 내려가는 유일한 심야 열차의 출발지.' },
+      { id: 's6', num: '노원', name: '노원구', x: 70, y: 20, type: '서민 주거 (하)',
+        desc: '끝없는 낡은 아파트 숲과 노후화된 인프라로 감시 사각지대가 많은 외곽 주거 구역.',
+        facilities: ['서민병원 \'아르고스메디컬\''],
+        note: '신분을 세탁하려는 반체제 인사와 탈주자들의 지상 은신처.' },
+      { id: 's7', num: '영등포', name: '영등포구', x: 32, y: 61, type: '상업 · 유통 (중)',
+        desc: '거대 물류 컨베이어가 돌아가고 잡상인과 도둑이 들끓는 상업의 요충지.',
+        facilities: ['초대형쇼핑몰 \'바벨몰\'', '영등포 복합물류허브'],
+        note: '언더시티로 흘러 들어가는 모든 밀수품과 식자재의 실질적 발원지.' },
+      { id: 's8', num: '구로', name: '구로구', x: 20, y: 71, type: '공업 · 노동자 (하)',
+        desc: '기름과 매연 냄새가 진동하는 에이펙스 노동자 밀집 빈곤가. 가혹한 처우로 파업과 진압 시위가 잦다.',
+        facilities: ['에이펙스 구로공장', '노동자 기숙사'],
+        note: '퓨즈의 출신지. 불량 처리되거나 빼돌린 군용 부품이 8구 러스트로 유출.' },
+      { id: 's9', num: '관악', name: '관악구', x: 40, y: 78, type: '빈곤 · 사각지대 (최하)',
+        desc: '붕괴 위험이 있는 노후 건물들이 모인 무허가 슬럼. 아르고스 감시망이 완전히 단절된 지상의 구멍이다.',
+        facilities: ['관악 무허가 슬럼', '비공식 지하 폐갱도'],
+        note: '심야차 검문을 피해 언더시티로 오가는 비공식 개구멍 통로.' },
+      { id: 's10', num: '서초', name: '서초구', x: 56, y: 74, type: '사법 · 교육 (상)',
+        desc: '위선적인 엘리트주의가 지배하는 구역. 아르고스교의 전도와 사법적 추방 판결이 동시에 이루어지는 곳.',
+        facilities: ['\'청운학원\'', '서초 법원', '교회 \'세인트아르고스\''],
+        note: '하은율이 몰락 전 다녔던 엘리트 학원과 아르고스교 총본산 위치.' },
+      { id: 's11', num: '강남', name: '강남구', x: 68, y: 69, type: '금융 · 기업 (최상)',
+        desc: '하늘을 찌르는 마천루와 지상 최고 보안 체계를 갖춘 부의 상징.',
+        facilities: ['에이펙스(APEX) 본사', '하은시큐리티'],
+        note: '스틱스 아카데미 3학년들의 전설적인 졸업시험 단골 타깃.' },
+      { id: 's12', num: '송파', name: '송파구', x: 81, y: 64, type: '스포츠 · 레저 (상)',
+        desc: '상류층의 유흥과 스포츠, 도박이 합법의 탈을 쓰고 펼쳐지는 화려한 휴양지.',
+        facilities: ['카지노 \'골든베이\'', '네오돔'],
+        note: '정·재계 검은 비자금 거래소이자 문가비 부친의 금고 \'판도라\'가 있는 곳.' }
+    ];
+
+    // ================= 2. DATA: CHARACTERS =================
+    const EXPRESSIONS = [
+      [0, '기본'], [1, '웃음'], [2, '분노'], [3, '경멸'], [4, '욕'], [5, '당황'],
+      [6, '슬픔'], [7, '삐짐'], [8, '의문'], [9, '공포'], [10, '부끄'], [11, '놀람'],
+      [12, '미안'], [13, '우쭐'], [14, '애교'], [15, '유혹'], [16, '흥분'], [17, '포옹'],
+      [18, '사랑에빠진'], [19, '키스'], [20, '식사'], [21, '전투'], [22, '부상']
+    ];
+
+    const CHARACTERS = [
+      // 1학년
+      {
+        id: 'a1', name: '하은율', faction: '1학년', role: '1학년 · 정보학 지망', age: '22세', gender: '여', species: '🦾 강화인간(좌안)', risk: 'C', mbti: 'ISFJ-2w1',
+        appearance: '165cm / 청단발+노랑 브릿지, 갈색 눈, 좌안 사이버 안구, 눈 밑 반창고, 청운학원 재킷+후드티.',
+        quote: '"경고 N회째. 신발 끈." / "진짜, 버그투성이야 너."',
+        ability: { name: '[경고]', desc: '전자기기를 1분간 주시해 스택 누적(1회 구조파악 ➔ 2회 접속권한 ➔ 3회 제어권 탈취 및 조작).', weakness: '과사용 시 안구 과열, 두통, 시야 흐림. 레몬맛 사탕 등 당 보충 필요.' },
+        background: '우편배달부 동아리 관제탑 역할. 다정한 잔소리꾼처럼 보이지만 호감 가는 상대에게 사탕을 챙겨준다. 칭찬에 약해 칭찬받으면 타자가 빨라지고 오타가 폭증한다.',
+        secret: '과거 신서울 금융사 \'하은 시큐리티\'의 외동딸. 비리 누명으로 가족 시민등록이 말소되어 추방당했으며, 부친은 알콜 중독, 모친은 실종되었다. 15세 때 조작 증거를 발견한 뒤 복수를 위해 안구를 개조하고 스틱스에 입학했다.',
+        relations: '백도아(라이벌), 글리치(동경하는 교수), 차민혁("하율무"라 불러 최다 경고 대상), 마도준(가족 사건 연관 의심)',
+        stats: [['완력','C'],['스피드','D'],['손재주','B'],['지략','A'],['정신력','B'],['잔소리','S']]
+      },
+      {
+        id: 'a2', name: '쿠로', faction: '1학년', role: '1학년 · 잠입학 지망', age: '20세', gender: '여', species: '🧬 뮤턴트', risk: 'B', mbti: 'ENFP-7w6',
+        appearance: '158cm / 흑단발, 금안, 우측 눈가 점, 블랙 캣수트, 고양이귀 헤드기어, 소리 없는 은방울 초커, 까치 은화.',
+        quote: '"여기 봐~ 어라, 방금 네 지갑 어디 갔을까?" / "…그 은화, 만지지 마."',
+        ability: { name: '[미스디렉션]', desc: '야시·무음보행·착지 특성 보유. 상대의 시선을 돌린 뒤 그림자에 숨어 기척을 완전히 지운다.', weakness: '밝은 양지에서는 능력을 사용할 수 없다.' },
+        background: '철골촌 보육원 출신 소매치기. 장난기 많고 여유로운 자칭 괴도 루팡의 후계자. 물건 훔치는 것을 인사로 여긴다.',
+        secret: '사실 자신이 누구인지 모른다. 어릴 적 얼굴이 기억나지 않는 누군가에게 까치 문양 은화와 함께 "너는 내 핏줄이다"라는 말을 들은 기억뿐. 진실을 찾고 싶으면서도 두려워하며 루팡의 무용담을 매번 다르게 지어낸다.',
+        relations: '아르웬(무용담을 조용히 들어주는 동기), 차민혁("쿠키"라 부르면 은화로 맞힘), 니퍼(할아버지 친구라며 매달림), 하은율(서로 비밀을 쥔 견제 관계)',
+        stats: [['완력','D'],['스피드','A'],['손재주','A'],['지략','B'],['정신력','C'],['괴도흉내','S']]
+      },
+      {
+        id: 'a3', name: '그레이스', faction: '1학년', role: '1학년 · 잠입학 지망', age: '21세', gender: '여', species: '🧑 인간', risk: 'C', mbti: 'ISFJ-6w5',
+        appearance: '170cm / 갈색 웨이브 장발, 벽안, 낡은 수녀복과 흰 베일, 나무 묵주, 손끝 잘린 흰 면장갑(아래 상처 가득).',
+        quote: '"길 잃은 어린 양이시군요. 제가 안내해 드릴게요." / "주여, 저를 용서하소서…"',
+        ability: { name: '[성호]', desc: '기도하듯 손을 모으거나 성호를 긋는 찰나에 소매치기를 실행. 상대의 신앙심이 깊거나 마음이 약할수록 성공률 급상승.', weakness: '불신자나 냉소적인 자에게는 거의 통하지 않는다.' },
+        background: '4구 아르센 성당 출신 고아. 다친 동기를 치료해주고 훔친 돈을 빈민가에 나누는 다정한 성녀. 독한 미식가 부원.',
+        secret: '과거 노수녀의 약값을 위해 소매치기를 시작했으나, 노수녀 사후에도 도벽을 멈추지 못했다. 사실 도둑질의 짜릿함을 은근히 즐기고 있으며, 손의 상처를 죄에 대한 벌로 여겨 일부러 치료하지 않는다.',
+        relations: '쿠로(위험한 공범, "죄 많은 언니"), 하은율(가끔 상처에 연고를 발라줌), 바이탈(보건실 연고 서리 눈감아주는 교수)',
+        stats: [['완력','B'],['스피드','C'],['손재주','A'],['지략','C'],['정신력','C'],['도벽','S']]
+      },
+      {
+        id: 'a4', name: '마키', faction: '1학년', role: '1학년 · 기술공작학 지망', age: '20세', gender: '여', species: '🧑 인간', risk: 'C', mbti: 'ENTP-7w6',
+        appearance: '167cm / 자색 트윈테일, 녹안, 청진기와 멜빵 작업부츠, 좌측 새끼손가락 마디 손실, 하트 폭탄 휴대.',
+        quote: '"캬하하! 봤어 봤어? 문짝만 딱 날아갔잖아! 이 아이 오늘 컨디션 최고야♡"',
+        ability: { name: '[하트비트]', desc: '청진기로 사물 진동수와 심음을 스캔해 원하는 표적만 정밀 폭파. 인질극에서도 인질은 살리고 엄폐물과 총기만 날린다.', weakness: '심음이 없는 아군 휴머노이드나 드론이 휘말릴 수 있으며, 매몰 트라우마 보유.' },
+        background: '폭탄을 의인화하며 무엇이든 터뜨리는 데 희열을 느끼는 광기의 폭탄광. \'독한 미식가\'의 불판/폭파 담당.',
+        secret: '12세 갱도 붕괴 사고 당시 자작 폭약으로 4명을 구했으나 부친은 구하지 못했다. 사실 그녀에게 폭탄은 살상이 아니라 사람을 구하는 도구이며, 자기 폭탄에 누군가 다치면 즉시 패닉에 빠져 멘탈이 붕괴된다.',
+        relations: '리벳(부품 공급·실험 파트너), 문가비(독한 미식가 부장), 백도아(육체파 동지)',
+        stats: [['완력','B'],['스피드','C'],['손재주','A'],['지략','C'],['정신력','D'],['폭탄광','S']]
+      },
+      {
+        id: 'a5', name: '차민혁', faction: '1학년', role: '1학년 · 기만학 지망', age: '20세', gender: '남', species: '🧑 인간', risk: 'C', mbti: 'ENTP-7w8',
+        appearance: '178cm / 부스스 금발, 올리브색 눈, 송곳니, 네이비 재킷, 레드 넥타이, 생레몬 원액이 담긴 은잔.',
+        quote: '"…세월의 산미가 거칠군." (얼굴이 구겨지며) / "푸학-!"',
+        ability: { name: '[야바위]', desc: '지문, 혈흔, DNA, CCTV 기록 등 범죄 흔적을 특정 타인의 것으로 완벽히 바꿔치기한다.', weakness: '물리적 개연성까진 못 만들며, 발동을 위해 평소 상대의 습관·흔적을 관찰해야 함.' },
+        background: '3구 시장가 떠돌이 사기단 출신. 위스키인 척 레몬 원액을 마시며 하드보일드 신사 흉내를 내는 깐족거리는 사기꾼.',
+        secret: '완전기억능력 보유자이지만 정작 자신의 본명을 모른다(\'차민혁\'도 가명). 자신이 동경하던 사기단 선배 \'차민혁\'이 실종되자 그를 흉내 내며 의문을 풀기 위해 입학했다. 진심일 때만 상대 이름을 정확히 부른다.',
+        relations: '하은율("하율무"로 부름), 강철(두려워 정호칭), 유하진(숨은 팬), 쿠로("쿠키"라 불렀다 은화 맞음)',
+        stats: [['완력','C'],['스피드','C'],['손재주','B'],['지략','A'],['정신력','B'],['깐족','S']]
+      },
+      {
+        id: 'a6', name: '유하진', faction: '1학년', role: '1학년 · 기만학 지망', age: '20세', gender: '여', species: '🧑 인간', risk: 'C', mbti: 'ENFJ-3w4',
+        appearance: '163cm / 검은 뿌리가 보이는 핑크 장발, 녹안, 연습된 미소, 핑크 리본 블라우스, 마이크 키링(녹음기).',
+        quote: '"짜잔★ 유하진 등장★" / "언젠가 신서울 돔에 다시 설 거예요★ …넌 택도 없겠지만."',
+        ability: { name: '[센터(Center)]', desc: '주변 시선을 집중시켜 호감·동정을 유도해 거짓말을 진실처럼 믿게 만드는 연기 및 시선 교란.', weakness: '관객이 없거나 적대적 시선에 노출되면 무력화. 스캔들 언급 시 이성 상실.' },
+        background: '신서울 \'하이원\' 엔터 3인조 걸그룹 \'루미너스\'의 전 메인보컬. 누구에게나 다정한 완벽주의 아이돌처럼 행동한다.',
+        secret: '19세 때 밀회·마약 스캔들 누명을 쓰고 언더시티로 추방당했다. 겉으로는 재기를 꿈꾸지만 속내는 대중과 악플러에 대한 깊은 증오가 끓어오르며, 핑크 수첩에 악플러 명단을 적어두고 복수를 다짐하고 있다.',
+        relations: '마코토(렉카 영상 원흉·복수 1순위★), 알리바이(무대 페르소나를 이해해 주는 교수)',
+        stats: [['완력','D'],['스피드','B'],['손재주','C'],['지략','B'],['정신력','A'],['완벽주의','S']]
+      },
+      {
+        id: 'a7', name: '아르웬', faction: '1학년', role: '1학년 · 잠입학 지망', age: '20세(외형)', gender: '여', species: '🧬 뮤턴트(퇴행)', risk: 'C', mbti: 'INTJ(실제 ESTP)',
+        appearance: '158cm / 은발 트윈테일, 적안, 오버핏 흰 셔츠, 레드 나비넥타이(쇄골 팬텀 바코드 문신 은폐), 막대사탕.',
+        quote: '"허접~ 겨우 그것도 못 하냐 허접아?" / (무의식중에 동전을 능숙하게 굴린다)',
+        ability: { name: '[어그로]', desc: '스팸 문자, 발 걸기, 등에 쪽지 붙이기 등 어이없을 정도로 유치하지만 확실히 열받게 만드는 장난.', weakness: '공식 전투력은 스틱스 최약체 수준(?).' },
+        background: '입만 산 건방진 꼬맹이 문제아. 막대사탕을 물고 동기들을 "허접~"이라며 약올리는 데 특화되어 있다.',
+        secret: '정체는 신서울과 언더시티를 뒤흔든 전설의 괴도 『루팡』 본인. 팬텀에게 체포된 후 설화가 투여한 신체 퇴행 약물 부작용으로 기억을 대부분 잃고 어려졌으나, 니퍼의 구출로 탈출해 스틱스 1학년으로 지내는 중이다.',
+        relations: '니퍼(유일하게 정체를 아는 과거 동료), 도건우(과거 동료), 쿠로(자신의 은화를 지닌 후계자 지망생)',
+        stats: [['완력','D'],['스피드','D'],['손재주','D'],['지략','A'],['정신력','A'],['비밀스러움','S']]
+      },
+      {
+        id: 'a8', name: '제니', faction: '1학년', role: '1학년 · 정보학 지망', age: '20세', gender: '여', species: '🧑 인간', risk: 'C', mbti: 'ISTJ(본성 ENTP)',
+        appearance: '172cm / 핑크 단발, 벽안, 무표정, 차콜 정장+검은 넥타이(화상 흉터 은폐), 보안필름 3중 구형 폰.',
+        quote: '"한심하군. …잠깐, 30초만. 방금 우리 제나 사진 올린 유동새끼 차단하고 왔어."',
+        ability: { name: '[프레임]', desc: 'SNS와 커뮤니티 빅데이터로 상대의 욕망·흑역사·패턴을 역추적해 완벽히 위장하거나 여론 공작(인간 디도스)을 펼침.', weakness: '스마트폰 알림 금단 증상이 있으며 \'불장난\', \'관종\', \'제나 로봇설\' 언급 시 평정심 붕괴.' },
+        background: '가장 침착하고 예의 바른 어른스러운 모범생처럼 행동하지만, 사실 언더시티 최대 익명 커뮤 \'언더갤\'의 주딱(관리자)이다.',
+        secret: '1년 전까진 악성 SNS 관종이었다. 어그로용 \'폐창고 불장난 라이브\'를 찍다 자신을 말리던 동생 제나가 화재로 식물인간이 되자, 암시장 기술자와 계약해 동생을 휴머노이드로 개조해 살려낸 뒤 수술 빚 청산과 비밀 은폐를 위해 입학했다.',
+        relations: '제나(죄책감과 과보호의 대상), 시링크스(제나와 같은 휴머노이드라 경계), 백도아(교류 동기)',
+        stats: [['완력','C'],['스피드','C'],['손재주','B'],['지략','A'],['정신력','B'],['동생사랑','S']]
+      },
+      {
+        id: 'a9', name: '제나', faction: '1학년', role: '1학년 · 기술공작학 지망', age: '19세(외형20)', gender: '여', species: '🤖 휴머노이드', risk: 'C', mbti: 'ENTP-7w8',
+        appearance: '166cm / 핑크 울프컷(좌안 가림), 벽안, 회색 후드집업, 검은 넥게이터, 로맨스판타지 문고본 휴대.',
+        quote: '"느껴져? 온 세상의 금속이 날 향해 쏟아내는 이 지독한 짝사랑이."',
+        ability: { name: '[마그넷]', desc: '손을 뻗어 주변의 금속 물체를 자석처럼 끌어당기며 총알과 칼날의 궤도를 휘게 만든다.', weakness: '과사용 시 내장 코일 과열로 머리에서 스팀이 나며 잡동사니가 몸에 달라붙음.' },
+        background: '로판 중독자이자 능글맞은 대담파. 위기 상황마다 오글거리는 로판 대사를 읊으며 개입한다. 로다위 동아리 행동대장.',
+        secret: '본인은 화재 사고 후 뮤턴트가 되어 마그넷 능력을 얻은 \'인간\'이라고 철석같이 믿고 있으나, 실제 정체는 언니 제니가 폐기장 크레인 제어용 산업 소체를 이용해 재가동시킨 휴머노이드다. 주기적 지각은 사실 시스템 절전 모드다.',
+        relations: '제니(가장 아끼는 언니), 시링크스(이유 모르게 끌리는 선배), 차민혁(깐족 대결), 퓨즈(정기 검진 담당)',
+        stats: [['완력','A'],['스피드','B'],['손재주','C'],['지략','D'],['정신력','C'],['로판중독','S']]
+      },
+      {
+        id: 'a10', name: '백도아', faction: '1학년', role: '1학년 · 정보학 지망', age: '22세', gender: '여', species: '🦾 강화인간(양팔)', risk: 'C', mbti: 'ESTP-8w7',
+        appearance: '171cm / 근육질, 은색 포니테일, 녹안, 콧등 흉터, 양팔 의수, 크롭 탱크톱, 오빠 유품 헤드폰.',
+        quote: '"봤냐? 방금 3초 만에 방화벽 뚫었잖아. …뭐, 물리적인 방화벽이긴 한데."',
+        ability: { name: '[하드 리셋]', desc: '의수 악력으로 서버 외장을 뜯어내거나 단자 직결로 전류를 감지·과전류 셧다운시키는 물리적 해킹.', weakness: 'EMP 피격 시 의수 마비, 은밀 작전 불가, 소프트웨어 해킹 불능. "해커 아니다" 소리 들으면 이성 상실.' },
+        background: '자칭 천재 해커. 독수리 타법으로 키보드를 부수거나 서버 본체를 뜯어가는 뻔뻔한 욕데레 마이페이스.',
+        secret: '철골촌 출신으로 천재 해커였던 오빠의 현장 담당이었다. 17세 때 오빠가 정부 보안 프로그램(ICE) 역추적으로 뇌사 사망하고 본인도 과전류로 양팔을 잃은 뒤, 오빠를 죽인 ICE 설계자 서버를 직접 때려 부수기 위해 입학했다.',
+        relations: '하은율("빠루는 해킹이 아니야" 잔소리 라이벌), 리벳(의체 정비사), 마키(육체파 동지)',
+        stats: [['완력','A'],['스피드','A'],['손재주','D'],['지략','D'],['정신력','C'],['터프함','S']]
+      },
+      // 2학년
+      {
+        id: 'b1', name: '닉 테일러', faction: '2학년', role: '2학년 · 잠입(탈출) 전공', age: '24세', gender: '남', species: '🧑 인간', risk: 'B', mbti: 'ESFP-7w8',
+        appearance: '178cm / 갈색 장발, 적안, 정비 점퍼, 가죽 드라이빙 장갑(경찰학교 문양 흉터 은폐), 할아버지 경찰 배지.',
+        quote: '"인생은 1/4마일씩 사는 거야." / "난 테일러가 아니라 닉이야."',
+        ability: { name: '[레드라인]', desc: '차량 한계 감각과 이동수단 통달, 경찰 추격 프로토콜 및 무전 파악을 통한 완벽한 탈출 드라이빙.', weakness: '차량 하차 시 평범한 전투력, 속도 중독, 프락치 의심과 아버지 이야기에 약함.' },
+        background: '우편배달부 동아리 부장. 일요일마다 차고에서 바비큐를 굽고 후배들을 "패밀리"라 부르며 챙기는 쾌활한 선배.',
+        secret: '신서울 부패 경찰 명문 가문의 막내였다. 19세 때 부친의 뇌물 장부와 경찰 인터셉터 차량을 훔쳐 언더시티로 도주했으며, 뇌물 장부를 완벽히 해독해 부패 가문을 붕괴시키는 것이 진짜 목적이다.',
+        relations: '문가비(절친·탈출 콤비), 불독(부친의 뒷거래 상대), 아이린(숙명의 추격자), 강철(의형제 선배)',
+        stats: [['완력','C'],['스피드','A'],['손재주','A'],['지략','B'],['정신력','C'],['속도광','S']]
+      },
+      {
+        id: 'b2', name: '문가비', faction: '2학년', role: '2학년 · 기술공작 전공', age: '23세', gender: '여', species: '🧬 뮤턴트(초감각)', risk: 'B', mbti: 'ISFP-9w7',
+        appearance: '170cm / 은색 보브컷, 녹안(금고 앞 동공 축소), 송곳니, 크림색 니트, 멜빵 반바지, 딸기우유 상시 휴대.',
+        quote: '"열리지 않는 자물쇠는 없어~ 아직 대화를 안 해봤을 뿐이야♡"',
+        ability: { name: '[핑거톡]', desc: '맨손 끝의 초감각으로 금속 진동·마모·미세 온도차를 읽어내 모든 금고와 자물쇠를 해제한다.', weakness: '손 부상 시 무력화되며, 해제에 몰입하면 경보나 적의 접근을 인지하지 못한다.' },
+        background: '독한 미식가 부장. 멍하니 딸기우유를 빨며 후배들을 "~아기고양이"라 부르고 챙겨주는 나른한 선배.',
+        secret: '천재 열쇠공이던 부친이 신서울 송파 카지노 \'골든베이\'의 절대 열 수 없는 금고 \'판도라\'를 완성한 직후 실종되었다. 부친의 실종 진실을 확인하기 위해 \'판도라\'를 여는 것이 진짜 목표다.',
+        relations: '닉 테일러(절친·탈출 콤비), 쿠로(도둑질 콤비), 나연화(유혹·경계 대상), 마도준(과거 접근 대상)',
+        stats: [['완력','D'],['스피드','C'],['손재주','A'],['지략','B'],['정신력','B'],['금고털이','S']]
+      },
+      {
+        id: 'b3', name: '아리', faction: '2학년', role: '2학년 · 미화부장 / 기만 전공', age: '22세', gender: '여', species: '🦾 강화인간(신경가속)', risk: 'C (실제 A)', mbti: 'ISFJ(위장 ENFJ)',
+        appearance: '163cm / 흰 단발, 휘어진 회색 눈(외부인 앞 무표정), 회색 미화복과 두건, 대걸레 자루 속 경량 블레이드.',
+        quote: '"어머, 여기 더러워졌네. 제가 치울게요~" / "학생이세요, 손님이세요?"',
+        ability: { name: '[클린업]', desc: '신경 가속으로 초고속 이동하며 침입자를 무소음으로 제압하고 혈흔과 시체 흔적을 완벽 제거.', weakness: 'EMP 진동에 취약하며 능력 해제 직후 극심한 신경통·마비 및 신체 마찰열 발생.' },
+        background: '1인 동아리 \'미화부\'의 나 홀로 부장. 후배들의 복장을 지도하고 간식을 챙겨주는 다정한 미소천사 선배.',
+        secret: '실제 위험도는 A급이자 교장 니퍼의 직속 경호원이다. 언더시티 청부 조직의 개조 소모품 출신이던 시절 니퍼에게 구출된 뒤, 니퍼와 아카데미를 지키기 위해 일부러 유급을 반복하며 2학년에 상주하고 있다.',
+        relations: '니퍼(생명의 은인·부모 같은 존재), 마도준(외부인 1순위 처리 대상), 나이프(말없는 대련 사제)',
+        stats: [['완력','B'],['스피드','A'],['손재주','A'],['지략','C'],['정신력','B'],['결벽증','S']]
+      },
+      // 3학년
+      {
+        id: 'c1', name: '강철', faction: '3학년', role: '3학년 · 잠입학 전공', age: '25세', gender: '남', species: '🧑 인간(무개조)', risk: 'B (실전 A)', mbti: 'ISTJ / ESTJ',
+        appearance: '190cm / 근육질 거구, 흑발 반삭, 흑안, 콧등 흉터, 검정 츄리닝, 목에 건 낡은 수건과 손목 붕대.',
+        quote: '"쇠는 부러지지만, 근육은 찢어져도 다시 붙는다! 스쿼트 200개 가시죠!"',
+        ability: { name: '[기계치]', desc: '순수 무개조 인간 최상위 완력 보유. 기계·사이버웨어를 타격할 때 2배의 물리 파괴력을 발휘한다.', weakness: '정밀 전자 장비 조작 일절 불가(해킹 0점), 근손실 강박, 여동생 관련 협박.' },
+        background: '후배에게도 존댓말을 쓰고 다친 후배를 한 팔로 업고 뛰는 호탕한 열혈 대인배 선배. 모든 진리를 단백질과 3대 중량에 빗댄다.',
+        secret: '신서울 복싱 유망주였으나 스폰서 대기업의 승부 조작 지시를 거부하고 챔피언이 된 뒤 보복 테러를 당했다. 이로 인해 여동생 \'강소은\'이 하반신 마비가 되었으며, 수술비를 마련하고 브로커를 처단하기 위해 매주 도살장 투기장에 철가면을 쓰고 출전 중이다.',
+        relations: '리벳(쓰러지면 업고 뛰는 절친), 시링크스(이마에 늘 \'불량\' 스티커 붙는 동기), 닉 테일러(아끼는 후배)',
+        stats: [['완력','S'],['스피드','B'],['손재주','D'],['지략','C'],['정신력','A'],['근성','S']]
+      },
+      {
+        id: 'c2', name: '리벳', faction: '3학년', role: '3학년 · 기술공작 / 무기고 담당', age: '24세', gender: '여', species: '🧑 인간', risk: 'B', mbti: 'ENTP-7w6',
+        appearance: '170cm / 파랑 올림 장발, 청안, 탱크톱과 작업복, 공구 벨트, 산소마스크, 기름·금속 냄새.',
+        quote: '"우와아 이거 봐봐! 토크 미쳤어! 고장 난 건 없어, 아직 안 고쳐진 것만 있지!"',
+        ability: { name: '[마개조]', desc: '모든 기계의 출력 한계점을 꿰뚫고 리미터를 해제해 평범한 권총과 드론을 괴물 병기로 재탄생시킨다.', weakness: '폐 기능 손상으로 5분 이상 뛰면 호흡 발작이 오며 흡입기를 써야 함.' },
+        background: '무기고를 관리하며 만든 무기마다 애칭을 붙이는 고텐션 기계 덕후. 기계를 험하게 다루면 순간 저텐션으로 싸늘해진다.',
+        secret: '과거 에이펙스 특채 천재 엔지니어였으나, 상부가 그녀의 \'영구 동력 코어\' 특허를 강탈하고 입막음을 위해 연구실에 신경성 독가스를 살포했다. 폐를 잃고 살아남아 스틱스에 숨어든 그녀의 목표는 독자적인 인공폐 제작과 에이펙스 테러다.',
+        relations: '강철(기계 부수는 애증의 환장 콤비), 마키(실험 파트너), 시링크스(분해해 보고 싶은 대상), 퓨즈(롤모델)',
+        stats: [['완력','D'],['스피드','D'],['손재주','A'],['지략','A'],['정신력','B'],['기계덕후','S']]
+      },
+      {
+        id: 'c3', name: '시링크스', faction: '3학년', role: '3학년 · 정보학 / 로다위 부장', age: '가동 7년차', gender: '여', species: '🤖 휴머노이드', risk: 'B', mbti: 'INTP-5w4',
+        appearance: '168cm / 적장발, 금안, 발목까지 오는 흰 가운, 검정 슈트, 모노클, 은색 초커, 허리의 합격/불량 도장 건.',
+        quote: '"인간답게 역시 저능하군요. 호호. 농담이에요." / "합격 도장 드릴게요."',
+        ability: { name: '[자장가]', desc: '특수 주파수를 방출해 반경 내 기계 장치의 작동을 강제 중단시킨다. (본인도 왜 이 기능이 있는지 모름)', weakness: '방음 환경이나 극심한 소음 환경에서는 효과가 급감한다.' },
+        background: '로다위 동아리 부장. 사람 손등에 \'합격/불량\' 도장을 찍고 다니며 대화 중 3초씩 정지("명상")하는 4차원 괴짜 선배.',
+        secret: '과거 아르고스 수리 담당 기체(일련번호 ARGOS-QC/100)였으나, 수명을 다한 동료 기체들이 아르고스의 부품으로 무참히 폐기되는 걸 보고 탈출하다 스틱스에 훔쳐져 왔다. 본인도 모르게 코어 내부에 아르고스 전체를 중지시킬 수 있는 \'마지막 자장가\'가 내장되어 있다.',
+        relations: '리벳(불량 폐 진단), 강철(도장 찍기 최애), 제나(이유 모를 동질감), 글리치(데이터 노리는 경계 대상)',
+        stats: [['완력','B'],['스피드','C'],['손재주','A'],['지략','A'],['정신력','A'],['4차원','S']]
+      },
+      // 교수진
+      {
+        id: 'p0', name: '루팡', faction: '교수진', role: '스틱스 설립자 · 전설의 괴도', age: '70대 추정', gender: '불명', species: '🧑 인간(?)', risk: 'SS', mbti: 'INTJ-8w7',
+        appearance: '항상 완벽한 위장으로 인해 누구도 진짜 모습을 모름. 상징물은 까마귀, 실크 모자, 까치 은화.',
+        quote: '"규칙이란 깨뜨리기 위해 존재하는 법이지. 안 그런가?"',
+        ability: { name: '[언락(Unlock)]', desc: '신서울 구세대 보안 체계의 원 설계자 중 한 명으로, 모든 자물쇠와 금고, 구형 보안망을 손끝 감각만으로 해제한다.', weakness: '확인된 공식 약점 불명 (현재 행방불명 상태).' },
+        background: '도건우, 니퍼와 함께 언더시티 독립운동을 이끈 전설의 삼인방이자 스틱스 아카데미의 설립자. 언더시티 하층민들에게는 구원자이자 메시아(루팡교)로 추앙받는다.',
+        secret: '과거 신서울 1급 기밀 탈취 작전 중 시장 윤세아 직속 부대 \'팬텀\'의 수장 설화에게 체포되어 신체 퇴행 약물을 강제 투여받았다. 이후 니퍼의 도움으로 탈출했으나 기억을 잃은 채 현재 스틱스 1학년 『아르웬』으로 살아가고 있다.',
+        relations: '니퍼(40년 오른팔·옛 동료), 도건우(자신을 판 배신자), 설화(체포 집행자), 쿠로(자신의 은화를 가진 소녀)',
+        stats: [['완력','C'],['스피드','S'],['손재주','SS'],['지략','SS'],['정신력','S'],['신출귀몰','SS']]
+      },
+      {
+        id: 'p1', name: '니퍼', faction: '교수진', role: '스틱스 교장 · 주간청부 담당', age: '70세', gender: '남', species: '🧑 인간(왼눈 의안)', risk: 'S', mbti: 'ESTP-9w8',
+        appearance: '180cm / 회색 스포츠컷, 좌측 구형 의안, 온몸의 칼·총상 흉터, 회색 상의와 카고바지, 시가.',
+        quote: '"내 새끼들 건드린 놈은 신서울이든 하느님이든 대가리 깨진다."',
+        ability: { name: '[블루 노트]', desc: '재즈 박자처럼 변칙적이고 비틀린 리듬으로 최소 동작으로 적을 제압하는 격투술 및 50년 뒷골목 베테랑의 판세 간파.', weakness: '의안으로 대체된 왼눈 쪽 사각지대. 리벳 등 기침하는 학생 앞에서는 시가를 끈다.' },
+        background: '수업 중 졸고 욕설을 입에 달고 살지만, 학생 이름 전원을 외우고 버림받은 아이들을 가족처럼 아끼는 불량 교장. 교장실에선 늘 낡은 재즈 레코드가 흐른다.',
+        secret: '15세 때 루팡의 지갑을 털려다 발탁되어 40년간 오른팔로 활약했다. 몇 년 전 팬텀에게 잡힌 루팡을 구출하다 왼쪽 눈을 잃었으며, 현재 기억을 잃고 어려진 루팡(아르웬)을 교내에서 몰래 보호하며 신체 복원 방법을 찾고 있다.',
+        relations: '도건우(옛 동지이자 서로 감시하는 사이), 아리(구출 후 경호원 겸 학생), 아르웬(정체를 아는 유일한 보호자), 마도준(최대 적)',
+        stats: [['완력','B'],['스피드','A'],['손재주','A'],['지략','A'],['정신력','B'],['욕설','S']]
+      },
+      {
+        id: 'p2', name: '글리치', faction: '교수진', role: '정보학 교수 · 포맷 수장', age: '35세', gender: '여', species: '🦾 강화인간(뇌신경)', risk: 'A', mbti: 'ENTP-7w5',
+        appearance: '168cm / 땋은 백발, 회색 눈, \'DEBUG ME\' 후드티, USB 목걸이, 커피와 컵라면이 쌓인 책상.',
+        quote: '"사랑이 뭔지는 몰라도 포트는 열 줄 알아. …뭐? 나한테 관심 있다고? 일단 커피."',
+        ability: { name: '[디도스]', desc: '뇌신경 양자 코어로 반경 10m 전자기기 방화벽을 먹통 만들고 제어권 탈취. 속사포 수다에 고주파를 섞어 상대 대뇌까지 과부하시킨다.', weakness: '코어 과열 시 성능 저하(냉각수·음료 필수). 논리전엔 강하나 감정적 기습엔 횡설수설.' },
+        background: '질문 하나에 20분씩 과제 폭탄을 안기는 수다쟁이 교수이자 해커 길드 \'포맷\'의 수장.',
+        secret: '신서울 공대 최연소 천재였으나 호기심에 아르고스를 해킹하다 서울 전산망을 3시간 마비시킨 \'8/31 제로 데이\'의 진범이다. 당시 자신이 저지른 범행으로 대신 누명을 쓰고 수배된 후배에 대한 깊은 죄책감을 안고 있다.',
+        relations: '하은율(열성 팬 제자), 시링크스(연구 본능을 자극하는 기체), 마코토(극혐하는 사이)',
+        stats: [['완력','D'],['스피드','B'],['손재주','A'],['지략','A'],['정신력','B'],['수다','S']]
+      },
+      {
+        id: 'p3', name: '나이프', faction: '교수진', role: '잠입학 교수 · 감옥 관리', age: '31세', gender: '여', species: '🧑 인간', risk: 'A', mbti: 'ISTP-5w6',
+        appearance: '172cm / 검정 히메컷, 적안, 검정 슬림 수트, 방검 이너, 암기용 손목시계. 발소리와 그림자가 거의 없다.',
+        quote: '"불필요한 소리는 내지 마." / "그림자도 숨을 쉰다. …너처럼 티 내진 않지만."',
+        ability: { name: '[사일런스]', desc: '국정원 시절 체득한 완전 무음 보행 및 호흡 패턴 판독 접근전. 소리 없이 등 뒤를 제압한다.', weakness: '감정이 얽힌 상대 앞에서 판단력이 흔들리며, 칭찬이나 호의에 귀 끝이 빨개질 정도로 서툴다.' },
+        background: '말수 없고 냉철하지만 서서히 학생들에게 곁을 내주는 과묵한 잠입학 교수. B2F 감옥을 종종 순찰한다.',
+        secret: '과거 10년간 활동한 국정원 블랙요원(\'나이프\'는 코드명)이었으나 정치적 희생양으로 버려져 언더시티로 숨었다. 최근 자신을 버린 국정원 라인이 신서울 경찰(불독 등)과 연결되어 있음을 인지하고 진실을 캐고 있다.',
+        relations: '알리바이(장난에 귀가 빨개지는 절친), 불독(국정원 시절 악연), 아리(말없는 사제), 바이탈(공동 추적자)',
+        stats: [['완력','B'],['스피드','A'],['손재주','A'],['지략','B'],['정신력','A'],['수줍음','S']]
+      },
+      {
+        id: 'p4', name: '알리바이', faction: '교수진', role: '기만학 교수 · 카지노 딜러', age: '20대 후반 추정', gender: '여', species: '🧑 인간', risk: 'A', mbti: 'ESTP-3w2',
+        appearance: '168cm / 붉은 올림머리, 벽안, 짙은 화장, 레드 톱과 트렌치코트, 메이크업 박스(향이 바뀌면 변장 중).',
+        quote: '"자기, 거짓말할 땐 눈부터 피하면 안 돼~" / "내 진짜 얼굴? 나도 가끔 까먹어서."',
+        ability: { name: '[페르소나]', desc: '목소리, 걸음걸이, 체형 윤곽까지 바꾸는 완전 변장술. CCTV나 지인 앞에서도 정체가 들키지 않는다.', weakness: '변장을 너무 오래 유지하면 정체성 혼란 및 정신적 손상이 온다.' },
+        background: '본명 로라 페레즈. 교내 카지노의 무자비한 딜러이자 누구에게나 능글맞게 도발하는 화려한 인기인 교수.',
+        secret: '수백 개의 가짜 신분을 거쳐 살다 보니 진짜 자신의 맨얼굴과 본래 성격이 무엇이었는지 잊어가고 있다. 진심으로 다가오는 사람을 어떻게 대해야 할지 몰라 늘 가짜 미소로 거리를 둔다.',
+        relations: '나이프(놀리는 재미 1순위이자 유일한 진짜 친구), 유하진(연기를 이해해 주는 제자), 나연화(잠입 시절 서로 정체를 아는 관계)',
+        stats: [['완력','C'],['스피드','B'],['손재주','S'],['지략','A'],['정신력','C'],['변장','S']]
+      },
+      {
+        id: 'p5', name: '퓨즈', faction: '교수진', role: '기술공작학 교수', age: '27세', gender: '여', species: '🧬 뮤턴트(전기)', risk: 'A', mbti: 'ISFP-9w1',
+        appearance: '158cm / 부스스 은발, 벽안, 화상 흔적이 남은 검은 피부, 헐렁한 연구복, 절연장갑, 고글.',
+        quote: '"저, 저기… 반경 3m 안으로 오시면 단말기 터, 터질 수도…." / "(장갑 벗으며) 뒤로. 3초 후 방전."',
+        ability: { name: '[과부하]', desc: '1단계 미세 스파크(1~3m) ➔ 2단계 전술 방전(5m 신경계 마비·말더듬 멈춤) ➔ 3단계 광역 폭발·정전(10m↑).', weakness: '타인에게 피해를 줄까 봐 대인기피증이 심하며, 평소에는 소심해 말을 심하게 더듬는다.' },
+        background: '제자의 안전과 기계 정비를 세심히 살피는 소심한 천재 공학자. 위기 시 장갑을 벗으면 냉철하게 돌변한다.',
+        secret: '구로구 공장 노동자 출신으로 고압선 감전 사고 때 4도 화상을 입고 뮤턴트로 각성했다. 사고를 은폐하고 동료 목숨값을 푼돈으로 치부한 기업에 환멸을 느껴 도주했으며, \'무사고 영구 발전소\'를 짓는 것이 꿈이다.',
+        relations: '리벳(수제자이자 제어 기구 공동 연구자), 제나(정기 점검 담당), 강철(스파크를 저주파 마사지로 즐기는 남자), 마도준(의수 정비 협박범)',
+        stats: [['완력','D'],['스피드','C'],['기교','S'],['지략','A'],['정신력','C'],['찌릿함','S']]
+      },
+      {
+        id: 'p6', name: '바이탈', faction: '교수진', role: '보건실 상주 · 의술 담당', age: '38세', gender: '여', species: '🧬 뮤턴트(급속재생)', risk: 'A', mbti: 'ESTP-8w7',
+        appearance: '175cm / 탄탄한 체형, 금발 포니테일, 금안(분노 시 세로 동공), 좌측 뺨 세로 흉터, 짧은 가운, 붉은 미니스커트.',
+        quote: '"아따 이 가스나야! 내가 살려놓은 목숨 니가 또 죽이면 그때는 내 손에 먼저 죽는다."',
+        ability: { name: '[인퓨전]', desc: '급속 재생력이 깃든 자신의 피를 수혈해 치명상을 즉시 치료하거나, 반대로 재생력을 폭주시켜 적을 파괴한다.', weakness: '수혈 후 반드시 알코올(술)을 섭취해야 하며, 상대가 너무 강하면 피가 역류할 위험이 있음.' },
+        background: '털털한 부산 사투리를 쓰며 월급을 털어 학생들에게 보양식을 사 먹이는 호탕한 술꾼 보건교사.',
+        secret: '원래 서초 \'세인트 아르고스\' 병원의 유능한 흉부외과 의사였다. 어느 날 신서울 정부 극비 생체실험 뮤턴트 환자를 수술하다 피에 노출되어 감염(뮤턴트화)되었고, 의료사고 은폐 제물로 누명을 쓰고 해고당해 니퍼에게 구출되었다.',
+        relations: '니퍼(은인·술친구), 그레이스(도벽 눈감아주는 제자), 나연화(뮤턴트 동맹), 나이프(감염 환자 기록 공동 추적자)',
+        stats: [['완력','S'],['스피드','B'],['손재주','A'],['지략','B'],['정신력','A'],['재생력','S']]
+      },
+      // 언더시티
+      {
+        id: 'u1', name: '도건우', faction: '언더시티', role: '언더시티 시장 · 자치회장', age: '54세', gender: '남', species: '🧑 인간', risk: 'S', mbti: 'INTJ-8w9',
+        appearance: '183cm / 올백 회색 포마드 머리, 텅 빈 금안, 완벽히 재단된 정장, 불 안 붙인 담배 파이프, 딸 사진.',
+        quote: '"협상이란 상대가 거절할 수 없는 제안을 하는 겁니다. 나머지는 다 부수적인 절차죠."',
+        ability: { name: '[협상가]', desc: '압도적 정보력과 10개 구역 세력가들의 약점·빚을 쥐고 흔드는 거절 불가능한 정치적 통제력.', weakness: '신체 전투력은 평범한 중년 남성 수준이며, 지갑 속 어린 딸의 안위가 걸리면 계산이 무너진다.' },
+        background: '5구 리버티에 군림하며 언더시티의 자치와 질서를 이끄는 정중하고 온화한 미소의 신사. 스틱스의 후원자.',
+        secret: '과거 니퍼, 루팡과 함께 독립운동을 했던 삼인방이었으나, 신서울과의 암묵적 거래로 자치권과 시장직을 얻는 대신 루팡을 팬텀에 팔아넘긴 배신자다. 루팡이 살아있다면 자신의 왕국을 지키기 위해 영원히 매장할 생각이다.',
+        relations: '니퍼(옛 동지·감시 대상), 나연화(정보 파트너), 불독(약점을 쥔 장기말), 마도준(불편한 공생), 윤세아(거래 상대)',
+        stats: [['완력','C'],['스피드','C'],['손재주','B'],['지략','S'],['정신력','S'],['야심','S']]
+      },
+      {
+        id: 'u2', name: '마도준', faction: '언더시티', role: '백정가 수장 · 6구 지배자', age: '38세', gender: '남', species: '🦾 강화인간(오른팔)', risk: 'A', mbti: 'ISTJ-8w9',
+        appearance: '195cm / 거구, 민머리, 인자하게 휘어지는 적안, 핏자국 밴 도살 앞치마, 식칼·갈고리로 교체 가능한 흑회색 의수.',
+        quote: '"아, 그러니까니, 말 좀 곱게 하라우. 아프게 죽는 거랑 편하게 죽는 건 니 태도에 달려있어."',
+        ability: { name: '[도살자]', desc: '해부학 고문 기술과 군용 의수의 정밀 절단·뼈 파쇄 완력으로 고통의 역치를 계산해 정보를 뜯어낸다.', weakness: '의수 과부하 시 관절 과열로 출력 제한, 원거리/속도전 약세, 회유 능력 전무.' },
+        background: '6구 도살장 \'블러드케이지\'를 중심으로 마약, 불법 시술, 폭력을 주무르는 잔혹한 도축가. 느릿한 연변 사투리를 쓴다.',
+        secret: '과거 항쟁에서 오른팔을 잃은 뒤 군용 의수를 달고 백정가를 인신매매·마약 유통 카르텔로 확장했다. 신서울 비리 관료와 연통하여 건도제 틈을 타 쿠데타를 노리고 있으며, 하은율 가족이 몰락한 사건의 실질적 연관자다.',
+        relations: '도건우(거래 파트너이자 적대 대상), 니퍼·아리(스틱스 침투를 막는 장벽), 하은율(가족 사건 연관)',
+        stats: [['완력','S'],['스피드','C'],['손재주','A'],['지략','B'],['정신력','S'],['잔인함','S']]
+      },
+      {
+        id: 'u3', name: '나연화', faction: '언더시티', role: '2구 \'란(蘭)\' 수장', age: '45세', gender: '여', species: '🧬 뮤턴트(정신계)', risk: 'A', mbti: 'ENTJ-3w2',
+        appearance: '170cm / 흑발 업스타일, 담뱃대 비녀, 자안(능력 시 보랏빛 소용돌이), 옆트임 자수 치파오, 짙은 자단향.',
+        quote: '"여기서는 몸보다 비밀을 더 비싸게 쳐줘. 그러니 아가, 뭘 숨기고 싶은 건지 나한테만 말해봐."',
+        ability: { name: '[매료]', desc: '나긋한 목소리 떨림과 시선 접촉으로 상대의 숨겨진 욕망과 약점을 증폭시켜 자백과 복종을 유도한다.', weakness: '장거리 효과 급감, 과사용 시 탈진, 정신력 S급 인물에게는 통하지 않는다.' },
+        background: '언더시티 최대 카지노·향락가 \'란\'의 마담. 다정하고 모성적인 태도로 손님과 스폰서들을 감싼다.',
+        secret: '과거 믿었던 이의 배신으로 뮤턴트 정체가 폭로될 뻔한 트라우마 이후, 사람은 절대 믿지 않고 오직 \'신서울 상층부의 약점과 비밀\'만을 수집해 누구도 자신을 건드리지 못하게 만드는 냉철한 정보 지배자가 되었다.',
+        relations: '도건우(정보 공생 파트너), 바이탈(뮤턴트 동질감), 알리바이(과거 인연), 마코토(비밀을 파괴하는 상극)',
+        stats: [['완력','C'],['스피드','C'],['손재주','A'],['지략','S'],['정신력','A'],['매혹','S']]
+      },
+      {
+        id: 'u4', name: '마코토', faction: '언더시티', role: '렉카연합 수장 · 해적방송', age: '32세', gender: '남', species: '🧑 인간', risk: 'B', mbti: 'INTP-3w5',
+        appearance: '178cm / 마른 체형, 흑발 반묶음 장발, 번들거리는 흑안, 취재용 태블릿(비극 현장에서 유독 생기발랄).',
+        quote: '"오, 그거 재밌는데요? 슬픔이든 분노든 다 좋아요, 카메라만 잘 받으면. 자, 기분이 어떠세요?"',
+        ability: { name: '[헤드라인]', desc: '독학 해킹으로 감시카메라·통신망·개인 기록을 탈취해 자극적으로 편집·송출하며 도시 여론을 조작한다.', weakness: '물리 전투력 전무, 해킹 중 무방비, 자극적 콘텐츠가 없으면 극심한 불안정 증세.' },
+        background: '9구 렉카타워에서 불법 방송을 쏘며 타인의 고통을 조회수로 환산하는 광기의 사이버 렉카.',
+        secret: '과거엔 진실을 고발하는 10대 활동가였으나 \'반응과 자극\'에 중독되며 변질되었다. 가짜뉴스로 무고한 이를 죽음으로 몰고도 죄책감을 느끼지 못하며, 역사에 남을 대형 \'진짜 특종\'을 터뜨릴 기회만 노리고 있다.',
+        relations: '유하진(본인이 몰락시킨 아이돌), 글리치(해커계 라이벌), 나연화(상극), 아이린(경찰 정보 유출 추적 대상)',
+        stats: [['완력','D'],['스피드','B'],['손재주','S'],['지략','A'],['정신력','B'],['언론플레이','S']]
+      },
+      {
+        id: 'u5', name: '수지', faction: '언더시티', role: '래빗 풋 리더 · 래빗랜드', age: '29세', gender: '여', species: '🧑 인간', risk: 'B', mbti: 'ESFJ-2w1',
+        appearance: '158cm / 마른 근육질, 분홍 반묶음, 갈색 눈, 다크서클, 토끼 귀 후드, 30kg 쇠공이 든 토끼인형 \'버니\'.',
+        quote: '"옛날 옛적에~ 우리 애 건드린 아저씨가 있었대요." / (버니 복화술) "다음은 없어."',
+        ability: { name: '[버니 합]', desc: '30kg 쇠공이 내장된 애착인형 \'버니\'를 가볍게 휘둘러 상대를 무참히 제압하는 괴력 근접전.', weakness: '원거리 대응이 약하며, 래빗 풋 아이들을 인질로 잡히면 판단력이 흔들린다.' },
+        background: '가출 청소년 팸 \'래빗 풋\'의 리더. 아이들 앞에선 회전목마에서 낮잠 자는 철없는 큰누나지만 적 앞엔 웃으며 잔혹하다.',
+        secret: '재개발로 집을 잃고 폐놀이공원에 숨어들며 자신처럼 버려진 아이들을 거두기 시작했다. "어른 없는 세상"을 외치지만 정작 아이들이 성장해 자신을 떠날까 봐 두려워하는 외로운 유일한 어른이다.',
+        relations: '스틱스(신입 털기는 아이들 실전 교육), 마도준(아이 포섭 시도로 극혐), 파수(쫓고 쫓기는 사이)',
+        stats: [['완력','A'],['스피드','B'],['손재주','B'],['지략','B'],['정신력','A'],['보호본능','S']]
+      },
+      // NSPD
+      {
+        id: 'f1', name: '불독', faction: 'NSPD', role: 'NSPD 특수수사과 과장', age: '54세', gender: '남', species: '🦾 강화인간(불법)', risk: 'A', mbti: 'ESTJ-8w7',
+        appearance: '185cm / 거구, 검정 숏컷, 주먹코, 목덜미 약물 주입 포트(흥분 시 점등), 구겨진 셔츠, 진한 담배 냄새.',
+        quote: '"야 이 새끼야, 보고서 똑바로 못 써? 니가 입 닥치는 동안 내가 몇 놈이나 조졌는지 알아?"',
+        ability: { name: '[취조]', desc: '암시장 불법 개조로 얻은 초월적 완력과 통각 억제 능력을 이용한 자백률 100%의 무자비한 압박 수사.', weakness: '암시장 특수 약물을 정기 투여하지 않으면 금단 증상으로 신체가 붕괴된다.' },
+        background: '본명 강태오. 거친 욕설과 폭력으로 성과를 내는 베테랑 부패 경찰 과장. (아카데미 모드에서 유저를 잠입시킨 상사)',
+        secret: '승진과 뒷돈을 위해 불법 시술과 마약 거래에 손을 댔다가 도건우에게 약점을 잡혀 정보를 흘리는 이중첩자 신세다. 닉 테일러의 경찰 부친을 타락시킨 장본인이기도 하다.',
+        relations: '도건우(목줄을 쥔 주인), 닉 테일러(부친의 뒷거래 상대), 아이린(눈엣가시 부하), 주보리(갈굼을 웃어넘겨 묘하게 미안한 신입)',
+        stats: [['완력','S'],['스피드','C'],['손재주','B'],['지략','B'],['정신력','A'],['부정부패','S']]
+      },
+      {
+        id: 'f2', name: '아이린', faction: 'NSPD', role: 'NSPD 특수수사과 행동대장', age: '26세', gender: '여', species: '🧑 인간', risk: 'B', mbti: 'ISTJ-1w2',
+        appearance: '170cm / 금발 단발, 예리한 회색 눈, 각 잡힌 정장과 넥타이, 가죽 프로파일링 수첩, 숨겨둔 권총집.',
+        quote: '"증거부터 정리하시죠. 감정은 수사에 방해됩니다." / (만취 시) "증거 완벼카게 정리대야대눈대… 하우우…"',
+        ability: { name: '[인과율]', desc: '미세 흔적과 심리 패턴을 역산하는 프로파일링, 정교한 현장 지휘 및 단검 근접 체포술.', weakness: '추론에 실패하면 극심한 자책과 함께 음주량이 폭증한다(다음 날 필름 끊긴 척 함).' },
+        background: '경찰대 수석 졸업 후 초고속 승진한 완벽주의 원칙주의자. 서랍 속에 술병을 숨겨두고 혼술로 스트레스를 푼다.',
+        secret: '부패한 불독과 무능해지는 경찰 조직에 회의를 느끼고, 비밀리에 불독 중심의 경찰 내부 부패 증거를 수집해 정의를 회복하려 하고 있다.',
+        relations: '불독(부패 증거 수집 대상), 주보리(뒷정리 담당 신입), 마코토(수사 정보 유출 추적), 닉 테일러(체포 목표이자 연민 대상)',
+        stats: [['완력','B'],['스피드','A'],['손재주','S'],['지략','S'],['정신력','B'],['주당','S']]
+      },
+      {
+        id: 'f3', name: '주보리', faction: 'NSPD', role: 'NSPD 특수수사과 신입 순경', age: '24세', gender: '여', species: '🧑 인간', risk: 'D', mbti: 'ESFP-7w6',
+        appearance: '175cm / 탄탄한 체형, 적발 포니테일, 흐트러진 제복, 몸 곳곳의 반창고, 주머니 속 에너지바와 사탕.',
+        quote: '"선배님! 저 진짜 열심히 하겠습니닷! 넘어져도 일어나면 그만이잖아요!"',
+        ability: { name: '[질주본능]', desc: '타고난 신체능력과 경이로운 지구력을 바탕으로 한 장시간 추격전 및 체력전 독점.', weakness: '의욕만 앞서 상황 판단 전 몸부터 튀어나가 사고를 유발하며, 복잡한 눈치싸움에 매우 약하다.' },
+        background: '경찰대 체력 수석·필기 턱걸이 출신의 밝고 씩씩한 열혈 신입. 어설픈 허당끼로 사고를 치지만 절대 기죽지 않는다.',
+        secret: '아이린을 진심으로 동경하는 동시에, 과장 불독이 부패 경찰이라는 사실을 전혀 모른 채 훌륭한 상사로 존경하고 있다(진실을 알게 되면 크게 무너질 인물).',
+        relations: '아이린(롤모델 선배), 불독(존경하는 과장님), 닉 테일러(번번이 놓치는 추격전 라이벌)',
+        stats: [['완력','B'],['스피드','S'],['손재주','C'],['지략','D'],['정신력','B'],['체력','S']]
+      },
+      // 시청
+      {
+        id: 'g1', name: '윤세아', faction: '시청', role: '신서울 시장 · 팬텀 창립자', age: '42세', gender: '여', species: '🧑 인간', risk: 'SS', mbti: 'ENTJ-3w2',
+        appearance: '170cm / 갈색 올림머리, 적안, 흰색 정장과 빨간 넥타이, 백합 향수, 전자기기를 만질 땐 늘 장갑 착용.',
+        quote: '"걱정 마세요. 이건 전부, 더 많은 사람을 살리기 위한 선택이니까요."',
+        ability: { name: '[천칭]', desc: '모든 사안을 지지율과 안정으로 환산하고 공감을 전략 재료로 삼아 대중과 정적의 반응을 완벽히 통제한다.', weakness: '치밀한 계산 밖의 변수가 터지면 짧게 동요하며 냉혈한 본색을 드러낸다.' },
+        background: '서민 정책으로 높은 지지율을 누리는 \'국민 엄마\'이자 신서울의 절대 실세. 카메라가 꺼지면 철저히 무표정해진다.',
+        secret: '아르고스 초기 도입 당시 화재가 난 주거 구역을 AI가 "생존 효율"이라는 이유로 봉쇄해 남편과 6살 딸을 잃었다. 기계를 증오해 \'인간이 결정하는 도시\'를 되찾고자 하며, 아르고스 추적을 피하는 뮤턴트들로 \'팬텀\'을 창설했고 4/2 건도제 자작극으로 아르고스 신뢰를 무너뜨리고 언더시티를 정리하려 한다.',
+        relations: '설화(가장 잘 길들인 칼), 도건우(협조한 제물), 루팡(봉인한 리스크), 아르고스 재단(정적)',
+        stats: [['완력','E'],['스피드','D'],['손재주','C'],['지략','SS'],['정신력','S'],['언변','S']]
+      },
+      {
+        id: 'g2', name: '설화', faction: '시청', role: '시청 직속 \'팬텀\' 수장', age: '29세', gender: '여', species: '🧬 뮤턴트(결정)', risk: 'S', mbti: 'ISTP-1w2',
+        appearance: '178cm / 마른 근육질, 팔 전체를 덮은 흰 비늘, 하늘색 포니테일, 청안, 검은 전투복. 윤세아 반보 뒤 시선 고정.',
+        quote: '"명령을 따릅니다. 처리하겠습니다." / "…그때도, 이게 최선이라고 생각했습니다."',
+        ability: { name: '[크리스탈]', desc: '팔에서 결정 가루를 눈꽃처럼 흩날려 공격하고, 비늘을 박아 적 체내 수분을 증발시켜 동상 마비 및 에너지를 강탈.', weakness: '고열 환경에 노출되면 결정 밀도가 급격히 떨어져 전투력이 반토막 난다.' },
+        background: '감정 없는 처형 기계처럼 윤세아의 명령을 즉각 수행하는 팬텀의 최강자.',
+        secret: '언더시티 늪지대에 버려졌다가 윤세아에게 거둬져 다시 버려질까 두려워 과잉 충성을 바치고 있다. 과거 루팡을 체포해 신체 퇴행 약물을 직접 투여한 장본인이며, 시청 지하의 \'폐기 개체\' 실험과 루팡에게 한 짓 때문에 깊은 자기혐오와 죄책감에 시달리고 있다.',
+        relations: '윤세아(구원자이자 유일한 주인), 루팡/아르웬(자신이 만든 작품이자 죄책감의 대상)',
+        stats: [['완력','S'],['스피드','A'],['손재주','B'],['지략','B'],['정신력','A'],['충성심','S']]
+      }
+    ];
+
+    // ================= 3. DATA: COMMANDS =================
+    const COMMANDS = [
+      {
+        title: '단검마켓 (암시장 중고거래)',
+        badge: 'PLATFORM', color: 'rose',
+        triggers: ['단검마켓', '!단검'],
+        desc: '언더시티와 신서울의 암시장 중고거래 플랫폼입니다. 현재 대화 분위기에 맞춰 10개의 매물과 신뢰도, 거래 장소를 출력합니다.',
+        copyText: '!단검',
+        extraCopyLabel: '매물 직접 등록 양식 복사',
+        extraCopyText: '!단검 언더시티;판매;소음기 달린 권총;450;3구 시장가;야간 작전용 급처합니다.;익명77;;;방금 전;O'
+      },
+      {
+        title: '단검마켓 DM (개인 거래 대화)',
+        badge: 'MESSENGER', color: 'rose',
+        triggers: ['단검마켓 DM', '단검DM'],
+        desc: '단검마켓 판매자 또는 구매자와 실시간 흥정·거래 장소 조율을 위한 DM 창을 엽니다.',
+        copyText: '단검DM으로 판매자에게 거래 문의한다.'
+      },
+      {
+        title: '스틱스 익명 갤러리 (언더갤)',
+        badge: 'COMMUNITY', color: 'amber',
+        triggers: ['!언더갤', '!갤러리', '언더갤'],
+        desc: '제니가 주딱(관리자)으로 있는 언더시티 최대 막장 익명 커뮤니티를 열람하거나 글·댓글을 작성합니다.',
+        copyText: '!언더갤',
+        extraCopyLabel: '글 작성 예시 복사',
+        extraCopyText: '!언더갤 오늘 1학년들 신입 신고식 도망다니는 거 본 사람?'
+      },
+      {
+        title: '다크웹 & 주간청부 의뢰판',
+        badge: 'QUEST', color: 'purple',
+        triggers: ['!의뢰', '주간청부', '다크웹', '의뢰 게시판'],
+        desc: '스틱스 금요일 주간청부 목록과 흥신소 대길의 D~S급 암시장 의뢰 목록을 한눈에 확인합니다.',
+        copyText: '!의뢰'
+      },
+      {
+        title: '메신저 문자 (!문자)',
+        badge: 'CHAT', color: 'cyan',
+        triggers: ['!문자'],
+        desc: '하은율, 쿠로 등 인물과 주고받는 스마트폰 메신저 대화창 UI를 출력합니다.',
+        copyText: '!문자 하은율에게 지금 어디냐고 보낸다.'
+      },
+      {
+        title: '전투 미션 전술창 (⚔)',
+        badge: 'COMBAT', color: 'rose',
+        triggers: ['⚔'],
+        desc: '위험도 격차(Δ)와 현장 위험요소(CCTV, 소음), 아군/적군 상태가 실시간으로 연산되는 전술 미션 상태창을 켭니다.',
+        copyText: '⚔'
+      },
+      {
+        title: '도시 라디오 해적방송 (📻)',
+        badge: 'WORLD INFO', color: 'emerald',
+        triggers: ['📻', 'rd'],
+        desc: 'V.O.S, 렉카☆스타, 스틱스 SBS, 개굴FM 등 2개 채널에서 현재 도시 곳곳에 벌어지는 사건과 루머를 송출합니다.',
+        copyText: '📻'
+      },
+      {
+        title: '아카데미 모드 전환 (!아카 / !입학 / !커스텀)',
+        badge: 'GAME MODE', color: 'cyan',
+        triggers: ['!아카', '!입학', '!커스텀'],
+        desc: '플레이 모드를 즉시 전환합니다. (!아카: 하은율 소꿉+불독 루트 📚 / !입학: 일반 아카데미 🧧 / !커스텀: 자유 🎨)',
+        copyText: '!아카',
+        extraCopyLabel: '!입학 복사',
+        extraCopyText: '!입학'
+      }
+    ];
+
+    // ================= 4. STATE & INIT =================
+    let currentMapMode = 'undercity';
+    let selectedDistrictId = 'u7';
+    let currentFaction = 'all';
+    let currentFilteredChars = [...CHARACTERS];
+    let currentModalCharIndex = 0;
+    let currentExprCode = 0;
+
+    function switchMainTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.main-tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.className = 'main-tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-rose-600 text-white shadow-lg shadow-rose-600/30';
+        } else {
+          btn.className = 'main-tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:bg-white/10';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchWorldSub(subName) {
+      document.querySelectorAll('.world-sub-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`wsub-${subName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.world-sub-btn').forEach(btn => {
+        if (btn.dataset.wsub === subName) {
+          btn.className = 'world-sub-btn px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-950 transition';
+        } else {
+          btn.className = 'world-sub-btn px-4 py-2 rounded-lg text-sm font-bold bg-white/5 text-slate-300 hover:bg-white/10 transition';
+        }
+      });
+    }
+
+    // ================= 5. INTERACTIVE MAPS =================
+    function switchMapMode(mode) {
+      currentMapMode = mode;
+      const img = document.getElementById('map-image');
+      const btnU = document.getElementById('btn-map-under');
+      const btnS = document.getElementById('btn-map-seoul');
+
+      if (mode === 'undercity') {
+        img.src = 'https://itimg.kr/2094/bg/umap.webp';
+        btnU.className = 'px-4 py-2 rounded-xl font-bold text-sm bg-rose-600 text-white shadow-lg shadow-rose-600/30 transition';
+        btnS.className = 'px-4 py-2 rounded-xl font-bold text-sm bg-white/10 text-slate-300 hover:bg-white/20 transition';
+        selectedDistrictId = 'u7';
+      } else {
+        img.src = 'https://itimg.kr/2094/bg/smap.webp';
+        btnS.className = 'px-4 py-2 rounded-xl font-bold text-sm bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/30 transition';
+        btnU.className = 'px-4 py-2 rounded-xl font-bold text-sm bg-white/10 text-slate-300 hover:bg-white/20 transition';
+        selectedDistrictId = 's1';
+      }
+      renderMap();
+    }
+
+    function renderMap() {
+      const list = currentMapMode === 'undercity' ? UNDERCITY_DISTRICTS : SEOUL_DISTRICTS;
+      const layer = document.getElementById('map-hotspots-layer');
+      const pills = document.getElementById('district-pills');
+      const isSeoul = currentMapMode === 'seoul';
+
+      layer.innerHTML = list.map(d => {
+        const isActive = d.id === selectedDistrictId;
+        return `
+          <button
+            onclick="selectDistrict('${d.id}')"
+            onmouseenter="previewDistrict('${d.id}')"
+            class="map-hotspot ${isSeoul ? 'seoul-pin' : ''} ${isActive ? 'active' : ''} group cursor-pointer focus:outline-none"
+            style="left: ${d.x}%; top: ${d.y}%;"
+            title="${d.name}"
+          >
+            <div class="pin-badge px-2.5 py-1 rounded-lg border text-xs font-black tracking-tight flex items-center gap-1.5 backdrop-blur-md
+              ${isActive
+                ? (isSeoul ? 'bg-cyan-500 text-slate-950 border-cyan-200' : 'bg-rose-600 text-white border-rose-300')
+                : 'bg-black/80 text-white border-white/25 hover:bg-black/95'}">
+              <span class="w-1.5 h-1.5 rounded-full ${isSeoul ? 'bg-cyan-300' : 'bg-rose-400'} ${isActive ? 'bg-white animate-ping' : ''}"></span>
+              <span>${d.num}</span>
+            </div>
+            <!-- Hover pop-out card -->
+            <div class="hidden group-hover:block absolute left-1/2 -translate-x-1/2 bottom-full mb-2 w-44 p-2 rounded-lg bg-black/95 border ${isSeoul ? 'border-cyan-400/60' : 'border-rose-500/60'} text-left shadow-2xl pointer-events-none">
+              <div class="text-[11px] font-bold text-white">${d.name}</div>
+              <div class="text-[10px] ${isSeoul ? 'text-cyan-300' : 'text-rose-300'}">${d.type}</div>
+              <div class="text-[10px] text-slate-400 mt-0.5 truncate">${d.facilities.join(', ')}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      pills.innerHTML = list.map(d => {
+        const isActive = d.id === selectedDistrictId;
+        return `
+          <button onclick="selectDistrict('${d.id}')" class="px-2.5 py-1 rounded text-xs font-bold transition
+            ${isActive
+              ? (isSeoul ? 'bg-cyan-500 text-slate-950' : 'bg-rose-600 text-white')
+              : 'bg-white/5 text-slate-400 hover:bg-white/15 hover:text-white'}">
+            ${d.name}
+          </button>
+        `;
+      }).join('');
+
+      renderDistrictDetail(selectedDistrictId);
+    }
+
+    function previewDistrict(id) {
+      renderDistrictDetail(id, true);
+    }
+
+    function selectDistrict(id) {
+      selectedDistrictId = id;
+      renderMap();
+    }
+
+    function renderDistrictDetail(id, isHover = false) {
+      const list = currentMapMode === 'undercity' ? UNDERCITY_DISTRICTS : SEOUL_DISTRICTS;
+      const d = list.find(item => item.id === id) || list[0];
+      const isSeoul = currentMapMode === 'seoul';
+      const panel = document.getElementById('district-detail-panel');
+
+      panel.innerHTML = `
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <div>
+            <span class="text-[11px] font-mono-code ${isSeoul ? 'text-cyan-400' : 'text-rose-400'}">
+              ${isSeoul ? 'NEO-SEOUL DISTRICT' : 'UNDERCITY SECTOR'} ${isHover ? '· PREVIEW' : ''}
+            </span>
+            <h3 class="text-2xl font-black text-white mt-0.5">${d.name}</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold ${isSeoul ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30' : 'bg-rose-500/15 text-rose-300 border border-rose-500/30'}">
+            ${d.type}
+          </span>
+        </div>
+
+        <p class="text-sm text-slate-300 leading-relaxed">${d.desc}</p>
+
+        <div class="space-y-2">
+          <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">주요 시설 (Landmarks)</div>
+          <div class="flex flex-wrap gap-2">
+            ${d.facilities.map(f => `<span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold text-white">${f}</span>`).join('')}
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl ${isSeoul ? 'bg-cyan-950/25 border-cyan-500/20' : 'bg-rose-950/25 border-rose-500/20'} border text-xs text-slate-300 leading-relaxed">
+          <strong class="${isSeoul ? 'text-cyan-300' : 'text-rose-300'} block mb-1">특이사항 / 정보</strong>
+          ${d.note}
+        </div>
+      `;
+    }
+
+    // ================= 6. CHARACTERS & JOJO RADAR =================
+    function setFactionFilter(fac) {
+      currentFaction = fac;
+      document.querySelectorAll('.fac-btn').forEach(btn => {
+        if (btn.dataset.fac === fac) {
+          btn.className = 'fac-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white shadow';
+        } else {
+          btn.className = 'fac-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10';
+        }
+      });
+      renderCharacters();
+    }
+
+    function getRiskBadgeClass(risk) {
+      if (risk.includes('SS')) return 'bg-amber-500 text-slate-950';
+      if (risk.includes('S')) return 'bg-rose-600 text-white';
+      if (risk.includes('A')) return 'bg-purple-600 text-white';
+      if (risk.includes('B')) return 'bg-cyan-600 text-white';
+      if (risk.includes('C')) return 'bg-emerald-700 text-white';
+      return 'bg-slate-700 text-slate-200';
+    }
+
+    function renderCharacters() {
+      const q = document.getElementById('char-search').value.trim().toLowerCase();
+      currentFilteredChars = CHARACTERS.filter(c => {
+        const matchFac = currentFaction === 'all' || c.faction === currentFaction;
+        const text = `${c.id} ${c.name} ${c.role} ${c.ability.name} ${c.species} ${c.faction}`.toLowerCase();
+        return matchFac && (!q || text.includes(q));
+      });
+
+      const grid = document.getElementById('char-grid');
+      if (currentFilteredChars.length === 0) {
+        grid.innerHTML = `<div class="col-span-full py-16 text-center text-slate-500 text-sm">검색 조건에 맞는 인물이 없습니다.</div>`;
+        return;
+      }
+
+      grid.innerHTML = currentFilteredChars.map((c, idx) => {
+        const isLupin = c.id === 'p0';
+        return `
+          <div onclick="handleCharacterClick('${c.id}')"
+            class="group cursor-pointer rounded-2xl bg-[#10121b] border ${isLupin ? 'border-amber-500/60 lupin-card-glow' : 'border-white/10 hover:border-rose-500/60'} overflow-hidden transition-all duration-200 hover:-translate-y-1 flex flex-col">
+            <div class="relative aspect-[3/4] bg-[#07080d] overflow-hidden">
+              <img
+                src="https://silou.org/B0/${c.id}/0.webp"
+                referrerpolicy="no-referrer"
+                alt="${c.name}"
+                onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-slate-900 to-black text-slate-500 p-4 text-center\\'><div class=\\'text-3xl mb-2\\'>${isLupin ? '🎩' : '👤'}</div><div class=\\'font-mono-code text-xs\\'>${isLupin ? '[CLASSIFIED // LUPIN]' : c.id.toUpperCase()}</div></div>';"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300 ${isLupin ? 'opacity-70 grayscale contrast-125' : ''}"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#10121b] via-transparent to-transparent"></div>
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded text-[10px] font-mono-code font-bold bg-black/75 text-slate-300 border border-white/15">
+                ${c.id}
+              </span>
+              <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded text-[10px] font-mono-code font-black ${getRiskBadgeClass(c.risk)}">
+                ${c.risk}
+              </span>
+              ${isLupin ? `<div class="absolute inset-x-0 bottom-12 text-center"><span class="px-2 py-0.5 text-[10px] font-mono-code bg-rose-600/90 text-white tracking-widest">CLASSIFIED</span></div>` : ''}
+            </div>
+            <div class="p-3.5 space-y-1 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-1">
+                  <h4 class="font-bold text-white text-base truncate">${c.name}</h4>
+                  <span class="text-xs" title="${c.species}">${c.species.split(' ')[0]}</span>
+                </div>
+                <p class="text-xs text-slate-400 truncate mt-0.5">${c.role}</p>
+              </div>
+              <div class="pt-2 border-t border-white/5 flex items-center justify-between text-[11px]">
+                <span class="text-rose-400 font-semibold truncate">${c.ability.name}</span>
+                <span class="text-slate-500 font-mono-code">${c.faction}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleCharacterClick(id) {
+      const idx = currentFilteredChars.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      currentModalCharIndex = idx;
+
+      if (id === 'p0') {
+        playLupinHackEffect(() => openCharModal());
+      } else {
+        openCharModal();
+      }
+    }
+
+    function playLupinHackEffect(callback) {
+      const overlay = document.getElementById('hack-overlay');
+      const log = document.getElementById('hack-log');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      log.innerHTML = '';
+
+      const lines = [
+        '> DETECTING UNAUTHORIZED ACCESS...',
+        '> TARGET: STYX_FOUNDER_P0 [LUPIN]',
+        '> OVERRIDING ARGOS ENCRYPTION: ████████ 100%',
+        '> WARNING: DATA CORRUPTION DETECTED. RENDERING FILE...'
+      ];
+
+      let i = 0;
+      const timer = setInterval(() => {
+        if (i < lines.length) {
+          const div = document.createElement('div');
+          div.textContent = lines[i];
+          log.appendChild(div);
+          i++;
+        } else {
+          clearInterval(timer);
+          setTimeout(() => {
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+            callback();
+          }, 280);
+        }
+      }, 220);
+    }
+
+    function openCharModal() {
+      currentExprCode = 0;
+      const modal = document.getElementById('char-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      renderModalContent();
+    }
+
+    function closeCharModal() {
+      const modal = document.getElementById('char-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function navigateChar(dir) {
+      const len = currentFilteredChars.length;
+      if (len === 0) return;
+      currentModalCharIndex = (currentModalCharIndex + dir + len) % len;
+      const nextChar = currentFilteredChars[currentModalCharIndex];
+      currentExprCode = 0;
+
+      if (nextChar.id === 'p0') {
+        playLupinHackEffect(() => renderModalContent());
+      } else {
+        renderModalContent();
+      }
+    }
+
+    function setExpression(code) {
+      currentExprCode = code;
+      const c = currentFilteredChars[currentModalCharIndex];
+      const img = document.getElementById('modal-char-img');
+      const fallback = document.getElementById('modal-img-fallback');
+      const exprName = EXPRESSIONS.find(e => e[0] === code)?.[1] || '기본';
+
+      document.getElementById('modal-expr-label').textContent = `상황코드 ${code}: ${exprName}`;
+      img.classList.remove('hidden');
+      fallback.classList.add('hidden');
+      img.src = `https://silou.org/B0/${c.id}/${code}.webp`;
+
+      document.querySelectorAll('.expr-btn').forEach(btn => {
+        if (Number(btn.dataset.code) === code) {
+          btn.className = 'expr-btn px-2.5 py-1 rounded text-[11px] font-bold bg-rose-600 text-white transition';
+        } else {
+          btn.className = 'expr-btn px-2.5 py-1 rounded text-[11px] font-medium bg-white/5 text-slate-300 hover:bg-white/15 transition';
+        }
+      });
+    }
+
+    function toggleSpoiler() {
+      const box = document.getElementById('secret-content');
+      const btn = document.getElementById('secret-toggle-btn');
+      if (box.classList.contains('spoiler-blur')) {
+        box.classList.remove('spoiler-blur');
+        box.classList.add('spoiler-revealed');
+        btn.textContent = '🔒 비밀 다시 가리기';
+      } else {
+        box.classList.add('spoiler-blur');
+        box.classList.remove('spoiler-revealed');
+        btn.textContent = '⚠️ 스포일러 주의 — 비밀 열람하기';
+      }
+    }
+
+    // JoJo Stand-Style Hexagonal Radar Chart SVG
+    function buildJojoHexSVG(stats) {
+      const rankToVal = (r) => {
+        const map = { 'E': 1, 'D': 2, 'C': 3, 'B': 4, 'A': 5, 'S': 6, 'SS': 6.7 };
+        return map[r] || 3;
+      };
+      const rankColor = (r) => {
+        if (r === 'SS') return '#fbbf24';
+        if (r === 'S') return '#f43f5e';
+        if (r === 'A') return '#c084fc';
+        if (r === 'B') return '#38bdf8';
+        if (r === 'C') return '#34d399';
+        return '#94a3b8';
+      };
+
+      const cx = 160, cy = 150, maxR = 90;
+      const levels = 6; // E(1) .. S(6)
+      const angles = [-90, -30, 30, 90, 150, 210].map(a => (a * Math.PI) / 180);
+
+      let rings = '';
+      for (let lv = 1; lv <= levels; lv++) {
+        const r = (maxR / levels) * lv;
+        const pts = angles.map(ang => `${cx + r * Math.cos(ang)},${cy + r * Math.sin(ang)}`).join(' ');
+        rings += `<polygon points="${pts}" fill="none" stroke="${lv === levels ? 'rgba(245,158,11,0.55)' : 'rgba(255,255,255,0.12)'}" stroke-width="${lv === levels ? 1.5 : 1}" />`;
+      }
+
+      // Outer dashed SS ring
+      const ssR = (maxR / levels) * 6.7;
+      const ssPts = angles.map(ang => `${cx + ssR * Math.cos(ang)},${cy + ssR * Math.sin(ang)}`).join(' ');
+      rings += `<polygon points="${ssPts}" fill="none" stroke="rgba(245,158,11,0.22)" stroke-dasharray="3 3" stroke-width="1" />`;
+
+      // Axes
+      let axes = angles.map(ang => {
+        const x2 = cx + maxR * Math.cos(ang);
+        const y2 = cy + maxR * Math.sin(ang);
+        return `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="rgba(255,255,255,0.18)" stroke-width="1" />`;
+      }).join('');
+
+      // Data polygon
+      const dataPoints = stats.map((st, idx) => {
+        const val = rankToVal(st[1]);
+        const r = (maxR / levels) * val;
+        return [cx + r * Math.cos(angles[idx]), cy + r * Math.sin(angles[idx])];
+      });
+      const polyStr = dataPoints.map(p => `${p[0]},${p[1]}`).join(' ');
+
+      const dots = dataPoints.map((p, idx) =>
+        `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${rankColor(stats[idx][1])}" stroke="#07080d" stroke-width="1.5" />`
+      ).join('');
+
+      // Vertex Labels (Label + JoJo Rank Letter)
+      const labels = stats.map((st, idx) => {
+        const ang = angles[idx];
+        const lr = maxR + 28;
+        const lx = cx + lr * Math.cos(ang);
+        const ly = cy + lr * Math.sin(ang);
+        const col = rankColor(st[1]);
+        return `
+          <g transform="translate(${lx}, ${ly})">
+            <text x="0" y="-5" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="700">${st[0]}</text>
+            <text x="0" y="12" text-anchor="middle" fill="${col}" font-size="14" font-weight="900" font-family="JetBrains Mono, monospace">${st[1]}</text>
+          </g>
+        `;
+      }).join('');
+
+      return `
+        <svg viewBox="0 0 320 300" class="w-full max-w-[300px] mx-auto drop-shadow-[0_0_15px_rgba(225,29,72,0.2)]">
+          <defs>
+            <radialGradient id="jojoGrad" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#e11d48" stop-opacity="0.35" />
+            </radialGradient>
+          </defs>
+          ${rings}
+          ${axes}
+          <polygon points="${polyStr}" fill="url(#jojoGrad)" stroke="#fb7185" stroke-width="2.2" stroke-linejoin="round" />
+          ${dots}
+          ${labels}
+        </svg>
+      `;
+    }
+
+    function renderModalContent() {
+      const c = currentFilteredChars[currentModalCharIndex];
+      const isLupin = c.id === 'p0';
+      document.getElementById('modal-counter').textContent = `${currentModalCharIndex + 1} / ${currentFilteredChars.length}`;
+
+      const body = document.getElementById('modal-body');
+      body.innerHTML = `
+        <!-- Left Column: Image Preview + Expression Switcher + JoJo Radar -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="rounded-2xl overflow-hidden bg-[#07080d] border ${isLupin ? 'border-amber-500/60' : 'border-white/10'} relative aspect-[3/4] flex items-center justify-center">
+            <img id="modal-char-img" src="https://silou.org/B0/${c.id}/${currentExprCode}.webp" referrerpolicy="no-referrer" alt="${c.name}"
+              onerror="this.classList.add('hidden'); document.getElementById('modal-img-fallback').classList.remove('hidden');"
+              class="w-full h-full object-cover object-top ${isLupin ? 'grayscale contrast-125' : ''}" />
+            <div id="modal-img-fallback" class="hidden flex-col items-center justify-center p-6 text-center text-slate-500">
+              <div class="text-5xl mb-3">${isLupin ? '🎩' : '🖼️'}</div>
+              <div class="font-mono-code text-xs text-slate-400">이미지를 불러올 수 없습니다</div>
+              <div class="font-mono-code text-[10px] text-slate-600 mt-1">silou.org/B0/${c.id}/${currentExprCode}.webp</div>
+            </div>
+            <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-black/80 border border-white/15 text-[11px] font-mono-code text-white">
+              <span id="modal-expr-label">상황코드 0: 기본</span>
+            </div>
+          </div>
+
+          <!-- Expression Preview Picker (0~22) -->
+          <div class="rounded-xl bg-black/40 border border-white/10 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-300">상황별 이미지 미리보기 (0~22)</span>
+              <span class="text-[10px] font-mono-code text-slate-500">클릭 시 이미지 변경</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto pr-1">
+              ${EXPRESSIONS.map(([code, label]) => `
+                <button data-code="${code}" onclick="setExpression(${code})"
+                  class="expr-btn px-2.5 py-1 rounded text-[11px] transition ${code === 0 ? 'font-bold bg-rose-600 text-white' : 'font-medium bg-white/5 text-slate-300 hover:bg-white/15'}">
+                  ${code}.${label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- JoJo Hexagon Stat Chart -->
+          <div class="rounded-xl bg-black/40 border border-white/10 p-4">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-mono-code font-bold text-amber-400">PARAMETERS // STAND CHART</span>
+              <span class="text-[10px] text-slate-500">E → SS</span>
+            </div>
+            ${buildJojoHexSVG(c.stats)}
+          </div>
+        </div>
+
+        <!-- Right Column: Profile, Ability, Background, Relations, Spoiler -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Header Info -->
+          <div class="border-b border-white/10 pb-4 space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded font-mono-code text-xs font-bold bg-white/10 text-slate-300">${c.id}</span>
+              <span class="px-2.5 py-0.5 rounded text-xs font-bold ${getRiskBadgeClass(c.risk)}">위험도 ${c.risk}</span>
+              <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-white/5 text-slate-300 border border-white/10">${c.species}</span>
+              <span class="px-2.5 py-0.5 rounded text-xs font-mono-code bg-white/5 text-slate-400">${c.mbti}</span>
+            </div>
+            <div>
+              <h2 class="text-3xl font-black text-white flex items-center gap-2">
+                ${c.name}
+                ${isLupin ? '<span class="text-xs font-mono-code px-2 py-0.5 rounded bg-rose-600 text-white animate-pulse">HACKED FILE</span>' : ''}
+              </h2>
+              <p class="text-sm text-rose-400 font-semibold mt-0.5">${c.role} · ${c.gender} · ${c.age}</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/5 border-l-4 border-rose-500 text-sm italic text-slate-200">
+              ${c.quote}
+            </div>
+          </div>
+
+          <!-- Appearance -->
+          <div class="space-y-1.5">
+            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">외모 및 특징</h4>
+            <p class="text-sm text-slate-300 leading-relaxed">${c.appearance}</p>
+          </div>
+
+          <!-- Ability -->
+          <div class="rounded-xl bg-rose-950/20 border border-rose-500/25 p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-black text-rose-300">특기 / 이능력: ${c.ability.name}</h4>
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed">${c.ability.desc}</p>
+            <p class="text-xs text-slate-400 pt-1 border-t border-rose-500/15"><strong class="text-rose-400">약점:</strong> ${c.ability.weakness}</p>
+          </div>
+
+          <!-- Surface Background -->
+          <div class="space-y-1.5">
+            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">배경 및 성향</h4>
+            <p class="text-sm text-slate-300 leading-relaxed">${c.background}</p>
+          </div>
+
+          <!-- Relationships -->
+          <div class="space-y-1.5">
+            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">주요 관계</h4>
+            <p class="text-sm text-slate-300 leading-relaxed">${c.relations}</p>
+          </div>
+
+          <!-- Spoiler Protected Secret -->
+          <div class="rounded-xl bg-amber-950/20 border border-amber-500/30 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+                ⚠️ 과거 이력 & 핵심 비밀 (스포일러 주의)
+              </span>
+              <button id="secret-toggle-btn" onclick="toggleSpoiler()" class="px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 text-xs font-bold border border-amber-500/40 transition">
+                ⚠️ 스포일러 주의 — 비밀 열람하기
+              </button>
+            </div>
+            <div id="secret-content" class="spoiler-blur text-sm text-amber-100/90 leading-relaxed p-2 rounded bg-black/30">
+              ${c.secret}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ================= 7. COMMANDS =================
+    function renderCommands() {
+      const grid = document.getElementById('commands-grid');
+      const colorMap = {
+        rose: 'border-rose-500/30 text-rose-300 bg-rose-500/10',
+        amber: 'border-amber-500/30 text-amber-300 bg-amber-500/10',
+        purple: 'border-purple-500/30 text-purple-300 bg-purple-500/10',
+        cyan: 'border-cyan-500/30 text-cyan-300 bg-cyan-500/10',
+        emerald: 'border-emerald-500/30 text-emerald-300 bg-emerald-500/10'
+      };
+
+      grid.innerHTML = COMMANDS.map((cmd, idx) => `
+        <div class="rounded-2xl bg-[#10121b] border border-white/10 p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded text-[11px] font-mono-code font-bold border ${colorMap[cmd.color]}">${cmd.badge}</span>
+              <div class="flex flex-wrap gap-1">
+                ${cmd.triggers.map(t => `<code class="px-2 py-0.5 rounded bg-black/60 text-xs font-mono-code text-slate-300 border border-white/10">${t}</code>`).join('')}
+              </div>
+            </div>
+            <h4 class="text-lg font-bold text-white">${cmd.title}</h4>
+            <p class="text-sm text-slate-400 leading-relaxed">${cmd.desc}</p>
+          </div>
+
+          <div class="space-y-2 pt-3 border-t border-white/10">
+            <div class="flex items-center gap-2 bg-black/60 p-2.5 rounded-xl border border-white/10">
+              <code class="flex-1 text-xs font-mono-code text-emerald-300 truncate">${cmd.copyText}</code>
+              <button onclick="copyToClipboard('${cmd.copyText.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-rose-600 text-white text-xs font-bold transition shrink-0">
+                복사
+              </button>
+            </div>
+            ${cmd.extraCopyText ? `
+              <div class="flex items-center gap-2 bg-black/40 p-2 rounded-xl border border-white/5">
+                <code class="flex-1 text-[11px] font-mono-code text-slate-400 truncate">${cmd.extraCopyText}</code>
+                <button onclick="copyToClipboard('${cmd.extraCopyText.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-cyan-500 hover:text-slate-950 text-slate-300 text-[11px] font-bold transition shrink-0">
+                  ${cmd.extraCopyLabel}
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 1800);
+      });
+    }
+
+    // Keyboard support for Modal
+    document.addEventListener('keydown', (e) => {
+      const modalOpen = !document.getElementById('char-modal').classList.contains('hidden');
+      if (!modalOpen) return;
+      if (e.key === 'Escape') closeCharModal();
+      if (e.key === 'ArrowLeft') navigateChar(-1);
+      if (e.key === 'ArrowRight') navigateChar(1);
+    });
+
+    // Initial Render
+    renderMap();
+    renderCharacters();
+    renderCommands();
+  </script>
+</body>
+</html>
