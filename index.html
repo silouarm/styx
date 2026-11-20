@@ -40,28 +40,34 @@
       background-size: 36px 36px;
     }
 
-    /* Transparent Logo High-Readability Plates */
-    .logo-plate-metallic {
-      background: radial-gradient(circle at 30% 25%, #aeb9c8 0%, #6c7a8d 60%, #475569 100%);
-      box-shadow: inset 0 1px 2px rgba(255,255,255,0.45), inset 0 -2px 6px rgba(0,0,0,0.5), 0 6px 16px rgba(0,0,0,0.55);
-    }
-    .logo-plate-light {
-      background: radial-gradient(circle at 30% 25%, #f8fafc 0%, #e2e8f0 70%, #cbd5e1 100%);
-      box-shadow: inset 0 1px 2px rgba(255,255,255,0.9), 0 6px 16px rgba(0,0,0,0.45);
+    /* Clean White Logo Backgrounds */
+    .logo-plate-white {
+      background-color: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
     .logo-plate-dark {
-      background: radial-gradient(circle at 30% 25%, #1e293b 0%, #0f172a 70%, #020617 100%);
-      box-shadow: inset 0 1px 2px rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.65);
+      background-color: #0f172a;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
     }
     .logo-img {
-      filter: drop-shadow(0 0 1.5px rgba(255,255,255,0.75)) drop-shadow(0 2px 5px rgba(0,0,0,0.75));
       transition: transform 0.25s ease;
     }
 
-    /* 3D Floating Clipped District Animation */
+    /* Detached 3D Floating Map Piece Animation (Base map stays 100% bright!) */
+    .district-socket {
+      opacity: 0;
+      background: rgba(3, 5, 10, 0.85);
+      transition: opacity 0.24s ease;
+      pointer-events: none;
+    }
+    .district-float-wrap.is-hovered .district-socket,
+    .district-float-wrap.is-selected .district-socket {
+      opacity: 1;
+    }
+
     .district-lift {
       opacity: 0;
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), filter 0.34s ease, opacity 0.24s ease;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), filter 0.32s ease, opacity 0.2s ease;
       will-change: transform, opacity, filter;
     }
     .district-float-wrap.is-selected .district-lift {
@@ -70,30 +76,31 @@
     }
     .district-float-wrap.is-hovered .district-lift {
       opacity: 1;
-      transform: translateY(-16px) scale(1.07);
+      transform: translateY(-14px) scale(1.06);
     }
     .district-float-wrap.seoul-piece.is-selected .district-lift {
-      filter: drop-shadow(0 10px 14px rgba(0,0,0,0.85)) drop-shadow(0 0 10px rgba(34,211,238,0.65));
+      filter: drop-shadow(0 10px 10px rgba(0,0,0,0.85)) drop-shadow(0 0 8px rgba(34,211,238,0.6));
     }
     .district-float-wrap.seoul-piece.is-hovered .district-lift {
-      filter: drop-shadow(0 20px 24px rgba(0,0,0,0.95)) drop-shadow(0 0 18px rgba(34,211,238,0.95));
+      filter: drop-shadow(0 18px 16px rgba(0,0,0,0.92)) drop-shadow(0 0 14px rgba(34,211,238,0.9));
     }
     .district-float-wrap.under-piece.is-selected .district-lift {
-      filter: drop-shadow(0 10px 14px rgba(0,0,0,0.85)) drop-shadow(0 0 10px rgba(249,115,22,0.65));
+      filter: drop-shadow(0 10px 10px rgba(0,0,0,0.85)) drop-shadow(0 0 8px rgba(249,115,22,0.6));
     }
     .district-float-wrap.under-piece.is-hovered .district-lift {
-      filter: drop-shadow(0 20px 24px rgba(0,0,0,0.95)) drop-shadow(0 0 18px rgba(244,63,94,0.95));
+      filter: drop-shadow(0 18px 16px rgba(0,0,0,0.92)) drop-shadow(0 0 14px rgba(244,63,94,0.9));
     }
 
-    .district-tooltip {
+    /* Side Description Card beside the lifted District */
+    .district-side-card {
       opacity: 0;
-      transform: translate(-50%, 6px) scale(0.95);
+      transform: translateY(-50%) scale(0.94);
       transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
-    .district-float-wrap.is-hovered .district-tooltip {
+    .district-float-wrap.is-hovered .district-side-card {
       opacity: 1;
-      transform: translate(-50%, 0) scale(1);
+      transform: translateY(-50%) scale(1);
     }
 
     /* Styx SVG Building Floors */
@@ -127,11 +134,9 @@
       box-shadow: -3px 0 15px rgba(225,29,72,0.55), 3px 0 15px rgba(6,182,212,0.55);
     }
 
-    /* Spoiler Blur */
     .spoiler-blur { filter: blur(7px); user-select: none; transition: filter 0.3s ease; }
     .spoiler-revealed { filter: blur(0); user-select: text; }
 
-    /* Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #07080d; }
     ::-webkit-scrollbar-thumb { background: #262938; border-radius: 3px; }
@@ -145,7 +150,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="h-14 sm:h-16 flex items-center justify-between gap-3">
         <div onclick="switchMainTab('overview')" class="flex items-center gap-3 cursor-pointer group min-w-0">
-          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg logo-plate-metallic border border-white/20 p-1 flex items-center justify-center shrink-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl logo-plate-white border border-slate-200 p-1.5 flex items-center justify-center shrink-0">
             <img src="https://silou.org/B0/logo/7.webp" referrerpolicy="no-referrer" alt="STYX" class="w-full h-full object-contain logo-img group-hover:scale-110" onerror="this.style.display='none'" />
           </div>
           <div class="min-w-0">
@@ -212,24 +217,24 @@
 
           <div class="grid md:grid-cols-2 gap-4 pt-2">
             <div onclick="goToSection('world', 'seoul')" class="cursor-pointer group rounded-2xl bg-[#071726]/75 hover:bg-[#092136] border border-cyan-500/25 hover:border-cyan-400/60 p-5 transition flex items-center gap-4">
-              <div class="w-16 h-16 rounded-xl logo-plate-metallic border border-cyan-400/30 p-2 shrink-0 flex items-center justify-center">
+              <div class="w-16 h-16 rounded-xl logo-plate-white border border-slate-200 p-2 shrink-0 flex items-center justify-center">
                 <img src="https://silou.org/B0/logo/1.webp" referrerpolicy="no-referrer" alt="신서울" class="w-full h-full object-contain logo-img group-hover:scale-110" />
               </div>
               <div class="flex-1 min-w-0">
                 <div class="text-[10px] font-mono-code text-cyan-400 font-semibold">ABOVE GROUND · ORDER & SURVEILLANCE</div>
                 <h3 class="text-lg font-bold text-white mt-0.5">신서울 (NEW SEOUL)</h3>
-                <p class="text-xs text-slate-400 mt-1">AI 아르고스 통제 사회 · 1~5등급 계급제 · 12개 구역 →</p>
+                <p class="text-xs text-slate-400 mt-1">AI 아르고스 통제 사회 · 1~5등급 계급제 · 구역 지도 탐색 →</p>
               </div>
             </div>
 
             <div onclick="goToSection('world', 'undercity')" class="cursor-pointer group rounded-2xl bg-[#210f08]/75 hover:bg-[#2d140a] border border-orange-500/25 hover:border-orange-400/60 p-5 transition flex items-center gap-4">
-              <div class="w-16 h-16 rounded-xl logo-plate-metallic border border-orange-400/30 p-2 shrink-0 flex items-center justify-center">
+              <div class="w-16 h-16 rounded-xl logo-plate-white border border-slate-200 p-2 shrink-0 flex items-center justify-center">
                 <img src="https://silou.org/B0/logo/2.webp" referrerpolicy="no-referrer" alt="언더시티" class="w-full h-full object-contain logo-img group-hover:scale-110" />
               </div>
               <div class="flex-1 min-w-0">
                 <div class="text-[10px] font-mono-code text-orange-400 font-semibold">DEPTH -150M · LAWLESS & SURVIVAL</div>
                 <h3 class="text-lg font-bold text-white mt-0.5">언더시티 (UNDERCITY)</h3>
-                <p class="text-xs text-slate-400 mt-1">아르고스 감시 사각지대 · 범죄 카르텔 · 10개 구역 →</p>
+                <p class="text-xs text-slate-400 mt-1">아르고스 감시 사각지대 · 범죄 카르텔 · 10개 구역 탐색 →</p>
               </div>
             </div>
           </div>
@@ -244,7 +249,7 @@
       <!-- Key Metrics -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-5"><div class="text-[10px] font-mono-code text-slate-500">TIMELINE</div><div class="font-display text-3xl font-bold text-white mt-1">2100</div><div class="text-xs text-slate-400 mt-1">대격변 이후 대한민국</div></div>
-        <div class="rounded-2xl bg-[#0d1017] border border-cyan-500/20 p-5"><div class="text-[10px] font-mono-code text-cyan-400">SEOUL DISTRICTS</div><div class="font-display text-3xl font-bold text-cyan-300 mt-1">12 <span class="text-xs font-normal text-slate-400">/ 1,000만</span></div><div class="text-xs text-slate-400 mt-1">초고층 스마트 감시 도시</div></div>
+        <div class="rounded-2xl bg-[#0d1017] border border-cyan-500/20 p-5"><div class="text-[10px] font-mono-code text-cyan-400">SEOUL DISTRICTS</div><div class="font-display text-3xl font-bold text-cyan-300 mt-1">12 <span class="text-xs font-normal text-slate-400">/ 1,000만</span></div><div class="text-xs text-slate-400 mt-1">핵심 12구 + 외곽 13구</div></div>
         <div class="rounded-2xl bg-[#0d1017] border border-orange-500/20 p-5"><div class="text-[10px] font-mono-code text-orange-400">UNDER DISTRICTS</div><div class="font-display text-3xl font-bold text-orange-300 mt-1">10 <span class="text-xs font-normal text-slate-400">/ 30만</span></div><div class="text-xs text-slate-400 mt-1">자생적 불법 지하 도시</div></div>
         <div class="rounded-2xl bg-[#0d1017] border border-rose-500/20 p-5"><div class="text-[10px] font-mono-code text-rose-400">VERTICAL DEPTH</div><div class="font-display text-3xl font-bold text-rose-400 mt-1">-150m</div><div class="text-xs text-slate-400 mt-1">2호선 성수 심야차 30분</div></div>
       </div>
@@ -252,10 +257,7 @@
       <!-- Threat Rank Bar -->
       <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 sm:p-8 space-y-5">
         <div class="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <span class="text-[11px] font-mono-code text-rose-400 font-semibold">01 / THE MEASURE OF THREAT</span>
-            <h2 class="text-2xl font-bold text-white mt-1">한계를 넘어서는 위험도 체계</h2>
-          </div>
+          <div><span class="text-[11px] font-mono-code text-rose-400 font-semibold">01 / THE MEASURE OF THREAT</span><h2 class="text-2xl font-bold text-white mt-1">한계를 넘어서는 위험도 체계</h2></div>
           <span class="text-xs text-slate-400">등급을 클릭해 기준과 대표 인물을 확인하세요</span>
         </div>
         <div id="home-threat-tabs" class="flex flex-wrap gap-2"></div>
@@ -265,21 +267,12 @@
       <!-- Factions Preview -->
       <div class="space-y-4">
         <div class="flex items-center justify-between">
-          <div>
-            <span class="text-[11px] font-mono-code text-orange-400 font-semibold">02 / MAJOR FACTIONS</span>
-            <h2 class="text-2xl font-bold text-white mt-1">양대 세계의 주요 세력</h2>
-          </div>
+          <div><span class="text-[11px] font-mono-code text-orange-400 font-semibold">02 / MAJOR FACTIONS</span><h2 class="text-2xl font-bold text-white mt-1">양대 세계의 주요 세력</h2></div>
           <button onclick="goToSection('directory', 'factions')" class="text-xs font-semibold text-rose-400 hover:underline">전체 세력 · 로고 보기 →</button>
         </div>
         <div class="grid md:grid-cols-2 gap-5">
-          <div class="rounded-2xl bg-[#081522]/60 border border-cyan-500/20 p-5 space-y-3">
-            <div class="text-[11px] font-mono-code text-cyan-400 font-semibold">NEW SEOUL FORCES</div>
-            <div class="grid grid-cols-2 gap-3" id="home-seoul-factions"></div>
-          </div>
-          <div class="rounded-2xl bg-[#1d0e0a]/60 border border-orange-500/20 p-5 space-y-3">
-            <div class="text-[11px] font-mono-code text-orange-400 font-semibold">UNDERCITY FORCES</div>
-            <div class="grid grid-cols-2 gap-3" id="home-under-factions"></div>
-          </div>
+          <div class="rounded-2xl bg-[#081522]/60 border border-cyan-500/20 p-5 space-y-3"><div class="text-[11px] font-mono-code text-cyan-400 font-semibold">NEW SEOUL FORCES</div><div class="grid grid-cols-2 gap-3" id="home-seoul-factions"></div></div>
+          <div class="rounded-2xl bg-[#1d0e0a]/60 border border-orange-500/20 p-5 space-y-3"><div class="text-[11px] font-mono-code text-orange-400 font-semibold">UNDERCITY FORCES</div><div class="grid grid-cols-2 gap-3" id="home-under-factions"></div></div>
         </div>
       </div>
 
@@ -287,7 +280,7 @@
       <div class="rounded-2xl bg-gradient-to-r from-[#10131e] via-[#0d1017] to-[#181015] border border-white/10 p-6 sm:p-8 space-y-6">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div class="flex items-center gap-5">
-            <div class="w-20 h-20 rounded-2xl logo-plate-metallic border border-white/25 p-2.5 shrink-0 flex items-center justify-center">
+            <div class="w-20 h-20 rounded-2xl logo-plate-white border border-slate-200 p-2.5 shrink-0 flex items-center justify-center">
               <img src="https://silou.org/B0/logo/7.webp" referrerpolicy="no-referrer" alt="STYX LOGO" class="w-full h-full object-contain logo-img" />
             </div>
             <div>
@@ -322,27 +315,27 @@
     <!-- ==================== 02. WORLD DATABASE ==================== -->
     <section id="tab-world" class="tab-section hidden space-y-6">
       <div class="flex flex-wrap gap-2 border-b border-white/[0.08] pb-4">
-        <button onclick="switchWorldSub('seoul')" data-wsub="seoul" class="world-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-cyan-500 text-slate-950">신서울 (12구 지도)</button>
-        <button onclick="switchWorldSub('undercity')" data-wsub="undercity" class="world-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">언더시티 (10구 지도)</button>
+        <button onclick="switchWorldSub('seoul')" data-wsub="seoul" class="world-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-cyan-500 text-slate-950">신서울 지도 (25구)</button>
+        <button onclick="switchWorldSub('undercity')" data-wsub="undercity" class="world-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">언더시티 지도 (10구)</button>
         <button onclick="switchWorldSub('system')" data-wsub="system" class="world-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">시스템 DB (등급·경제·교통·종교)</button>
         <button onclick="switchWorldSub('timeline')" data-wsub="timeline" class="world-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">역사 연표</button>
       </div>
 
-      <!-- Interactive 3D Pop-out Map Container -->
+      <!-- Interactive Map Container -->
       <div id="wsub-map-container" class="space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <span id="world-map-eyebrow" class="text-[11px] font-mono-code text-cyan-400 font-semibold">ABOVE GROUND // 12 DISTRICTS</span>
+            <span id="world-map-eyebrow" class="text-[11px] font-mono-code text-cyan-400 font-semibold">ABOVE GROUND // NEO SEOUL</span>
             <h2 id="world-map-title" class="text-2xl font-bold text-white mt-0.5">신서울 구역 데이터베이스</h2>
           </div>
-          <p class="text-xs text-slate-400">💡 지도 속 구역에 커서를 올리면 해당 구역이 공중으로 떠오르며 정보가 표시됩니다.</p>
+          <p class="text-xs text-slate-400">💡 지도 위 각 구역에 커서를 올리면 해당 구역이 분리되어 떠오르고 옆에 설명이 표시됩니다.</p>
         </div>
 
         <div class="grid lg:grid-cols-12 gap-6 items-start">
           <div class="lg:col-span-7 rounded-2xl bg-[#0a0c13] border border-white/[0.08] p-3">
-            <!-- Base Map + Clipped Floating District Overlays -->
+            <!-- Base Map stays 100% bright & crisp! -->
             <div id="map-surface" onmouseleave="unhoverDistrict()" class="relative w-full rounded-xl bg-black">
-              <img id="map-base-img" src="https://itimg.kr/2094/bg/smap.webp" referrerpolicy="no-referrer" alt="지도" class="w-full h-auto block rounded-xl transition-all duration-300 select-none" />
+              <img id="map-base-img" src="https://itimg.kr/2094/bg/smap.webp" referrerpolicy="no-referrer" alt="지도" class="w-full h-auto block rounded-xl select-none" />
               <div id="map-overlays-layer" class="absolute inset-0"></div>
             </div>
             <!-- Quick District Buttons -->
@@ -435,7 +428,7 @@
       <!-- Styx Overview -->
       <div id="ssub-overview" class="styx-sub-panel space-y-6">
         <div class="rounded-2xl bg-[#10131d] border border-white/10 p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-center">
-          <div class="w-28 h-28 rounded-2xl logo-plate-metallic border border-white/25 p-3 shrink-0 flex items-center justify-center">
+          <div class="w-28 h-28 rounded-2xl logo-plate-white border border-slate-200 p-3 shrink-0 flex items-center justify-center">
             <img src="https://silou.org/B0/logo/7.webp" referrerpolicy="no-referrer" alt="STYX" class="w-full h-full object-contain logo-img" />
           </div>
           <div class="space-y-3">
@@ -565,30 +558,30 @@
         <div class="md:col-span-2 rounded-2xl bg-gradient-to-r from-[#1a1014] to-[#0d1017] border border-rose-500/25 p-6 space-y-3"><div class="flex justify-between items-center"><span class="text-[11px] font-mono-code text-rose-400">FRIDAY MISSION // 전교생</span><button onclick="goToChar('p1')" class="text-xs px-2.5 py-1 rounded bg-rose-600 hover:bg-rose-500 text-white font-semibold transition">총괄: 교장 니퍼 →</button></div><h4 class="text-xl font-bold text-white">금요일 종합 실습: 주간청부</h4><p class="text-xs text-slate-300 leading-relaxed">매주 금요일 흥신소 대길에서 수주한 3개 의뢰 중 1개를 선택해 수행합니다. 4대 전공을 결합한 실전 탈취·잠입·협상 미션이며, 실패 시 벌점 또는 늪지대 특별교육 행.</p></div>
       </div>
 
-      <!-- Clubs -->
+      <!-- Clubs (White Logo Backgrounds!) -->
       <div id="ssub-clubs" class="styx-sub-panel hidden grid md:grid-cols-2 gap-5">
         <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4">
-          <div class="flex items-center gap-4"><div class="w-16 h-16 rounded-xl logo-plate-metallic border border-white/25 p-2 shrink-0 flex items-center justify-center"><img src="https://silou.org/B0/logo/12.webp" referrerpolicy="no-referrer" alt="로다위" class="w-full h-full object-contain logo-img" /></div><div><div class="text-[10px] font-mono-code text-amber-400">ROBOT RESTORATION CLUB</div><h4 class="text-lg font-bold text-white">로봇을 다시 위대하게 (로다위)</h4><div class="text-xs text-slate-400">소속: 시링크스(부장), 제나</div></div></div>
+          <div class="flex items-center gap-4"><div class="w-16 h-16 rounded-xl logo-plate-white border border-slate-200 p-2 shrink-0 flex items-center justify-center"><img src="https://silou.org/B0/logo/12.webp" referrerpolicy="no-referrer" alt="로다위" class="w-full h-full object-contain logo-img" /></div><div><div class="text-[10px] font-mono-code text-amber-400">ROBOT RESTORATION CLUB</div><h4 class="text-lg font-bold text-white">로봇을 다시 위대하게 (로다위)</h4><div class="text-xs text-slate-400">소속: 시링크스(부장), 제나</div></div></div>
           <div class="p-3 rounded-xl bg-white/[0.04] text-xs"><strong class="text-cyan-300 block mb-1">공식 활동 (위장):</strong> 교내 고장 난 자판기·단말기 수리 및 착한 로봇 봉사부.</div>
           <div class="p-3 rounded-xl bg-rose-950/25 border border-rose-500/25 text-xs"><strong class="text-rose-400 block mb-1">⚠ 기밀 목적:</strong> 폐기 휴머노이드 해방 전선 및 무기 밀매.</div>
         </div>
         <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4">
-          <div class="flex items-center gap-4"><div class="w-16 h-16 rounded-xl logo-plate-metallic border border-white/25 p-2 shrink-0 flex items-center justify-center"><img src="https://silou.org/B0/logo/13.webp" referrerpolicy="no-referrer" alt="독한 미식가" class="w-full h-full object-contain logo-img" /></div><div><div class="text-[10px] font-mono-code text-purple-400">GOURMET & DEMOLITION</div><h4 class="text-lg font-bold text-white">독한 미식가</h4><div class="text-xs text-slate-400">소속: 문가비(부장), 마키, 그레이스</div></div></div>
+          <div class="flex items-center gap-4"><div class="w-16 h-16 rounded-xl logo-plate-white border border-slate-200 p-2 shrink-0 flex items-center justify-center"><img src="https://silou.org/B0/logo/13.webp" referrerpolicy="no-referrer" alt="독한 미식가" class="w-full h-full object-contain logo-img" /></div><div><div class="text-[10px] font-mono-code text-purple-400">GOURMET & DEMOLITION</div><h4 class="text-lg font-bold text-white">독한 미식가</h4><div class="text-xs text-slate-400">소속: 문가비(부장), 마키, 그레이스</div></div></div>
           <div class="p-3 rounded-xl bg-white/[0.04] text-xs"><strong class="text-cyan-300 block mb-1">공식 활동 (위장):</strong> 급식 개선을 위한 우아한 다도·미식 동아리.</div>
           <div class="p-3 rounded-xl bg-rose-950/25 border border-rose-500/25 text-xs"><strong class="text-rose-400 block mb-1">⚠ 기밀 목적:</strong> 상류층 파인다이닝 무장 습격 및 주방 폭파 테러.</div>
         </div>
         <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4">
-          <div class="flex items-center gap-4"><div class="w-16 h-16 rounded-xl logo-plate-metallic border border-white/25 p-2 shrink-0 flex items-center justify-center"><img src="https://silou.org/B0/logo/14.webp" referrerpolicy="no-referrer" alt="우편배달부" class="w-full h-full object-contain logo-img" /></div><div><div class="text-[10px] font-mono-code text-emerald-400">STYX EXPRESS CARTEL</div><h4 class="text-lg font-bold text-white">우편배달부</h4><div class="text-xs text-slate-400">소속: 닉 테일러(부장), 쿠로, 하은율</div></div></div>
+          <div class="flex items-center gap-4"><div class="w-16 h-16 rounded-xl logo-plate-white border border-slate-200 p-2 shrink-0 flex items-center justify-center"><img src="https://silou.org/B0/logo/14.webp" referrerpolicy="no-referrer" alt="우편배달부" class="w-full h-full object-contain logo-img" /></div><div><div class="text-[10px] font-mono-code text-emerald-400">STYX EXPRESS CARTEL</div><h4 class="text-lg font-bold text-white">우편배달부</h4><div class="text-xs text-slate-400">소속: 닉 테일러(부장), 쿠로, 하은율</div></div></div>
           <div class="p-3 rounded-xl bg-white/[0.04] text-xs"><strong class="text-cyan-300 block mb-1">공식 활동 (위장):</strong> 우편물 수령 및 연애편지 배달 근로 봉사부.</div>
           <div class="p-3 rounded-xl bg-rose-950/25 border border-rose-500/25 text-xs"><strong class="text-rose-400 block mb-1">⚠ 기밀 목적:</strong> 통금 이후 무기·마약·시험지 유출본 밀수 카르텔.</div>
         </div>
         <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4">
-          <div class="flex items-center gap-4"><div class="w-16 h-16 rounded-xl logo-plate-metallic border border-white/25 p-2 shrink-0 flex items-center justify-center"><img src="https://silou.org/B0/logo/15.webp" referrerpolicy="no-referrer" alt="SBS" class="w-full h-full object-contain logo-img" /></div><div><div class="text-[10px] font-mono-code text-cyan-400">STYX BROADCASTING SYSTEM</div><h4 class="text-lg font-bold text-white">방송부 (SBS)</h4><div class="text-xs text-slate-400">소속: 제니 (언더갤 주딱 연계)</div></div></div>
+          <div class="flex items-center gap-4"><div class="w-16 h-16 rounded-xl logo-plate-white border border-slate-200 p-2 shrink-0 flex items-center justify-center"><img src="https://silou.org/B0/logo/15.webp" referrerpolicy="no-referrer" alt="SBS" class="w-full h-full object-contain logo-img" /></div><div><div class="text-[10px] font-mono-code text-cyan-400">STYX BROADCASTING SYSTEM</div><h4 class="text-lg font-bold text-white">방송부 (SBS)</h4><div class="text-xs text-slate-400">소속: 제니 (언더갤 주딱 연계)</div></div></div>
           <div class="p-3 rounded-xl bg-white/[0.04] text-xs"><strong class="text-cyan-300 block mb-1">공식 활동 (위장):</strong> 교내 라디오 방송 송출 및 학보 발간 언론부.</div>
           <div class="p-3 rounded-xl bg-rose-950/25 border border-rose-500/25 text-xs"><strong class="text-rose-400 block mb-1">⚠ 기밀 목적:</strong> 교내 도청, 몰카, 흑역사 찌라시 협박 정보 마피아.</div>
         </div>
         <div class="md:col-span-2 rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4">
-          <div class="flex items-center gap-4"><div class="w-16 h-16 rounded-xl bg-rose-950/60 border border-rose-400/40 flex items-center justify-center text-2xl shrink-0">🧹</div><div><div class="text-[10px] font-mono-code text-rose-400">CLEANUP & DISGUISE UNIT</div><h4 class="text-lg font-bold text-white">미화부 (1인 동아리)</h4><div class="text-xs text-slate-400">소속: 아리 (나 홀로 부장)</div></div></div>
+          <div class="flex items-center gap-4"><div class="w-16 h-16 rounded-xl logo-plate-white border border-slate-200 flex items-center justify-center text-2xl shrink-0">🧹</div><div><div class="text-[10px] font-mono-code text-rose-400">CLEANUP & DISGUISE UNIT</div><h4 class="text-lg font-bold text-white">미화부 (1인 동아리)</h4><div class="text-xs text-slate-400">소속: 아리 (나 홀로 부장)</div></div></div>
           <div class="grid sm:grid-cols-2 gap-3 text-xs"><div class="p-3 rounded-xl bg-white/[0.04]"><strong class="text-cyan-300 block mb-1">공식 활동 (위장):</strong> 교내 환경미화 및 분실물 보관.</div><div class="p-3 rounded-xl bg-rose-950/25 border border-rose-500/25"><strong class="text-rose-400 block mb-1">⚠ 기밀 목적:</strong> 혈흔·시체 인멸('런드리' 하청) 및 신분 세탁 변장실.</div></div>
         </div>
       </div>
@@ -616,9 +609,8 @@
         </div>
         <div id="logo-plate-controls" class="hidden items-center gap-2 text-xs">
           <span class="text-slate-400">로고 배경:</span>
-          <button onclick="setLogoPlate('metallic')" class="px-2.5 py-1 rounded bg-slate-600 text-white font-semibold">메탈릭</button>
-          <button onclick="setLogoPlate('light')" class="px-2.5 py-1 rounded bg-slate-200 text-slate-950 font-semibold">밝게</button>
-          <button onclick="setLogoPlate('dark')" class="px-2.5 py-1 rounded bg-slate-900 text-slate-200 border border-white/20 font-semibold">어둡게</button>
+          <button onclick="setLogoPlate('white')" class="px-2.5 py-1 rounded bg-white text-slate-950 font-semibold">화이트</button>
+          <button onclick="setLogoPlate('dark')" class="px-2.5 py-1 rounded bg-slate-900 text-slate-200 border border-white/20 font-semibold">다크</button>
         </div>
       </div>
 
@@ -784,7 +776,7 @@
     <div class="w-full max-w-2xl bg-[#0d1017] border border-white/15 rounded-2xl shadow-2xl overflow-hidden">
       <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/10 bg-[#07080d]">
         <svg class="w-5 h-5 text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-        <input id="global-search-input" type="text" oninput="runGlobalSearch()" placeholder="인물, 세력, 지역(마포/7구), 시설(도서관), 일정, 명령어 통합 검색..." class="flex-1 bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none" />
+        <input id="global-search-input" type="text" oninput="runGlobalSearch()" placeholder="인물, 세력, 지역(종로/7구), 시설(도서관), 일정, 명령어 통합 검색..." class="flex-1 bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none" />
         <button onclick="closeGlobalSearch()" class="px-2 py-1 text-xs font-mono-code text-slate-400 hover:text-white bg-white/5 rounded">ESC</button>
       </div>
       <div id="global-search-results" class="max-h-[60vh] overflow-y-auto p-3 space-y-1.5"></div>
@@ -821,7 +813,7 @@
   <script src="data.js"></script>
   <script>
     let currentMapMode = 'seoul';
-    let selectedDistrictId = 's4'; // Default focus
+    let selectedDistrictId = null; // Starts clean & un-dimmed until hovered/clicked!
     let hoveredDistrictId = null;
     let currentStyxFloor = '6F';
     let currentCalMonth = 3;
@@ -829,7 +821,7 @@
     let currentFilteredChars = [];
     let currentModalCharIndex = 0;
     let currentCharMode = 0;
-    let currentLogoPlate = 'metallic';
+    let currentLogoPlate = 'white';
     let selectedThreatRank = 'D';
     let radioIndex = 0;
 
@@ -898,7 +890,7 @@
       `;
     }
 
-    // ==================== 3D FLOATING CLIPPED DISTRICT MAP ====================
+    // ==================== DETACHED 3D FLOATING DISTRICT MAP ====================
     function switchWorldSub(sub) {
       document.getElementById('wsub-map-container').classList.add('hidden');
       document.getElementById('wsub-system').classList.add('hidden');
@@ -921,22 +913,21 @@
     function switchMapMode(mode) {
       currentMapMode = mode;
       hoveredDistrictId = null;
+      selectedDistrictId = null;
       const baseImg = document.getElementById('map-base-img');
       const eyebrow = document.getElementById('world-map-eyebrow');
       const title = document.getElementById('world-map-title');
 
       if (mode === 'seoul') {
         baseImg.src = 'https://itimg.kr/2094/bg/smap.webp';
-        eyebrow.textContent = 'ABOVE GROUND // 12 DISTRICTS';
+        eyebrow.textContent = 'ABOVE GROUND // NEO SEOUL 25 DISTRICTS';
         eyebrow.className = 'text-[11px] font-mono-code text-cyan-400 font-semibold';
         title.textContent = '신서울 구역 데이터베이스';
-        selectedDistrictId = 's4'; // 마포구 default
       } else {
         baseImg.src = 'https://itimg.kr/2094/bg/umap.webp';
-        eyebrow.textContent = 'DEPTH -150M // 10 DISTRICTS';
+        eyebrow.textContent = 'DEPTH -150M // UNDERCITY 10 SECTORS';
         eyebrow.className = 'text-[11px] font-mono-code text-orange-400 font-semibold';
         title.textContent = '언더시티 구역 데이터베이스';
-        selectedDistrictId = 'u7'; // 7구 default
       }
       renderMap();
     }
@@ -949,41 +940,56 @@
       const pills = document.getElementById('district-pills');
 
       layer.innerHTML = list.map(d => {
-        const tooltipPos = d.y < 32 ? `top: ${d.y + 8}%;` : `bottom: ${100 - d.y + 8}%;`;
-        const leftClamp = Math.max(18, Math.min(82, d.x));
+        // Position side card to the right if district is on left half, or left if on right half
+        const clampedY = Math.max(16, Math.min(84, d.y));
+        const sideStyle = d.x < 54
+          ? `left: min(calc(${d.x}% + 44px), 66%); top: ${clampedY}%;`
+          : `right: min(calc(${100 - d.x}% + 44px), 66%); top: ${clampedY}%;`;
+
         return `
           <div data-id="${d.id}" class="district-float-wrap ${isSeoul ? 'seoul-piece' : 'under-piece'} absolute inset-0 pointer-events-none">
+            <!-- Dark socket left underneath when district separates and rises -->
+            <div class="district-socket absolute inset-0" style="clip-path: polygon(${d.poly});"></div>
+
+            <!-- Detached & floating district cutout -->
             <div class="district-lift absolute inset-0" style="transform-origin: ${d.x}% ${d.y}%;">
               <div class="district-clip absolute inset-0 pointer-events-auto cursor-pointer"
                    style="clip-path: polygon(${d.poly});"
                    onmouseenter="hoverDistrict('${d.id}')"
                    onclick="selectDistrict('${d.id}')">
-                <img src="${imgUrl}" referrerpolicy="no-referrer" alt="${d.name}" class="w-full h-auto block brightness-115 contrast-105 select-none" />
+                <img src="${imgUrl}" referrerpolicy="no-referrer" alt="${d.name}" class="w-full h-auto block brightness-110 contrast-105 select-none" />
               </div>
             </div>
-            <!-- Floating Info Tooltip -->
-            <div class="district-tooltip absolute w-52 p-3 rounded-xl bg-[#07080d]/95 backdrop-blur-md border ${isSeoul ? 'border-cyan-400/70' : 'border-orange-500/70'} shadow-2xl z-50"
-                 style="left: ${leftClamp}%; ${tooltipPos}">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-xs font-bold text-white">${d.name}</span>
-                <span class="text-[10px] font-mono-code ${isSeoul ? 'text-cyan-300' : 'text-orange-300'}">${d.risk}</span>
+
+            <!-- Side Floating Description Card -->
+            <div class="district-side-card absolute w-56 sm:w-64 p-3.5 rounded-xl bg-[#07080d]/95 backdrop-blur-md border ${isSeoul ? 'border-cyan-400/70' : 'border-orange-500/70'} shadow-2xl z-50"
+                 style="${sideStyle}">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="text-sm font-bold text-white">${d.name}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-mono-code font-semibold ${isSeoul ? 'bg-cyan-500/20 text-cyan-300' : 'bg-orange-500/20 text-orange-300'}">${d.risk}</span>
               </div>
-              <div class="text-[11px] text-slate-300 mt-1">${d.zone}</div>
-              <div class="text-[10px] text-slate-400 mt-1 truncate">${d.facilities.map(f=>f.n).join(' · ')}</div>
+              <div class="text-[11px] font-semibold ${isSeoul ? 'text-cyan-400' : 'text-orange-400'} mt-0.5">${d.zone}</div>
+              <p class="text-[11px] text-slate-300 mt-1.5 leading-snug line-clamp-3">${d.desc}</p>
+              <div class="text-[10px] text-slate-400 mt-2 pt-1.5 border-t border-white/10 truncate">
+                🏛 ${d.facilities.map(f=>f.n).join(', ')}
+              </div>
             </div>
           </div>
         `;
       }).join('');
 
-      pills.innerHTML = list.map(d => `
-        <button data-id="${d.id}" onclick="selectDistrict('${d.id}')" onmouseenter="hoverDistrict('${d.id}')" onmouseleave="unhoverDistrict()"
-          class="district-pill-btn px-2.5 py-1 rounded-md text-xs font-semibold transition bg-white/[0.04] text-slate-400 hover:bg-white/10 hover:text-white">
-          ${d.num}
-        </button>
-      `).join('');
+      pills.innerHTML = list.map(d => {
+        const isCore = d.isCore !== false;
+        return `
+          <button data-id="${d.id}" onclick="selectDistrict('${d.id}')" onmouseenter="hoverDistrict('${d.id}')" onmouseleave="unhoverDistrict()"
+            class="district-pill-btn px-2.5 py-1 rounded-md text-xs font-semibold transition ${isCore ? 'bg-white/[0.06] text-slate-200' : 'bg-white/[0.02] text-slate-500'} hover:bg-white/15 hover:text-white">
+            ${d.num}
+          </button>
+        `;
+      }).join('');
 
       updateMapVisualState();
-      renderDistrictDetail(selectedDistrictId, false);
+      renderDistrictDetail(list[0].id, false);
     }
 
     function hoverDistrict(id) {
@@ -996,24 +1002,19 @@
     function unhoverDistrict() {
       hoveredDistrictId = null;
       updateMapVisualState();
-      renderDistrictDetail(selectedDistrictId, false);
+      const list = currentMapMode === 'seoul' ? SEOUL_DISTRICTS : UNDERCITY_DISTRICTS;
+      renderDistrictDetail(selectedDistrictId || list[0].id, false);
     }
 
     function selectDistrict(id) {
-      selectedDistrictId = id;
+      selectedDistrictId = (selectedDistrictId === id) ? null : id;
       updateMapVisualState();
-      renderDistrictDetail(id, false);
+      const list = currentMapMode === 'seoul' ? SEOUL_DISTRICTS : UNDERCITY_DISTRICTS;
+      renderDistrictDetail(selectedDistrictId || list[0].id, false);
     }
 
     function updateMapVisualState() {
       const activeId = hoveredDistrictId || selectedDistrictId;
-      const baseImg = document.getElementById('map-base-img');
-      if (hoveredDistrictId || selectedDistrictId) {
-        baseImg.classList.add('opacity-45', 'brightness-50', 'saturate-75');
-      } else {
-        baseImg.classList.remove('opacity-45', 'brightness-50', 'saturate-75');
-      }
-
       document.querySelectorAll('.district-float-wrap').forEach(el => {
         const did = el.dataset.id;
         const isHov = did === hoveredDistrictId;
@@ -1026,9 +1027,11 @@
       const isSeoul = currentMapMode === 'seoul';
       document.querySelectorAll('.district-pill-btn').forEach(btn => {
         const isAct = btn.dataset.id === activeId;
-        btn.className = `district-pill-btn px-2.5 py-1 rounded-md text-xs font-semibold transition ${
-          isAct ? (isSeoul ? 'bg-cyan-500 text-slate-950' : 'bg-orange-600 text-white') : 'bg-white/[0.04] text-slate-400 hover:bg-white/10 hover:text-white'
-        }`;
+        if (isAct) {
+          btn.className = `district-pill-btn px-2.5 py-1 rounded-md text-xs font-bold transition ${isSeoul ? 'bg-cyan-500 text-slate-950' : 'bg-orange-600 text-white'}`;
+        } else {
+          btn.className = 'district-pill-btn px-2.5 py-1 rounded-md text-xs font-semibold transition bg-white/[0.04] text-slate-400 hover:bg-white/15 hover:text-white';
+        }
       });
     }
 
@@ -1174,7 +1177,7 @@
     function renderHomeFactions() {
       const mkMini = (f, borderCls) => `
         <div onclick="goToSection('directory', 'factions')" class="cursor-pointer p-3 rounded-xl bg-black/45 border ${borderCls} hover:bg-white/[0.06] flex items-center gap-3 transition">
-          <div class="w-11 h-11 rounded-lg logo-plate-metallic border border-white/20 p-1.5 shrink-0 flex items-center justify-center">
+          <div class="w-11 h-11 rounded-lg logo-plate-white border border-slate-200 p-1.5 shrink-0 flex items-center justify-center">
             ${f.logo ? `<img src="https://silou.org/B0/logo/${f.logo}.webp" referrerpolicy="no-referrer" alt="${f.name}" class="w-full h-full object-contain logo-img" />` : `<span class="text-lg">${f.icon}</span>`}
           </div>
           <div class="min-w-0"><div class="font-semibold text-white text-xs truncate">${f.name}</div><div class="text-[10px] text-slate-400 truncate">${f.tag}</div></div>
@@ -1185,12 +1188,12 @@
     }
 
     function renderFactions() {
-      const plateClass = currentLogoPlate === 'light' ? 'logo-plate-light' : (currentLogoPlate === 'dark' ? 'logo-plate-dark' : 'logo-plate-metallic');
+      const plateClass = currentLogoPlate === 'dark' ? 'logo-plate-dark border-white/20' : 'logo-plate-white border-slate-200';
       const mkCard = (f, accent) => `
         <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <div class="flex items-center gap-4">
-              <div class="w-16 h-16 rounded-xl ${plateClass} border border-white/25 p-2 shrink-0 flex items-center justify-center">
+              <div class="w-16 h-16 rounded-xl ${plateClass} border p-2 shrink-0 flex items-center justify-center">
                 ${f.logo ? `<img src="https://silou.org/B0/logo/${f.logo}.webp" referrerpolicy="no-referrer" alt="${f.name}" class="w-full h-full object-contain logo-img" />` : `<span class="text-2xl">${f.icon}</span>`}
               </div>
               <div><div class="text-[10px] font-mono-code ${accent}">${f.tag}</div><h4 class="text-lg font-bold text-white">${f.name}</h4></div>
@@ -1404,7 +1407,7 @@
     function runGlobalSearch() {
       const q = document.getElementById('global-search-input').value.trim().toLowerCase();
       const box = document.getElementById('global-search-results');
-      if (!q) { box.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">검색어를 입력하세요. (예: 루팡, 마포, 블러드케이지, 도서관, !단검, 건도제)</div>`; return; }
+      if (!q) { box.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">검색어를 입력하세요. (예: 루팡, 종로, 블러드케이지, 도서관, !단검, 건도제)</div>`; return; }
       const results = [];
       CHARACTERS.forEach(c => { if (`${c.name} ${c.id} ${c.role} ${c.ability.name} ${c.faction}`.toLowerCase().includes(q)) results.push({ cat: '인물', color: 'text-rose-400', title: `${c.name} (${c.id})`, sub: `${c.role} · ${c.ability.name}`, action: () => { closeGlobalSearch(); goToChar(c.id); } }); });
       SEOUL_DISTRICTS.forEach(d => { if (`${d.name} ${d.zone} ${d.facilities.map(f=>f.n).join(' ')}`.toLowerCase().includes(q)) results.push({ cat: '신서울', color: 'text-cyan-400', title: d.name, sub: d.facilities.map(f=>f.n).join(', '), action: () => { closeGlobalSearch(); goToSection('world', 'seoul'); selectDistrict(d.id); } }); });
