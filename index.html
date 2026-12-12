@@ -1,39 +1,26 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STYX & NEW SEOUL ARCHIVE | 범죄 아카데미의 경찰</title>
+  <title>STYX ARCHIVE | 범죄 아카데미의 경찰</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-void: #07080d;
-      --bg-panel: #0d1017;
-    }
     body {
-      background-color: var(--bg-void);
+      background-color: #07080d;
       color: #e2e8f0;
       font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       letter-spacing: -0.015em;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
-    .font-display {
-      font-family: 'Space Grotesk', 'Pretendard Variable', sans-serif;
-      letter-spacing: -0.02em;
-    }
-    .font-mono-code {
-      font-family: 'JetBrains Mono', monospace;
-      letter-spacing: 0.02em;
-    }
-    .scanlines {
-      background: linear-gradient(rgba(18,16,16,0) 50%, rgba(0,0,0,0.22) 50%);
-      background-size: 100% 4px;
-    }
+    .font-display { font-family: 'Space Grotesk', 'Pretendard Variable', sans-serif; letter-spacing: -0.02em; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; letter-spacing: 0.02em; }
+    .scanlines { background: linear-gradient(rgba(18,16,16,0) 50%, rgba(0,0,0,0.22) 50%); background-size: 100% 4px; }
     .cyber-grid {
       background-image: linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
                         linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
@@ -41,102 +28,47 @@
     }
 
     /* Clean White Logo Backgrounds */
-    .logo-plate-white {
-      background-color: #ffffff;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-    }
-    .logo-plate-dark {
-      background-color: #0f172a;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
-    }
-    .logo-img {
-      transition: transform 0.25s ease;
-    }
+    .logo-plate-white { background-color: #ffffff; box-shadow: 0 4px 14px rgba(0,0,0,0.35); }
+    .logo-plate-dark { background-color: #0f172a; box-shadow: 0 4px 14px rgba(0,0,0,0.55); }
+    .logo-img { transition: transform 0.25s ease; }
 
-    /* Detached 3D Floating Map Piece Animation (Base map stays 100% bright!) */
-    .district-socket {
-      opacity: 0;
-      background: rgba(3, 5, 10, 0.85);
-      transition: opacity 0.24s ease;
-      pointer-events: none;
-    }
+    /* Detached 3D Floating Map Piece Animation (Base map stays 100% bright) */
+    .district-socket { opacity: 0; background: rgba(3,5,10,0.85); transition: opacity 0.22s ease; pointer-events: none; }
     .district-float-wrap.is-hovered .district-socket,
-    .district-float-wrap.is-selected .district-socket {
-      opacity: 1;
-    }
+    .district-float-wrap.is-selected .district-socket { opacity: 1; }
 
-    .district-lift {
-      opacity: 0;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), filter 0.32s ease, opacity 0.2s ease;
-      will-change: transform, opacity, filter;
-    }
-    .district-float-wrap.is-selected .district-lift {
-      opacity: 1;
-      transform: translateY(-7px) scale(1.03);
-    }
-    .district-float-wrap.is-hovered .district-lift {
-      opacity: 1;
-      transform: translateY(-14px) scale(1.06);
-    }
-    .district-float-wrap.seoul-piece.is-selected .district-lift {
-      filter: drop-shadow(0 10px 10px rgba(0,0,0,0.85)) drop-shadow(0 0 8px rgba(34,211,238,0.6));
-    }
-    .district-float-wrap.seoul-piece.is-hovered .district-lift {
-      filter: drop-shadow(0 18px 16px rgba(0,0,0,0.92)) drop-shadow(0 0 14px rgba(34,211,238,0.9));
-    }
-    .district-float-wrap.under-piece.is-selected .district-lift {
-      filter: drop-shadow(0 10px 10px rgba(0,0,0,0.85)) drop-shadow(0 0 8px rgba(249,115,22,0.6));
-    }
-    .district-float-wrap.under-piece.is-hovered .district-lift {
-      filter: drop-shadow(0 18px 16px rgba(0,0,0,0.92)) drop-shadow(0 0 14px rgba(244,63,94,0.9));
-    }
+    .district-lift { opacity: 0; transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), filter 0.3s ease, opacity 0.18s ease; will-change: transform, opacity, filter; }
+    .district-float-wrap.is-selected .district-lift { opacity: 1; transform: translateY(-7px) scale(1.03); }
+    .district-float-wrap.is-hovered .district-lift { opacity: 1; transform: translateY(-14px) scale(1.06); }
+    .district-float-wrap.seoul-piece.is-selected .district-lift { filter: drop-shadow(0 10px 10px rgba(0,0,0,0.85)) drop-shadow(0 0 8px rgba(34,211,238,0.6)); }
+    .district-float-wrap.seoul-piece.is-hovered .district-lift { filter: drop-shadow(0 18px 16px rgba(0,0,0,0.92)) drop-shadow(0 0 14px rgba(34,211,238,0.9)); }
+    .district-float-wrap.under-piece.is-selected .district-lift { filter: drop-shadow(0 10px 10px rgba(0,0,0,0.85)) drop-shadow(0 0 8px rgba(249,115,22,0.6)); }
+    .district-float-wrap.under-piece.is-hovered .district-lift { filter: drop-shadow(0 18px 16px rgba(0,0,0,0.92)) drop-shadow(0 0 14px rgba(244,63,94,0.9)); }
 
-    /* Side Description Card beside the lifted District */
-    .district-side-card {
-      opacity: 0;
-      transform: translateY(-50%) scale(0.94);
-      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-    }
-    .district-float-wrap.is-hovered .district-side-card {
-      opacity: 1;
-      transform: translateY(-50%) scale(1);
-    }
+    .district-side-card { opacity: 0; transform: translateY(-50%) scale(0.94); transition: all 0.22s cubic-bezier(0.22,1,0.36,1); pointer-events: none; }
+    .district-float-wrap.is-hovered .district-side-card { opacity: 1; transform: translateY(-50%) scale(1); }
 
-    /* Styx SVG Building Floors */
+    /* Styx SVG Building */
     .styx-floor-group { cursor: pointer; transition: all 0.22s ease; }
     .styx-floor-group rect.floor-bg { transition: all 0.22s ease; }
-    .styx-floor-group:hover rect.floor-bg,
-    .styx-floor-group.active rect.floor-bg {
-      filter: brightness(1.35);
-      stroke-width: 2.2;
-    }
+    .styx-floor-group:hover rect.floor-bg, .styx-floor-group.active rect.floor-bg { filter: brightness(1.35); stroke-width: 2.2; }
 
     /* Lupin Glitch */
     @keyframes glitch-shake {
-      0% { transform: translate(0, 0) skew(0deg); }
-      20% { transform: translate(-4px, 2px) skew(-2deg); }
-      40% { transform: translate(4px, -2px) skew(2deg); }
-      60% { transform: translate(-3px, -1px) skew(1deg); }
-      80% { transform: translate(3px, 2px) skew(-1deg); }
-      100% { transform: translate(0, 0) skew(0deg); }
+      0% { transform: translate(0,0) skew(0deg); }
+      20% { transform: translate(-4px,2px) skew(-2deg); }
+      40% { transform: translate(4px,-2px) skew(2deg); }
+      60% { transform: translate(-3px,-1px) skew(1deg); }
+      80% { transform: translate(3px,2px) skew(-1deg); }
+      100% { transform: translate(0,0) skew(0deg); }
     }
-    @keyframes glitch-flicker {
-      0%, 100% { opacity: 1; }
-      48% { opacity: 0.85; }
-      50% { opacity: 0.2; }
-      52% { opacity: 0.95; }
-    }
+    @keyframes glitch-flicker { 0%,100%{opacity:1;} 48%{opacity:0.85;} 50%{opacity:0.2;} 52%{opacity:0.95;} }
     .glitch-active { animation: glitch-shake 0.16s infinite, glitch-flicker 0.3s infinite; }
-    .lupin-card-glow { box-shadow: 0 0 18px rgba(245, 158, 11, 0.22); }
-    .lupin-card-glow:hover {
-      animation: glitch-shake 0.25s infinite;
-      box-shadow: -3px 0 15px rgba(225,29,72,0.55), 3px 0 15px rgba(6,182,212,0.55);
-    }
+    .lupin-card-glow { box-shadow: 0 0 18px rgba(245,158,11,0.22); }
+    .lupin-card-glow:hover { animation: glitch-shake 0.25s infinite; box-shadow: -3px 0 15px rgba(225,29,72,0.55), 3px 0 15px rgba(6,182,212,0.55); }
 
     .spoiler-blur { filter: blur(7px); user-select: none; transition: filter 0.3s ease; }
     .spoiler-revealed { filter: blur(0); user-select: text; }
-
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #07080d; }
     ::-webkit-scrollbar-thumb { background: #262938; border-radius: 3px; }
@@ -145,445 +77,533 @@
 </head>
 <body class="cyber-grid min-h-screen flex flex-col">
 
-  <!-- ==================== TOP HEADER ==================== -->
-  <header class="sticky top-0 z-40 bg-[#07080d]/85 backdrop-blur-xl border-b border-white/[0.08]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="h-14 sm:h-16 flex items-center justify-between gap-3">
-        <div onclick="switchMainTab('overview')" class="flex items-center gap-3 cursor-pointer group min-w-0">
-          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl logo-plate-white border border-slate-200 p-1.5 flex items-center justify-center shrink-0">
-            <img src="https://silou.org/B0/logo/7.webp" referrerpolicy="no-referrer" alt="STYX" class="w-full h-full object-contain logo-img group-hover:scale-110" onerror="this.style.display='none'" />
-          </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white truncate">STYX ARCHIVE</span>
-              <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-medium rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/25">범죄 아카데미의 경찰</span>
-            </div>
-            <p class="text-[10px] font-mono-code text-slate-500 truncate">NEO SEOUL // UNDERCITY DATABASE</p>
-          </div>
+  <!-- ==================== STICKY HEADER (UNPICK STYLE) ==================== -->
+  <header class="sticky top-0 z-40 bg-[#07080d]/88 backdrop-blur-xl border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+      <a href="#hero" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-9 h-9 rounded-xl logo-plate-white border border-slate-200 p-1.5 flex items-center justify-center">
+          <img src="https://silou.org/B0/logo/7.webp" referrerpolicy="no-referrer" alt="STYX" class="w-full h-full object-contain logo-img group-hover:scale-110" onerror="this.style.display='none'" />
         </div>
-
-        <div class="flex items-center gap-3">
-          <button onclick="openGlobalSearch()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs text-slate-300 transition">
-            <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-            <span class="hidden sm:inline font-medium">통합 검색</span>
-            <kbd class="hidden md:inline px-1.5 py-0.5 text-[9px] font-mono-code bg-black/60 rounded border border-white/10 text-slate-400">Ctrl+K</kbd>
-          </button>
-          <div class="hidden lg:flex items-center gap-2 text-[11px] font-mono-code text-slate-400">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>2100.03.02</span>
-          </div>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-sm sm:text-base text-white">STYX <span class="text-rose-400">·</span> 경찰 잠입록</div>
+          <div class="text-[10px] font-mono-code text-slate-500 hidden sm:block">2100 NEO-SEOUL // UNDERCITY</div>
         </div>
-      </div>
+      </a>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-1 pb-2.5">
-        <button data-tab="overview" onclick="switchMainTab('overview')" class="main-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-mono-code font-semibold bg-white text-slate-950 transition">01. OVERVIEW</button>
-        <button data-tab="world" onclick="switchMainTab('world')" class="main-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-mono-code font-semibold text-slate-400 hover:text-white hover:bg-white/[0.06] transition">02. WORLD</button>
-        <button data-tab="styx" onclick="switchMainTab('styx')" class="main-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-mono-code font-semibold text-slate-400 hover:text-white hover:bg-white/[0.06] transition">03. STYX</button>
-        <button data-tab="directory" onclick="switchMainTab('directory')" class="main-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-mono-code font-semibold text-slate-400 hover:text-white hover:bg-white/[0.06] transition">04. DIRECTORY</button>
-        <button data-tab="terminal" onclick="switchMainTab('terminal')" class="main-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-mono-code font-semibold text-slate-400 hover:text-white hover:bg-white/[0.06] transition">05. TERMINAL</button>
-        <button data-tab="guide" onclick="switchMainTab('guide')" class="main-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-mono-code font-semibold text-slate-400 hover:text-white hover:bg-white/[0.06] transition">06. GUIDE</button>
+      <!-- Desktop Anchor Nav -->
+      <nav class="hidden lg:flex items-center gap-1 text-xs font-medium text-slate-300">
+        <a href="#world" class="nav-link px-3 py-1.5 rounded-lg hover:bg-white/[0.06] hover:text-white transition">세계관</a>
+        <a href="#atlas" class="nav-link px-3 py-1.5 rounded-lg hover:bg-white/[0.06] hover:text-white transition">지도·세력</a>
+        <a href="#guide" class="nav-link px-3 py-1.5 rounded-lg hover:bg-white/[0.06] hover:text-white transition text-cyan-300 font-semibold">첫 가이드</a>
+        <a href="#start" class="nav-link px-3 py-1.5 rounded-lg hover:bg-white/[0.06] hover:text-white transition">시작·페르소나</a>
+        <a href="#styx" class="nav-link px-3 py-1.5 rounded-lg hover:bg-white/[0.06] hover:text-white transition">스틱스</a>
+        <a href="#characters" class="nav-link px-3 py-1.5 rounded-lg hover:bg-white/[0.06] hover:text-white transition">인물 도감</a>
+        <a href="#terminal" class="nav-link px-3 py-1.5 rounded-lg hover:bg-white/[0.06] hover:text-white transition">단말기·명령어</a>
       </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openGlobalSearch()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs text-slate-300 transition">
+          <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <span class="hidden sm:inline">검색</span>
+          <kbd class="hidden md:inline px-1.5 py-0.5 text-[9px] font-mono-code bg-black/50 rounded border border-white/10 text-slate-400">Ctrl+K</kbd>
+        </button>
+        <a href="#start" class="hidden sm:inline-flex px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold transition">시작하기 →</a>
+      </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-9 pb-24 md:pb-12">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 space-y-24 py-8 sm:py-12 pb-28 md:pb-16">
 
-    <!-- ==================== 01. OVERVIEW ==================== -->
-    <section id="tab-overview" class="tab-section space-y-12">
-      <div class="relative rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-br from-[#071422] via-[#0a0c13] to-[#200a0b] p-6 sm:p-12 shadow-2xl">
-        <div class="absolute inset-0 scanlines opacity-30 pointer-events-none"></div>
-        <div class="relative z-10 space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-300 text-[11px] font-mono-code font-semibold">
-              <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span>
-              CLASSIFIED DOCUMENT // NO. 2100-0402
-            </span>
-            <span class="text-[11px] font-mono-code text-slate-500">NSPD SPECIAL COVERT BRIEFING</span>
-          </div>
+    <!-- ==================== 01. HERO SECTION (UNPICK SPLIT LAYOUT) ==================== -->
+    <section id="hero" class="scroll-mt-20 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-mono-code">
+          <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span>
+          2100 · 범죄 아카데미의 경찰
+        </div>
 
-          <div class="space-y-3 max-w-3xl">
-            <p class="font-display text-xs sm:text-sm tracking-[0.2em] text-cyan-400 font-bold uppercase">
-              The City Above. <span class="text-orange-400">The World Below.</span>
-            </p>
-            <h1 class="text-3xl sm:text-5xl font-bold text-white leading-[1.18] tracking-tight">
-              두 개의 도시,<br class="sm:hidden"/> 하나의 잠입 임무.
-            </h1>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed font-normal">
-              <span class="text-white font-medium">"지상은 시민을 분류하고, 지하는 생존자를 길러낸다."</span><br/>
-              당신은 신서울 경찰청(NSPD)의 비밀 잠입 요원입니다. 지하 150m, 언더시티 7구에 세워진 범죄 교육기관 <strong class="text-white font-semibold">스틱스 아카데미</strong>에 신입생으로 위장 잠입하십시오. 들키면 처형, 낙제하면 늪지대 행입니다.
-            </p>
-          </div>
+        <div class="space-y-3">
+          <p class="font-display text-xs sm:text-sm tracking-[0.2em] text-cyan-400 font-bold uppercase">The City Above. <span class="text-orange-400">The World Below.</span></p>
+          <h1 class="text-3xl sm:text-5xl font-bold text-white leading-[1.18]">
+            지상은 시민을 분류하고,<br/>지하는 생존자를 길러낸다.
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+            입학 첫날, 전설의 괴도 <strong class="text-amber-300">루팡</strong>은 실종 상태였고 지하 150m <strong class="text-white">스틱스 아카데미</strong>의 문이 열렸습니다.<br/>
+            당신은 NSPD에서 파견된 비밀 잠입 경찰. 정체를 들키면 처형, 낙제하면 늪지대 행—살아남기 위해 누구보다 완벽하게 범죄를 수행하십시오.
+          </p>
+        </div>
 
-          <div class="grid md:grid-cols-2 gap-4 pt-2">
-            <div onclick="goToSection('world', 'seoul')" class="cursor-pointer group rounded-2xl bg-[#071726]/75 hover:bg-[#092136] border border-cyan-500/25 hover:border-cyan-400/60 p-5 transition flex items-center gap-4">
-              <div class="w-16 h-16 rounded-xl logo-plate-white border border-slate-200 p-2 shrink-0 flex items-center justify-center">
-                <img src="https://silou.org/B0/logo/1.webp" referrerpolicy="no-referrer" alt="신서울" class="w-full h-full object-contain logo-img group-hover:scale-110" />
-              </div>
-              <div class="flex-1 min-w-0">
-                <div class="text-[10px] font-mono-code text-cyan-400 font-semibold">ABOVE GROUND · ORDER & SURVEILLANCE</div>
-                <h3 class="text-lg font-bold text-white mt-0.5">신서울 (NEW SEOUL)</h3>
-                <p class="text-xs text-slate-400 mt-1">AI 아르고스 통제 사회 · 1~5등급 계급제 · 구역 지도 탐색 →</p>
-              </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="#start" class="px-5 py-3 rounded-xl bg-white text-slate-950 font-bold text-sm hover:bg-cyan-300 transition">시작 선택하기 →</a>
+          <a href="#guide" class="px-5 py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white font-semibold text-sm border border-white/10 transition">처음 오셨나요? 가이드부터</a>
+          <a href="#terminal" class="px-5 py-3 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 text-rose-200 font-semibold text-sm border border-rose-500/30 transition">시스템 · 명령어 보기</a>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-4 gap-3 pt-2 border-t border-white/[0.08] max-w-xl">
+          <div><div class="text-[10px] font-mono-code text-slate-500">YEAR</div><div class="font-display text-xl font-bold text-white">2100</div></div>
+          <div><div class="text-[10px] font-mono-code text-cyan-400">SEOUL</div><div class="font-display text-xl font-bold text-cyan-300">12구+13</div></div>
+          <div><div class="text-[10px] font-mono-code text-orange-400">UNDER</div><div class="font-display text-xl font-bold text-orange-300">10개 구</div></div>
+          <div><div class="text-[10px] font-mono-code text-rose-400">DEPTH</div><div class="font-display text-xl font-bold text-rose-400">-150m</div></div>
+        </div>
+      </div>
+
+      <!-- Right: UNPICK Style Interactive Tap-to-Flip Card -->
+      <div class="lg:col-span-5 flex flex-col items-center">
+        <div id="hero-flip-card" onclick="flipHeroCard()" class="cursor-pointer group w-full max-w-sm rounded-3xl bg-[#0d1017] border border-white/15 hover:border-rose-500/50 p-4 shadow-2xl transition-all duration-300 hover:-translate-y-1 space-y-3">
+          <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-[#06070b]">
+            <img id="hero-card-img" src="https://silou.org/B0/a1/0.webp" referrerpolicy="no-referrer" alt="Hero Character" class="w-full h-full object-cover object-top transition duration-300 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0d1017] via-transparent to-transparent"></div>
+            <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/75 border border-white/15 text-[10px] font-mono-code text-cyan-300">
+              <span id="hero-card-tag">소꿉친구 · 정보학 1학년</span>
             </div>
-
-            <div onclick="goToSection('world', 'undercity')" class="cursor-pointer group rounded-2xl bg-[#210f08]/75 hover:bg-[#2d140a] border border-orange-500/25 hover:border-orange-400/60 p-5 transition flex items-center gap-4">
-              <div class="w-16 h-16 rounded-xl logo-plate-white border border-slate-200 p-2 shrink-0 flex items-center justify-center">
-                <img src="https://silou.org/B0/logo/2.webp" referrerpolicy="no-referrer" alt="언더시티" class="w-full h-full object-contain logo-img group-hover:scale-110" />
-              </div>
-              <div class="flex-1 min-w-0">
-                <div class="text-[10px] font-mono-code text-orange-400 font-semibold">DEPTH -150M · LAWLESS & SURVIVAL</div>
-                <h3 class="text-lg font-bold text-white mt-0.5">언더시티 (UNDERCITY)</h3>
-                <p class="text-xs text-slate-400 mt-1">아르고스 감시 사각지대 · 범죄 카르텔 · 10개 구역 탐색 →</p>
-              </div>
+            <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 border border-white/15 text-[10px] font-mono-code text-slate-300">
+              눌러서 전환 ↻
             </div>
-          </div>
-
-          <div class="flex flex-wrap gap-3 pt-1">
-            <button onclick="switchMainTab('world')" class="px-5 py-2.5 rounded-xl bg-white text-slate-950 font-bold text-xs sm:text-sm font-mono-code hover:bg-cyan-300 transition">ENTER THE ARCHIVE →</button>
-            <button onclick="switchMainTab('directory')" class="px-5 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white font-semibold text-xs sm:text-sm border border-white/10 transition">인물 · 세력 도감 (32인)</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Key Metrics -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-5"><div class="text-[10px] font-mono-code text-slate-500">TIMELINE</div><div class="font-display text-3xl font-bold text-white mt-1">2100</div><div class="text-xs text-slate-400 mt-1">대격변 이후 대한민국</div></div>
-        <div class="rounded-2xl bg-[#0d1017] border border-cyan-500/20 p-5"><div class="text-[10px] font-mono-code text-cyan-400">SEOUL DISTRICTS</div><div class="font-display text-3xl font-bold text-cyan-300 mt-1">12 <span class="text-xs font-normal text-slate-400">/ 1,000만</span></div><div class="text-xs text-slate-400 mt-1">핵심 12구 + 외곽 13구</div></div>
-        <div class="rounded-2xl bg-[#0d1017] border border-orange-500/20 p-5"><div class="text-[10px] font-mono-code text-orange-400">UNDER DISTRICTS</div><div class="font-display text-3xl font-bold text-orange-300 mt-1">10 <span class="text-xs font-normal text-slate-400">/ 30만</span></div><div class="text-xs text-slate-400 mt-1">자생적 불법 지하 도시</div></div>
-        <div class="rounded-2xl bg-[#0d1017] border border-rose-500/20 p-5"><div class="text-[10px] font-mono-code text-rose-400">VERTICAL DEPTH</div><div class="font-display text-3xl font-bold text-rose-400 mt-1">-150m</div><div class="text-xs text-slate-400 mt-1">2호선 성수 심야차 30분</div></div>
-      </div>
-
-      <!-- Threat Rank Bar -->
-      <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 sm:p-8 space-y-5">
-        <div class="flex flex-wrap items-end justify-between gap-2">
-          <div><span class="text-[11px] font-mono-code text-rose-400 font-semibold">01 / THE MEASURE OF THREAT</span><h2 class="text-2xl font-bold text-white mt-1">한계를 넘어서는 위험도 체계</h2></div>
-          <span class="text-xs text-slate-400">등급을 클릭해 기준과 대표 인물을 확인하세요</span>
-        </div>
-        <div id="home-threat-tabs" class="flex flex-wrap gap-2"></div>
-        <div id="home-threat-detail" class="rounded-xl bg-black/40 border border-white/[0.07] p-5"></div>
-      </div>
-
-      <!-- Factions Preview -->
-      <div class="space-y-4">
-        <div class="flex items-center justify-between">
-          <div><span class="text-[11px] font-mono-code text-orange-400 font-semibold">02 / MAJOR FACTIONS</span><h2 class="text-2xl font-bold text-white mt-1">양대 세계의 주요 세력</h2></div>
-          <button onclick="goToSection('directory', 'factions')" class="text-xs font-semibold text-rose-400 hover:underline">전체 세력 · 로고 보기 →</button>
-        </div>
-        <div class="grid md:grid-cols-2 gap-5">
-          <div class="rounded-2xl bg-[#081522]/60 border border-cyan-500/20 p-5 space-y-3"><div class="text-[11px] font-mono-code text-cyan-400 font-semibold">NEW SEOUL FORCES</div><div class="grid grid-cols-2 gap-3" id="home-seoul-factions"></div></div>
-          <div class="rounded-2xl bg-[#1d0e0a]/60 border border-orange-500/20 p-5 space-y-3"><div class="text-[11px] font-mono-code text-orange-400 font-semibold">UNDERCITY FORCES</div><div class="grid grid-cols-2 gap-3" id="home-under-factions"></div></div>
-        </div>
-      </div>
-
-      <!-- Styx Summary -->
-      <div class="rounded-2xl bg-gradient-to-r from-[#10131e] via-[#0d1017] to-[#181015] border border-white/10 p-6 sm:p-8 space-y-6">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div class="flex items-center gap-5">
-            <div class="w-20 h-20 rounded-2xl logo-plate-white border border-slate-200 p-2.5 shrink-0 flex items-center justify-center">
-              <img src="https://silou.org/B0/logo/7.webp" referrerpolicy="no-referrer" alt="STYX LOGO" class="w-full h-full object-contain logo-img" />
-            </div>
-            <div>
-              <span class="text-[11px] font-mono-code text-slate-400">03 / STYX ACADEMY · 7TH DISTRICT</span>
-              <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">범죄를 가르치는 지하 6층 아카데미</h2>
-              <p class="text-sm text-slate-300 mt-1">"산 자의 피는 묻히지 않으며, 죽은 자의 강은 건너지 않는다."</p>
+            <div class="absolute bottom-3 inset-x-4 flex items-end justify-between">
+              <div>
+                <h3 id="hero-card-name" class="text-2xl font-bold text-white">하은율</h3>
+                <p id="hero-card-sub" class="text-xs text-slate-300">입학식에서 재회한 옛 청운학원 친구</p>
+              </div>
+              <span id="hero-card-mode" class="px-2 py-0.5 rounded bg-cyan-500 text-slate-950 font-mono-code text-[10px] font-bold">기본</span>
             </div>
           </div>
-          <button onclick="switchMainTab('styx')" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs font-mono-code shrink-0 transition">아카데미 탐색 →</button>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <button onclick="goToSection('styx', 'facilities')" class="text-left p-4 rounded-xl bg-black/40 hover:bg-white/[0.07] border border-white/[0.08] transition"><div class="text-[10px] font-mono-code text-slate-400">01. BLUEPRINT</div><div class="font-semibold text-white mt-1">건물 단면도 SVG</div><div class="text-xs text-slate-400 mt-1">6F~B2F 층별 시설 탐색</div></button>
-          <button onclick="goToSection('styx', 'majors')" class="text-left p-4 rounded-xl bg-black/40 hover:bg-white/[0.07] border border-white/[0.08] transition"><div class="text-[10px] font-mono-code text-cyan-400">02. MAJORS</div><div class="font-semibold text-white mt-1">4대 전공 & 주간청부</div><div class="text-xs text-slate-400 mt-1">잠입·정보·기만·기술공작</div></button>
-          <button onclick="goToSection('styx', 'clubs')" class="text-left p-4 rounded-xl bg-black/40 hover:bg-white/[0.07] border border-white/[0.08] transition"><div class="text-[10px] font-mono-code text-amber-400">03. CLUBS</div><div class="font-semibold text-white mt-1">5대 위장 동아리</div><div class="text-xs text-slate-400 mt-1">공식 활동 vs 기밀 목적</div></button>
-          <button onclick="goToSection('styx', 'calendar')" class="text-left p-4 rounded-xl bg-black/40 hover:bg-white/[0.07] border border-white/[0.08] transition"><div class="text-[10px] font-mono-code text-rose-400">04. CALENDAR</div><div class="font-semibold text-white mt-1">학사 일정 달력</div><div class="text-xs text-slate-400 mt-1">입학식 · 퍼지 나이트 · 건도제</div></button>
-        </div>
-      </div>
-
-      <!-- CTA -->
-      <div class="rounded-2xl bg-[#0d1017] border border-rose-500/25 p-6 sm:p-10 text-center space-y-5">
-        <div class="inline-block px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/25 text-rose-300 font-mono-code text-[11px]">INITIALIZE THE MISSION</div>
-        <h2 class="text-2xl sm:text-4xl font-bold text-white">스틱스에 입학하시겠습니까?</h2>
-        <p class="text-sm text-slate-400 max-w-xl mx-auto">단말기, 전투 미션창, 단검마켓, 다크웹 의뢰판 UI를 미리 체험하고 잠입을 시작하십시오.</p>
-        <div class="flex flex-wrap justify-center gap-3 pt-1">
-          <button onclick="switchMainTab('terminal')" class="px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition">인터랙티브 터미널 →</button>
-          <button onclick="switchMainTab('guide')" class="px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm transition">입학 · 명령어 가이드</button>
+          <div class="flex items-center justify-between text-[11px] text-slate-400 px-1">
+            <span>카드를 탭하면 전투 모습·다른 핵심 인물로 전환됩니다</span>
+            <button onclick="event.stopPropagation(); goToChar(heroCards[heroCardIdx].id)" class="text-rose-400 font-semibold hover:underline shrink-0 ml-2">상세 보기 →</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 02. WORLD DATABASE ==================== -->
-    <section id="tab-world" class="tab-section hidden space-y-6">
-      <div class="flex flex-wrap gap-2 border-b border-white/[0.08] pb-4">
-        <button onclick="switchWorldSub('seoul')" data-wsub="seoul" class="world-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-cyan-500 text-slate-950">신서울 지도 (25구)</button>
-        <button onclick="switchWorldSub('undercity')" data-wsub="undercity" class="world-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">언더시티 지도 (10구)</button>
-        <button onclick="switchWorldSub('system')" data-wsub="system" class="world-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">시스템 DB (등급·경제·교통·종교)</button>
-        <button onclick="switchWorldSub('timeline')" data-wsub="timeline" class="world-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">역사 연표</button>
+    <!-- ==================== 02. WORLD CHRONICLE & LAYERS ==================== -->
+    <section id="world" class="scroll-mt-20 space-y-12">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-4">
+        <div>
+          <span class="text-[11px] font-mono-code text-cyan-400 font-semibold">SIXTY YEARS // CHRONICLE & LAYERS</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">지상과 지하가 갈라진 60년</h2>
+        </div>
+        <span class="text-xs text-slate-400">2040년대 대격변부터 2100년 현재까지</span>
       </div>
 
-      <!-- Interactive Map Container -->
-      <div id="wsub-map-container" class="space-y-4">
-        <div class="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <span id="world-map-eyebrow" class="text-[11px] font-mono-code text-cyan-400 font-semibold">ABOVE GROUND // NEO SEOUL</span>
-            <h2 id="world-map-title" class="text-2xl font-bold text-white mt-0.5">신서울 구역 데이터베이스</h2>
+      <!-- Chronicle Grid + 4 Layers -->
+      <div class="grid lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-6 rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-5">
+          <h3 class="text-lg font-bold text-white">대격변 연표 (2040 ~ 2100)</h3>
+          <div class="relative border-l-2 border-rose-500/35 ml-2 space-y-5 pl-5 text-sm">
+            <div><span class="text-xs font-mono-code text-cyan-400 font-bold">2040년대</span><p class="text-slate-300">기후 위기 + 부동산 폭등 ➔ 서울 인구 폭발적 팽창</p></div>
+            <div><span class="text-xs font-mono-code text-cyan-400 font-bold">2050년대</span><p class="text-slate-300">서울 재개발 "신서울 프로젝트" 시작. 초고층 스마트시티 재건</p></div>
+            <div><span class="text-xs font-mono-code text-amber-400 font-bold">2060년대</span><p class="text-slate-300">재개발에서 밀려난 빈곤층, 폐쇄된 지하철 노선·하수도 유입</p></div>
+            <div><span class="text-xs font-mono-code text-orange-400 font-bold">2070년대</span><p class="text-slate-300">지하 거주민 급증 ➔ 자생 공동체 형성 ➔ "언더 시티" 탄생</p></div>
+            <div><span class="text-xs font-mono-code text-rose-400 font-bold">2080년대</span><p class="text-slate-300">자체 경제·치안·범죄 아카데미(스틱스) 구축</p></div>
+            <div><span class="text-xs font-mono-code text-rose-400 font-bold">2100년 (현재)</span><p class="text-white font-medium">지상 초첨단 감시도시(1,000만) vs 지하 불법도시(30만) 긴장 고조</p></div>
           </div>
-          <p class="text-xs text-slate-400">💡 지도 위 각 구역에 커서를 올리면 해당 구역이 분리되어 떠오르고 옆에 설명이 표시됩니다.</p>
         </div>
 
+        <!-- Four Layers (UNPICK FOUR LAYERS 스타일) -->
+        <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-[#071826]/70 border border-cyan-500/25 p-5 flex flex-col justify-between space-y-3">
+            <div><div class="text-[10px] font-mono-code text-cyan-400 font-semibold">LAYER 01 // ABOVE</div><h4 class="text-lg font-bold text-white mt-1">신서울 상층부 (1~2등급)</h4><p class="text-xs text-slate-300 mt-2 leading-relaxed">종로·강남·서초의 마천루. 아르고스 AI와 하은시큐리티, 시청 부대 '팬텀'이 지배하는 완벽한 질서와 위선의 성역.</p></div>
+            <a href="#atlas" onclick="switchAtlasTab('seoul')" class="text-xs font-semibold text-cyan-300 hover:underline">신서울 지도 보기 →</a>
+          </div>
+          <div class="rounded-2xl bg-[#0d1017] border border-white/10 p-5 flex flex-col justify-between space-y-3">
+            <div><div class="text-[10px] font-mono-code text-slate-400 font-semibold">LAYER 02 // BORDER</div><h4 class="text-lg font-bold text-white mt-1">지상 사각지대 & 2호선 심야차</h4><p class="text-xs text-slate-300 mt-2 leading-relaxed">관악 무허가 슬럼과 성수역 유령 승강장. 매일 밤 23:50 단 1회 운행되는 열차가 지상과 지하를 잇습니다.</p></div>
+            <a href="#world-system" class="text-xs font-semibold text-slate-300 hover:underline">교통·등급 체계 보기 →</a>
+          </div>
+          <div class="rounded-2xl bg-[#1f0f0a]/70 border border-orange-500/25 p-5 flex flex-col justify-between space-y-3">
+            <div><div class="text-[10px] font-mono-code text-orange-400 font-semibold">LAYER 03 // -150M</div><h4 class="text-lg font-bold text-white mt-1">언더시티 & 스틱스 (1~9구)</h4><p class="text-xs text-slate-300 mt-2 leading-relaxed">아르고스의 눈이 닿지 않는 지하 도시. 자치회·백정가·란·스틱스 아카데미가 얽혀 돌아가는 생존의 무법지대.</p></div>
+            <a href="#start" class="text-xs font-semibold text-orange-300 hover:underline">학생으로 잠입하기 →</a>
+          </div>
+          <div class="rounded-2xl bg-[#1b080e]/70 border border-rose-500/30 p-5 flex flex-col justify-between space-y-3">
+            <div><div class="text-[10px] font-mono-code text-rose-400 font-semibold">LAYER 04 // ABYSS</div><h4 class="text-lg font-bold text-white mt-1">10구 늪지대 (블랙드레인)</h4><p class="text-xs text-slate-300 mt-2 leading-relaxed">지상의 폐기물과 시체가 쏟아지는 최하층 미탐사 구역. 변이 뮤턴트와 1급 수배자들이 숨어 사는 지옥.</p></div>
+            <a href="#atlas" onclick="switchAtlasTab('undercity')" class="text-xs font-semibold text-rose-300 hover:underline">언더시티 지도 보기 →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- World System Strip (Religion, Economy, Citizen Rank, Transport) -->
+      <div id="world-system" class="scroll-mt-20 grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-5 space-y-2.5">
+          <div class="text-[10px] font-mono-code text-cyan-400">CITIZEN RANK (1~5등급)</div>
+          <h4 class="font-bold text-white text-base">시민 등급제</h4>
+          <div class="text-xs text-slate-300 space-y-1">
+            <div><strong class="text-amber-300">1등급 금성:</strong> 상위 5% (전 구역 자유)</div>
+            <div><strong class="text-slate-200">2등급 은성:</strong> 상위 20% (1~11구)</div>
+            <div><strong class="text-orange-300">3등급 동성:</strong> 일반 시민 (5~12구)</div>
+            <div><strong class="text-slate-400">4등급 철성:</strong> 저소득층 (7~10구)</div>
+            <div><strong class="text-rose-400">5등급 무등급:</strong> 지하 추방자 (언더시티)</div>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-5 space-y-2.5">
+          <div class="text-[10px] font-mono-code text-amber-400">ECONOMY (1 CR ≈ 1,000원)</div>
+          <h4 class="font-bold text-white text-base">경제 & 물가</h4>
+          <div class="text-xs text-slate-300 space-y-1">
+            <div>• <strong>1~5 CR:</strong> 영양바, 편의점 스낵</div>
+            <div>• <strong>10~30 CR:</strong> 일반 식사, 여관 1박</div>
+            <div>• <strong>100~300 CR:</strong> 진짜 고기, 고급술, 월세</div>
+            <div>• <strong>300~1,500 CR:</strong> 권총, 소음기, 방검복</div>
+            <div>• <strong>3천~1만 CR:</strong> 군무기, 사이버웨어 시술</div>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-5 space-y-2.5">
+          <div class="text-[10px] font-mono-code text-purple-400">RELIGION & SPECIES</div>
+          <h4 class="font-bold text-white text-base">종교 & 4대 종족</h4>
+          <div class="text-xs text-slate-300 space-y-1">
+            <div>• <strong class="text-cyan-300">아르고스교:</strong> AI 감시·질서 추앙</div>
+            <div>• <strong class="text-amber-300">루팡교:</strong> 루팡=메시아, 절도=성노동</div>
+            <div>• <strong>종족:</strong> 🧑인간 / 🦾강화인간 / 🧬뮤턴트(0.01%·단명) / 🤖휴머노이드(해킹 취약)</div>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-5 space-y-2.5">
+          <div class="text-[10px] font-mono-code text-emerald-400">INFRASTRUCTURE</div>
+          <h4 class="font-bold text-white text-base">전력 & 지하 교통</h4>
+          <div class="text-xs text-slate-300 space-y-1">
+            <div>• <strong>전력:</strong> 서울 고압선 태핑 (차단 시 폭동)</div>
+            <div>• <strong>공기·물:</strong> 5구 플랜트 '에어-돔'</div>
+            <div>• <strong>성수 심야차:</strong> 23:50 단 1회 ➔ 1구</div>
+            <div>• <strong>순환 트램:</strong> 1~9구 1CR (생체인식 감시)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03. ATLAS (INTERACTIVE 3D MAPS · FACTIONS · GRADUATION) ==================== -->
+    <section id="atlas" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-4">
+        <div>
+          <span class="text-[11px] font-mono-code text-orange-400 font-semibold">ATLAS OF 2100 // GAZETTEER</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">신서울 · 언더시티 지리지</h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="switchAtlasTab('seoul')" data-atab="seoul" class="atlas-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 text-slate-950 transition">신서울 지도 (25구)</button>
+          <button onclick="switchAtlasTab('undercity')" data-atab="undercity" class="atlas-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10 transition">언더시티 지도 (10구)</button>
+          <button onclick="switchAtlasTab('factions')" data-atab="factions" class="atlas-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10 transition">세력 (로고 15종)</button>
+          <button onclick="switchAtlasTab('after')" data-atab="after" class="atlas-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10 transition">졸업 후 진로</button>
+        </div>
+      </div>
+
+      <!-- Map View (Seoul & Undercity) -->
+      <div id="atlas-map-view" class="space-y-4">
+        <p class="text-xs text-slate-400">💡 지도 위 각 구역에 커서를 올리면 **해당 구역 모양 그대로 분리되어 공중으로 떠오르며** 옆에 설명 카드가 나타납니다.</p>
         <div class="grid lg:grid-cols-12 gap-6 items-start">
           <div class="lg:col-span-7 rounded-2xl bg-[#0a0c13] border border-white/[0.08] p-3">
-            <!-- Base Map stays 100% bright & crisp! -->
             <div id="map-surface" onmouseleave="unhoverDistrict()" class="relative w-full rounded-xl bg-black">
               <img id="map-base-img" src="https://itimg.kr/2094/bg/smap.webp" referrerpolicy="no-referrer" alt="지도" class="w-full h-auto block rounded-xl select-none" />
               <div id="map-overlays-layer" class="absolute inset-0"></div>
             </div>
-            <!-- Quick District Buttons -->
             <div id="district-pills" class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-white/[0.08]"></div>
           </div>
-
           <div id="district-detail-panel" class="lg:col-span-5 rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4"></div>
         </div>
       </div>
 
-      <!-- System DB -->
-      <div id="wsub-system" class="world-sub-panel hidden space-y-6">
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="rounded-2xl bg-[#0d1017] border border-cyan-500/20 p-6 space-y-4">
-            <h3 class="text-lg font-bold text-white">시민 등급 체계 (CITIZEN RANK)</h3>
-            <div class="space-y-2 text-sm">
-              <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 flex justify-between items-center"><div><strong class="text-amber-300">1등급 · 금성 시민</strong><div class="text-xs text-slate-400">상위 5%. 기업 임원·정치인·고위 공무원</div></div><span class="font-mono-code text-xs text-amber-200">전 구역</span></div>
-              <div class="p-3 rounded-xl bg-slate-300/10 border border-slate-300/20 flex justify-between items-center"><div><strong class="text-slate-200">2등급 · 은성 시민</strong><div class="text-xs text-slate-400">상위 20%. 전문직·고소득자</div></div><span class="font-mono-code text-xs text-slate-300">1~11구</span></div>
-              <div class="p-3 rounded-xl bg-orange-900/20 border border-orange-500/20 flex justify-between items-center"><div><strong class="text-orange-300">3등급 · 동성 시민</strong><div class="text-xs text-slate-400">대부분의 일반 시민</div></div><span class="font-mono-code text-xs text-orange-200">5~12구</span></div>
-              <div class="p-3 rounded-xl bg-slate-800/50 border border-white/10 flex justify-between items-center"><div><strong class="text-slate-300">4등급 · 철성 시민</strong><div class="text-xs text-slate-400">저소득 노동자층</div></div><span class="font-mono-code text-xs text-slate-400">7~10구</span></div>
-              <div class="p-3 rounded-xl bg-rose-950/40 border border-rose-500/25 flex justify-between items-center"><div><strong class="text-rose-400">5등급 · 무등급</strong><div class="text-xs text-slate-400">시스템 미등록 · 강제 추방자</div></div><span class="font-mono-code text-xs text-rose-300">언더시티</span></div>
-            </div>
-          </div>
-
-          <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4">
-            <h3 class="text-lg font-bold text-white">종교 & 4대 종족</h3>
-            <div class="space-y-3 text-xs text-slate-300">
-              <div class="p-3.5 rounded-xl bg-cyan-950/25 border border-cyan-500/20"><strong class="text-cyan-300">아르고스교 (신서울):</strong> 관제 기술 신앙. AI 감시와 등급 질서를 절대시함.</div>
-              <div class="p-3.5 rounded-xl bg-amber-950/25 border border-amber-500/20"><strong class="text-amber-300">루팡교 (언더시티):</strong> 반질서 민간 신앙. 실종된 루팡을 메시아로 추앙하며 절도를 신성한 노동으로 여김.</div>
-              <div class="p-3.5 rounded-xl bg-white/[0.04] space-y-1.5">
-                <div><strong class="text-white">🧑 인간:</strong> 신체 평범, 잠재력·정신 고점 최고</div>
-                <div><strong class="text-cyan-300">🦾 강화인간:</strong> 신체 사이버화, 무력 압도·정신공격 취약·부작용 有</div>
-                <div><strong class="text-purple-300">🧬 뮤턴트:</strong> 0.01% 이능력자, 신체 변이, 수명 짧음</div>
-                <div><strong class="text-amber-300">🤖 휴머노이드:</strong> 인간형 기계, 해킹·EMP 취약</div>
-              </div>
-            </div>
-          </div>
+      <!-- Factions View (White Logo Plates!) -->
+      <div id="atlas-factions-view" class="hidden space-y-8">
+        <div class="flex items-center justify-end gap-2 text-xs">
+          <span class="text-slate-400">로고 배경판:</span>
+          <button onclick="setLogoPlate('white')" class="px-2.5 py-1 rounded bg-white text-slate-950 font-semibold">화이트</button>
+          <button onclick="setLogoPlate('dark')" class="px-2.5 py-1 rounded bg-slate-900 text-slate-200 border border-white/20 font-semibold">다크</button>
         </div>
-
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-3">
-            <h4 class="font-bold text-amber-400">경제 & 물가 (1 CR ≈ 1,000원)</h4>
-            <div class="space-y-1.5 text-xs text-slate-300">
-              <div class="flex justify-between py-1.5 border-b border-white/5"><span>영양바·편의점 스낵</span><span class="font-mono-code text-amber-300">1~5 CR</span></div>
-              <div class="flex justify-between py-1.5 border-b border-white/5"><span>식사 1끼·여관 1박·시급</span><span class="font-mono-code text-amber-300">10~30 CR</span></div>
-              <div class="flex justify-between py-1.5 border-b border-white/5"><span>락픽·연막탄·케이블타이</span><span class="font-mono-code text-amber-300">20~100 CR</span></div>
-              <div class="flex justify-between py-1.5 border-b border-white/5"><span>진짜 고기·고급술·월세</span><span class="font-mono-code text-amber-300">100~300 CR</span></div>
-              <div class="flex justify-between py-1.5 border-b border-white/5"><span>권총·소음기·방검조끼</span><span class="font-mono-code text-amber-300">300~1,500 CR</span></div>
-              <div class="flex justify-between py-1.5"><span>군무기·사이버웨어 시술</span><span class="font-mono-code text-amber-300">3,000~10,000 CR</span></div>
-            </div>
-            <div class="text-[11px] text-slate-400 pt-1">의뢰 보수: D(50~2백) / C(2백~1천) / B(1천~1만) / A(1만~10만) / S(10만+)</div>
-          </div>
-
-          <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-3">
-            <h4 class="font-bold text-cyan-400">인프라 & 교통</h4>
-            <ul class="text-xs text-slate-300 space-y-2.5 leading-relaxed">
-              <li>• <strong class="text-white">전력·환기:</strong> 서울 고압선 태핑(차단 시 폭동) + 5구 에어-돔 공조/수처리.</li>
-              <li>• <strong class="text-white">2호선 성수행 심야차:</strong> 매일 23:50 성수역 차고지 1회 출발 ➔ 1구 게이트(30분). 인가증 없으면 체포.</li>
-              <li>• <strong class="text-white">언더 트램:</strong> 1~9구 순환(04:00~25:00, 1CR, 30km/h). 생체인식 태그로 이동 기록 전량 저장.</li>
-              <li>• <strong class="text-white">금융:</strong> 신서울 생체전자결제 ↔ 언더시티 크레딧 칩·암호화폐(3구 블랙뱅크 환전).</li>
-            </ul>
-          </div>
-        </div>
+        <div class="space-y-3"><h3 class="text-base font-bold text-cyan-400 font-mono-code">NEW SEOUL // 지상 권력 & 기업</h3><div id="factions-seoul-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div></div>
+        <div class="space-y-3"><h3 class="text-base font-bold text-orange-400 font-mono-code">UNDERCITY // 지하 세력 & 카르텔</h3><div id="factions-under-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div></div>
+        <div class="space-y-3"><h3 class="text-base font-bold text-slate-300 font-mono-code">STYX CLUBS // 교내 5대 동아리</h3><div id="factions-clubs-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div></div>
       </div>
 
-      <!-- Timeline -->
-      <div id="wsub-timeline" class="world-sub-panel hidden rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 sm:p-8">
-        <h3 class="text-2xl font-bold text-white mb-6">2040 ~ 2100 대격변 연표</h3>
-        <div class="relative border-l-2 border-rose-500/35 ml-3 sm:ml-6 space-y-7 pl-6 sm:pl-8">
-          <div class="relative"><span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-slate-800 border-2 border-cyan-400"></span><div class="text-xs font-mono-code text-cyan-400 font-semibold">2040년대</div><h4 class="font-semibold text-white">기후 위기 + 부동산 폭등 ➔ 서울 인구 폭발적 팽창</h4></div>
-          <div class="relative"><span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-slate-800 border-2 border-cyan-400"></span><div class="text-xs font-mono-code text-cyan-400 font-semibold">2050년대</div><h4 class="font-semibold text-white">서울 재개발 "신서울 프로젝트" 시작. 지상 초고층·스마트시티 재건</h4></div>
-          <div class="relative"><span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-slate-800 border-2 border-amber-400"></span><div class="text-xs font-mono-code text-amber-400 font-semibold">2060년대</div><h4 class="font-semibold text-white">재개발에서 밀려난 빈곤층, 폐쇄된 지하철 노선·하수도로 유입 시작</h4></div>
-          <div class="relative"><span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-slate-800 border-2 border-orange-500"></span><div class="text-xs font-mono-code text-orange-400 font-semibold">2070년대</div><h4 class="font-semibold text-white">지하 거주민 급증 ➔ 자생적 공동체 형성 ➔ "언더 시티" 탄생</h4></div>
-          <div class="relative"><span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-slate-800 border-2 border-rose-500"></span><div class="text-xs font-mono-code text-rose-400 font-semibold">2080년대</div><h4 class="font-semibold text-white">언더 시티 규모 확대. 자체 경제·치안·교육(범죄 아카데미) 구축</h4></div>
-          <div class="relative"><span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-rose-500 shadow-[0_0_12px_#e11d48]"></span><div class="text-xs font-mono-code text-rose-400 font-semibold">2100년 (현재)</div><h4 class="font-semibold text-white">지상 신서울은 초첨단 감시 도시, 지하 언더 시티는 30만 인구의 불법 도시. 양쪽의 긴장 고조 중</h4></div>
+      <!-- After Graduation View (UNPICK AFTER ACADEMY 스타일) -->
+      <div id="atlas-after-view" class="hidden space-y-4">
+        <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4">
+          <h3 class="text-xl font-bold text-white">3학년 졸업 이후 — 갈라지는 길</h3>
+          <p class="text-sm text-slate-400">3학년 졸업시험(강남 에이펙스 본사 침투 등)과 9/9 취업 박람회를 거치며 각자의 길이 갈립니다. 여기에 적히지 않은 길을 직접 만들 수도 있습니다.</p>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10"><div class="font-bold text-cyan-300 text-sm">🛡️ NSPD 복귀 / 이중스파이</div><p class="text-slate-400 mt-1">불독의 비리와 건도제 테러 증거를 확보해 경찰청의 판을 뒤집거나 부패 라인에 합류.</p></div>
+            <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10"><div class="font-bold text-amber-300 text-sm">🏛️ 자치회 '파수' 정예 간부</div><p class="text-slate-400 mt-1">도건우 직속 엘리트 요원. 언더시티 정식 도시 승격 협상과 치안 통솔.</p></div>
+            <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10"><div class="font-bold text-rose-300 text-sm">🔪 백정가 도축조 / 투기장</div><p class="text-slate-400 mt-1">6구 블러드케이지의 최강자 혹은 마도준의 마약·불법 시술 카르텔 핵심.</p></div>
+            <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10"><div class="font-bold text-purple-300 text-sm">💻 포맷 해커 / 렉카 언론</div><p class="text-slate-400 mt-1">9구 전선숲에서 아르고스 방화벽을 무너뜨리고 신서울 여론을 뒤흔듦.</p></div>
+            <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10"><div class="font-bold text-pink-300 text-sm">🍷 향락가 '란(蘭)' 지배인</div><p class="text-slate-400 mt-1">나연화 아래서 신서울 VIP들의 약점과 비밀을 거래하는 밤의 정보상.</p></div>
+            <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10"><div class="font-bold text-emerald-300 text-sm">🧹 런드리 청소부 / 대길 브로커</div><p class="text-slate-400 mt-1">중립 지대 3구에서 시체 세탁 또는 S급 청부 의뢰를 독점 중개.</p></div>
+            <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10"><div class="font-bold text-slate-200 text-sm">🎓 스틱스 교수 잔류</div><p class="text-slate-400 mt-1">니퍼 교장의 뒤를 이어 차세대 괴도와 공작원을 양성하는 신임 교관.</p></div>
+            <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10"><div class="font-bold text-orange-300 text-sm">💣 에이펙스·시청 반역 테러</div><p class="text-slate-400 mt-1">리벳·하은율 등과 함께 자신을 버린 신서울 대기업과 시청을 직격.</p></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 03. STYX ACADEMY ==================== -->
-    <section id="tab-styx" class="tab-section hidden space-y-6">
-      <div class="flex flex-wrap gap-2 border-b border-white/[0.08] pb-4">
-        <button onclick="switchStyxSub('overview')" data-ssub="overview" class="styx-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-950">아카데미 개요 · 주간 일과</button>
-        <button onclick="switchStyxSub('facilities')" data-ssub="facilities" class="styx-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">건물 단면도 SVG (6F~B2F)</button>
-        <button onclick="switchStyxSub('majors')" data-ssub="majors" class="styx-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">전공 · 교수진</button>
-        <button onclick="switchStyxSub('clubs')" data-ssub="clubs" class="styx-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">동아리 (공식 vs 기밀)</button>
-        <button onclick="switchStyxSub('calendar')" data-ssub="calendar" class="styx-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">학사 일정 달력</button>
+    <!-- ==================== 04. FIRST GUIDE (#guide — UNPICK STYLE!) ==================== -->
+    <section id="guide" class="scroll-mt-20 space-y-10">
+      <div class="border-b border-white/[0.08] pb-4">
+        <span class="text-[11px] font-mono-code text-cyan-400 font-semibold">FIRST GUIDE // QUICK BRIEFING</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">다 안 읽고 바로 시작해도 됩니다</h2>
+        <p class="text-sm text-slate-400 mt-1">급하다면 아래 <strong>핵심 5줄</strong>만 알면 채팅을 바로 시작할 수 있습니다.</p>
       </div>
 
-      <!-- Styx Overview -->
-      <div id="ssub-overview" class="styx-sub-panel space-y-6">
-        <div class="rounded-2xl bg-[#10131d] border border-white/10 p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-center">
-          <div class="w-28 h-28 rounded-2xl logo-plate-white border border-slate-200 p-3 shrink-0 flex items-center justify-center">
-            <img src="https://silou.org/B0/logo/7.webp" referrerpolicy="no-referrer" alt="STYX" class="w-full h-full object-contain logo-img" />
+      <!-- 5-Line Summary + People to Know First -->
+      <div class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 space-y-3">
+          <div class="p-4 rounded-xl bg-[#0d1017] border border-white/[0.08] flex gap-4 items-start">
+            <span class="px-2.5 py-1 rounded bg-cyan-500/15 text-cyan-300 font-mono-code text-xs font-bold shrink-0">01. 아르고스</span>
+            <p class="text-sm text-slate-300">신서울을 통제하는 절대 AI. 시민을 1~5등급으로 나누며, 미달자나 범죄자는 지하(언더시티)로 추방합니다.</p>
           </div>
+          <div class="p-4 rounded-xl bg-[#0d1017] border border-white/[0.08] flex gap-4 items-start">
+            <span class="px-2.5 py-1 rounded bg-amber-500/15 text-amber-300 font-mono-code text-xs font-bold shrink-0">02. 크레딧(CR)</span>
+            <p class="text-sm text-slate-300">이 세계의 화폐 (1CR ≈ 1,000원). 지상은 생체인증 결제, 지하는 무기명 '크레딧 칩'과 암호화폐를 씁니다.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#0d1017] border border-white/[0.08] flex gap-4 items-start">
+            <span class="px-2.5 py-1 rounded bg-purple-500/15 text-purple-300 font-mono-code text-xs font-bold shrink-0">03. 위험도</span>
+            <p class="text-sm text-slate-300">개인의 무력과 위험 수준을 나타내는 <strong>D ~ SS</strong> 등급. 격차(Δ)가 3 이상 나면 정면 승부는 불가능합니다.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#0d1017] border border-white/[0.08] flex gap-4 items-start">
+            <span class="px-2.5 py-1 rounded bg-rose-500/15 text-rose-300 font-mono-code text-xs font-bold shrink-0">04. 퍼지 나이트</span>
+            <p class="text-sm text-slate-300">매달 28일 밤 12시~2시, 스틱스 교내에서 절도와 폭력이 합법화되는 광란의 시간. (단, 살인은 여전히 금지)</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#0d1017] border border-white/[0.08] flex gap-4 items-start">
+            <span class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 font-mono-code text-xs font-bold shrink-0">05. 잠입 임무</span>
+            <p class="text-sm text-slate-300">당신은 NSPD 비밀 경찰. 퇴학당하면 10구 늪지대 행, 정체가 들키면 B2F 감옥 행입니다. 범죄 수업을 통과하세요!</p>
+          </div>
+
+          <div class="pt-2">
+            <div class="text-xs font-mono-code text-slate-400 mb-2.5">먼저 알아둘 4인 (클릭 시 상세 기록 열람)</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <button onclick="goToChar('a1')" class="text-left p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 transition"><div class="font-bold text-white text-sm">하은율</div><div class="text-[11px] text-cyan-300">청운 소꿉친구</div></button>
+              <button onclick="goToChar('p1')" class="text-left p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 transition"><div class="font-bold text-white text-sm">니퍼</div><div class="text-[11px] text-amber-300">불량 스틱스 교장</div></button>
+              <button onclick="goToChar('a7')" class="text-left p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 transition"><div class="font-bold text-white text-sm">아르웬</div><div class="text-[11px] text-rose-300">스틱스 최약체(?)</div></button>
+              <button onclick="goToChar('f1')" class="text-left p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 transition"><div class="font-bold text-white text-sm">불독</div><div class="text-[11px] text-purple-300">유저를 보낸 과장</div></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- UNPICK Magiphone Style Interactive Q&A Widget (하은율에게 물어보기) -->
+        <div class="lg:col-span-5 rounded-3xl bg-[#0a0c13] border-2 border-slate-700/80 p-4 flex flex-col justify-between shadow-2xl">
           <div class="space-y-3">
-            <span class="text-[11px] font-mono-code text-slate-400">ESTABLISHED BY LUPIN // UNDERCITY 7TH DISTRICT</span>
-            <h2 class="text-2xl sm:text-3xl font-bold text-white">범죄 교육기관 스틱스 (STYX ACADEMY)</h2>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              지하 공동 속에 세워진 지상 6층·지하 2층 거대 건축물. 설립자 루팡이 남긴 맹세 <em>"산 자의 피는 묻히지 않으며, 죽은 자의 강은 건너지 않는다"</em> 아래 잠입·정보·기만·기술공작을 가르치며, 자치회에 정예 인력을 공급합니다.
-            </p>
+            <div class="flex items-center justify-between px-2 pb-2 border-b border-white/10 text-[11px] font-mono-code text-slate-400">
+              <span>23:50 · STYX_PAD ▮▮▮</span>
+              <span class="text-emerald-400">● ENCRYPTED</span>
+            </div>
+            <div class="flex items-center gap-3 px-2">
+              <img src="https://silou.org/B0/a1/0.webp" referrerpolicy="no-referrer" class="w-10 h-10 rounded-full object-cover object-top border border-cyan-400/50" />
+              <div>
+                <div class="text-sm font-bold text-white">하은율 <span class="text-[11px] font-normal text-cyan-400">· 정보학 1학년 · 문자</span></div>
+                <div class="text-[11px] text-slate-400">궁금한 게 있으면 아래 항목을 눌러. …귀찮게 하지 말고.</div>
+              </div>
+            </div>
+
+            <!-- Chat Log -->
+            <div id="faq-chat-log" class="h-56 overflow-y-auto space-y-2.5 p-2.5 rounded-2xl bg-black/50 border border-white/5 text-xs">
+              <div class="bg-white/10 text-slate-200 p-2.5 rounded-xl rounded-tl-none max-w-[88%] leading-relaxed">
+                야, 신입. 오늘 입학했는데 아직도 버벅대고 있는 건 아니지? 경고 1회째. 밑에 버튼 눌러서 빨리 확인해.
+              </div>
+            </div>
           </div>
+
+          <!-- Tapable Questions -->
+          <div id="faq-pills" class="flex flex-wrap gap-1.5 pt-3 mt-2 border-t border-white/10"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05. WHERE TO BEGIN & MAKE PERSONAS (#start — UNPICK STYLE) ==================== -->
+    <section id="start" class="scroll-mt-20 space-y-12">
+      <div class="border-b border-white/[0.08] pb-4">
+        <span class="text-[11px] font-mono-code text-rose-400 font-semibold">WHERE TO BEGIN // CHOOSE A START</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">어떻게 시작할까요?</h2>
+        <p class="text-sm text-slate-400 mt-1">각 시작 명령어마다 다른 서류로 시작합니다. 처음이라면 <strong>[!아카]</strong>(소꿉친구 잠입 루트)를 추천합니다.</p>
+      </div>
+
+      <!-- 3 Physical Form Start Cards -->
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="rounded-2xl bg-[#0d1017] border border-cyan-500/35 p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs font-mono-code">
+              <span class="text-cyan-400 font-bold">비밀 파견 지령서 No. 01</span>
+              <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300">기본 / 추천</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">아카데미 모드 (하은율 소꿉)</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">청운학원 시절 소꿉친구였던 하은율과 입학식에서 재회합니다. 불독 과장만이 당신의 경찰 정체를 알고 자정마다 보고를 요구합니다.</p>
+            <div class="p-3 rounded-xl bg-black/40 border border-white/5 text-[11px] text-slate-400 space-y-1">
+              <div><strong class="text-white">목표:</strong> 루팡 찾기 & 4/2 건도제 테러 음모 파헤치기</div>
+              <div><strong class="text-cyan-300">쪽지 메모:</strong> "불독의 감시를 피해 정체를 숨겨라."</div>
+            </div>
+          </div>
+          <button onclick="copyToClipboard('!아카')" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs font-mono-code transition">!아카 복사하기 (📚)</button>
         </div>
 
-        <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4">
-          <h3 class="text-lg font-bold text-white">정규 커리큘럼 및 주간 일과 (방학: 1~2월 / 7~8월)</h3>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-            <div class="p-4 rounded-xl bg-white/[0.04] border border-white/[0.07] space-y-1.5"><div class="font-mono-code font-bold text-cyan-400">MON ~ THU</div><div class="font-semibold text-white text-sm">전공 이론 & 실전 훈련</div><p class="text-slate-400">오전: 강의실 이론<br/>오후: 6F 훈련장·실습실 실전 (야매 70% + 실전 30%)</p></div>
-            <div class="p-4 rounded-xl bg-rose-950/25 border border-rose-500/25 space-y-1.5"><div class="font-mono-code font-bold text-rose-400">FRIDAY</div><div class="font-semibold text-white text-sm">주간청부 (니퍼 총괄)</div><p class="text-slate-300">흥신소 대길의 3가지 의뢰 중 1개 수행. 실패 시 벌점 또는 늪지대 행.</p></div>
-            <div class="p-4 rounded-xl bg-white/[0.04] border border-white/[0.07] space-y-1.5"><div class="font-mono-code font-bold text-amber-400">WEEKEND</div><div class="font-semibold text-white text-sm">자유 행동 & 동아리</div><p class="text-slate-400">5대 동아리 비밀 활동, 루브릿지 상점가 외출, 단검마켓 거래.</p></div>
-            <div class="p-4 rounded-xl bg-amber-950/20 border border-amber-500/25 space-y-1.5"><div class="font-mono-code font-bold text-amber-300">EVERY 28TH (24:00~02:00)</div><div class="font-semibold text-white text-sm">평판순위 & 퍼지 나이트</div><p class="text-slate-300">최하위 3명 10구 늪지대 유배. 2시간 동안 교내 절도·폭력 합법화.</p></div>
+        <div class="rounded-2xl bg-[#0d1017] border border-rose-500/35 p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs font-mono-code">
+              <span class="text-rose-400 font-bold">입학 통지서 No. 02</span>
+              <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-300">자유 신입생</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">일반 아카데미 모드</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">하은율과 구면이 아닌 완전한 신입생으로 입학합니다. 100CR만 쥔 채 3/2 입학식부터 누구와 엮일지 직접 결정하세요.</p>
+            <div class="p-3 rounded-xl bg-black/40 border border-white/5 text-[11px] text-slate-400 space-y-1">
+              <div><strong class="text-white">목표:</strong> 월~목 전공 이수 & 금요일 주간청부 생존</div>
+              <div><strong class="text-rose-300">뒷면 안내:</strong> "3월 3일 신입 신고식 전원 참석 필수."</div>
+            </div>
           </div>
+          <button onclick="copyToClipboard('!입학')" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs font-mono-code transition">!입학 복사하기 (🧧)</button>
+        </div>
+
+        <div class="rounded-2xl bg-[#0d1017] border border-amber-500/35 p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs font-mono-code">
+              <span class="text-amber-400 font-bold">백지 서류 No. 03</span>
+              <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">완전 자유</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">커스텀 모드</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">첫 메시지에 적은 대로 시작합니다. NSPD 현장 형사, 2·3학년 선배, 신임 교수, 혹은 백정가/란 소속 조직원 등 무엇이든 가능합니다.</p>
+            <div class="p-3 rounded-xl bg-black/40 border border-white/5 text-[11px] text-slate-400 space-y-1">
+              <div><strong class="text-white">정할 것:</strong> 언제, 어디서, 누구로 시작할지 한 줄</div>
+              <div><strong class="text-amber-300">여백 메모:</strong> "적은 그대로 세계가 펼쳐집니다."</div>
+            </div>
+          </div>
+          <button onclick="copyToClipboard('!커스텀')" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs font-mono-code transition">!커스텀 복사하기 (🎨)</button>
         </div>
       </div>
 
-      <!-- Interactive SVG Building Blueprint -->
-      <div id="ssub-facilities" class="styx-sub-panel hidden space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div><span class="text-[11px] font-mono-code text-slate-400">ARCHITECTURAL BLUEPRINT // STYX MAIN & DORM</span><h3 class="text-xl font-bold text-white">스틱스 아카데미 건물 구조도</h3></div>
-          <p class="text-xs text-slate-400">💡 층에 마우스를 올리거나 클릭하면 해당 층의 상세 시설 정보가 나타납니다.</p>
-        </div>
-
-        <div class="grid lg:grid-cols-12 gap-6 items-start">
-          <div class="lg:col-span-7 rounded-2xl bg-[#090b12] border border-white/[0.08] p-3 sm:p-4">
-            <svg id="styx-building-svg" viewBox="0 0 760 560" class="w-full h-auto select-none">
-              <defs>
-                <linearGradient id="cavernBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#05070c" /><stop offset="65%" stop-color="#0b0f19" /><stop offset="100%" stop-color="#14090d" /></linearGradient>
-                <pattern id="gridPat" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(148,163,184,0.06)" stroke-width="1"/></pattern>
-              </defs>
-              <rect width="760" height="560" rx="14" fill="url(#cavernBg)" />
-              <rect width="760" height="560" rx="14" fill="url(#gridPat)" />
-              <path d="M0,28 Q140,8 280,24 T560,18 T760,30 L760,0 L0,0 Z" fill="#131722" />
-              <text x="20" y="50" fill="#64748b" font-size="11" font-family="JetBrains Mono, monospace">SECTOR 07 // DEPTH -150M UNDERGROUND CAVERN</text>
-              <text x="740" y="50" text-anchor="end" fill="#e11d48" font-size="11" font-family="JetBrains Mono, monospace">STYX-6F+B2F</text>
-              <line x1="20" y1="398" x2="740" y2="398" stroke="#475569" stroke-width="2" stroke-dasharray="6 4" />
-              <text x="24" y="392" fill="#94a3b8" font-size="10" font-family="JetBrains Mono, monospace">GROUND / TRAM LEVEL (0m)</text>
-              <rect x="65" y="76" width="440" height="442" rx="6" fill="#0d111a" stroke="#334155" stroke-width="2" />
-              <rect x="215" y="58" width="140" height="18" rx="3" fill="#1e293b" stroke="#64748b" />
-              <text x="285" y="71" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">STYX ACADEMY</text>
-
-              <g class="styx-floor-group" data-floor="6F" onmouseenter="previewStyxFloor('6F')" onclick="selectStyxFloor('6F')">
-                <rect class="floor-bg" x="73" y="84" width="424" height="46" rx="4" fill="#131c2b" stroke="#38bdf8" stroke-width="1" />
-                <text x="90" y="112" fill="#38bdf8" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">6F</text>
-                <text x="132" y="106" fill="#f8fafc" font-size="13" font-weight="600">옥상 & 훈련장</text>
-                <text x="132" y="121" fill="#94a3b8" font-size="10">입학식 · 사격장 · 격투 · 장애물 돌파</text>
-                <circle cx="465" cy="107" r="10" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3 2" />
-                <text x="465" y="111" text-anchor="middle" fill="#38bdf8" font-size="9" font-family="JetBrains Mono, monospace">H</text>
-              </g>
-              <g class="styx-floor-group" data-floor="5F" onmouseenter="previewStyxFloor('5F')" onclick="selectStyxFloor('5F')">
-                <rect class="floor-bg" x="73" y="136" width="424" height="46" rx="4" fill="#161b28" stroke="#f59e0b" stroke-width="1" />
-                <text x="90" y="164" fill="#f59e0b" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">5F</text>
-                <text x="132" y="158" fill="#f8fafc" font-size="13" font-weight="600">교장실 & 교수실</text>
-                <text x="132" y="173" fill="#94a3b8" font-size="10">니퍼 교장실(재즈) · 개인 무기 금고 · 교수별 마개조 함정</text>
-              </g>
-              <g class="styx-floor-group" data-floor="4F" onmouseenter="previewStyxFloor('4F')" onclick="selectStyxFloor('4F')">
-                <rect class="floor-bg" x="73" y="188" width="424" height="46" rx="4" fill="#171928" stroke="#c084fc" stroke-width="1" />
-                <text x="90" y="216" fill="#c084fc" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">4F</text>
-                <text x="132" y="210" fill="#f8fafc" font-size="13" font-weight="600">도서관 & 금서 구역</text>
-                <text x="132" y="225" fill="#94a3b8" font-size="10">범죄 기술 서가 · 정부 기밀/루팡 기록(교직원 카드 필요)</text>
-              </g>
-              <g class="styx-floor-group" data-floor="3F" onmouseenter="previewStyxFloor('3F')" onclick="selectStyxFloor('3F')">
-                <rect class="floor-bg" x="73" y="240" width="424" height="46" rx="4" fill="#141a26" stroke="#64748b" stroke-width="1" />
-                <text x="90" y="268" fill="#cbd5e1" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">3F</text>
-                <text x="132" y="262" fill="#f8fafc" font-size="13" font-weight="600">강의실 & 전공 실습실</text>
-                <text x="132" y="277" fill="#94a3b8" font-size="10">4대 전공 강의 · 9구 전선숲 연동 해킹 서버실</text>
-              </g>
-              <g class="styx-floor-group" data-floor="2F" onmouseenter="previewStyxFloor('2F')" onclick="selectStyxFloor('2F')">
-                <rect class="floor-bg" x="73" y="292" width="424" height="46" rx="4" fill="#1c1624" stroke="#fb7185" stroke-width="1" />
-                <text x="90" y="320" fill="#fb7185" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">2F</text>
-                <text x="132" y="314" fill="#f8fafc" font-size="13" font-weight="600">복지시설 & 실전 카지노</text>
-                <text x="132" y="329" fill="#94a3b8" font-size="10">식당 · 매점 · 바이탈 의무실 · 알리바이 카지노 · 헬스장</text>
-              </g>
-              <g class="styx-floor-group" data-floor="1F" onmouseenter="previewStyxFloor('1F')" onclick="selectStyxFloor('1F')">
-                <rect class="floor-bg" x="73" y="344" width="424" height="48" rx="4" fill="#131f24" stroke="#34d399" stroke-width="1" />
-                <text x="90" y="373" fill="#34d399" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">1F</text>
-                <text x="132" y="366" fill="#f8fafc" font-size="13" font-weight="600">중앙 로비 & 트램 정류장</text>
-                <text x="132" y="381" fill="#94a3b8" font-size="10">행정실 · 흑역사 게시판 · 박람회장 · 7구 순환 트램역</text>
-              </g>
-              <g class="styx-floor-group" data-floor="B1F" onmouseenter="previewStyxFloor('B1F')" onclick="selectStyxFloor('B1F')">
-                <rect class="floor-bg" x="73" y="406" width="424" height="48" rx="4" fill="#1c1815" stroke="#fb923c" stroke-width="1" />
-                <text x="86" y="435" fill="#fb923c" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">B1F</text>
-                <text x="132" y="428" fill="#f8fafc" font-size="13" font-weight="600">무기고 · 정비실 · 지하 예배실</text>
-                <text x="132" y="443" fill="#94a3b8" font-size="10">리벳 무기고 · 사이버웨어 정비실 · 창고 · 침묵의 예배실</text>
-              </g>
-              <g class="styx-floor-group" data-floor="B2F" onmouseenter="previewStyxFloor('B2F')" onclick="selectStyxFloor('B2F')">
-                <rect class="floor-bg" x="73" y="460" width="424" height="50" rx="4" fill="#240e14" stroke="#e11d48" stroke-width="1.2" />
-                <text x="86" y="490" fill="#f43f5e" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">B2F</text>
-                <text x="132" y="482" fill="#ffe4e6" font-size="13" font-weight="600">지하 감옥 & 고문실</text>
-                <text x="132" y="497" fill="#fda4af" font-size="10">강화유리 독방 · 학칙 위반자/스파이 수용 · 나이프 감시</text>
-              </g>
-
-              <rect x="505" y="362" width="35" height="20" fill="#1e293b" stroke="#475569" />
-              <g class="styx-floor-group" data-floor="DORM" onmouseenter="previewStyxFloor('DORM')" onclick="selectStyxFloor('DORM')">
-                <rect class="floor-bg" x="540" y="190" width="165" height="202" rx="6" fill="#111827" stroke="#60a5fa" stroke-width="1.2" />
-                <text x="622" y="218" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">DORMITORY</text>
-                <text x="622" y="236" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="600">학생 기숙사 동</text>
-                <rect x="562" y="255" width="30" height="24" rx="2" fill="#1e293b" stroke="#3b82f6" stroke-opacity="0.5" />
-                <rect x="607" y="255" width="30" height="24" rx="2" fill="#1e293b" stroke="#3b82f6" stroke-opacity="0.5" />
-                <rect x="652" y="255" width="30" height="24" rx="2" fill="#1e293b" stroke="#3b82f6" stroke-opacity="0.5" />
-                <rect x="562" y="292" width="30" height="24" rx="2" fill="#1e293b" stroke="#3b82f6" stroke-opacity="0.5" />
-                <rect x="607" y="292" width="30" height="24" rx="2" fill="#1e293b" stroke="#3b82f6" stroke-opacity="0.5" />
-                <rect x="652" y="292" width="30" height="24" rx="2" fill="#1e293b" stroke="#3b82f6" stroke-opacity="0.5" />
-                <text x="622" y="346" text-anchor="middle" fill="#94a3b8" font-size="10">현대식 1인실</text>
-                <text x="622" y="362" text-anchor="middle" fill="#94a3b8" font-size="10">생체 도어락 · 패드</text>
-              </g>
-            </svg>
-            <div id="styx-floor-pills" class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-white/[0.08]"></div>
+      <!-- Hard Words Made Easy + Persona Examples + Interactive Persona Maker -->
+      <div class="grid lg:grid-cols-12 gap-6">
+        <!-- Left: Hard words & Examples -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4">
+            <h3 class="text-lg font-bold text-white">어려운 단어, 쉽게 풀기</h3>
+            <div class="space-y-2.5 text-xs">
+              <div class="grid grid-cols-12 gap-2 p-2.5 rounded-lg bg-white/[0.03]"><div class="col-span-4 font-bold text-cyan-300">아르고스</div><div class="col-span-8 text-slate-300">신서울을 24시간 감시하고 시민 등급(1~5등급)을 매기는 절대 AI.</div></div>
+              <div class="grid grid-cols-12 gap-2 p-2.5 rounded-lg bg-white/[0.03]"><div class="col-span-4 font-bold text-orange-300">언더시티</div><div class="col-span-8 text-slate-300">지상에서 밀려난 사람들이 지하 150m에 만든 10개 구역 불법 도시.</div></div>
+              <div class="grid grid-cols-12 gap-2 p-2.5 rounded-lg bg-white/[0.03]"><div class="col-span-4 font-bold text-rose-300">주간청부</div><div class="col-span-8 text-slate-300">매주 금요일 흥신소 대길에서 받는 실전 범죄 과제. 실패 시 벌점.</div></div>
+              <div class="grid grid-cols-12 gap-2 p-2.5 rounded-lg bg-white/[0.03]"><div class="col-span-4 font-bold text-amber-300">특별교육</div><div class="col-span-8 text-slate-300">매달 성적 최하위 3명이 괴물 우글거리는 10구 늪지대로 쫓겨나는 벌칙.</div></div>
+              <div class="grid grid-cols-12 gap-2 p-2.5 rounded-lg bg-white/[0.03]"><div class="col-span-4 font-bold text-purple-300">루팡</div><div class="col-span-8 text-slate-300">스틱스를 세운 전설의 괴도. 현재 실종 상태이며 학교에선 금기어.</div></div>
+            </div>
           </div>
 
-          <div id="styx-floor-detail" class="lg:col-span-5 rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4 min-h-[360px]"></div>
+          <!-- Copyable Persona Examples -->
+          <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-3">
+            <h3 class="text-lg font-bold text-white">페르소나 예시 (눌러서 복사)</h3>
+            <div class="p-3.5 rounded-xl bg-black/50 border border-white/10 space-y-2 text-xs">
+              <div class="flex justify-between items-center"><strong class="text-cyan-300">잠입 경찰 · 소꿉친구로 시작</strong><button onclick="copyToClipboard('이름: 강서진 (남) / 외모: 흑발 숏컷, 날카로운 눈매 / 성격: 능청스럽지만 원칙주의 / 소속: NSPD 특수과 비밀 잠입생 · 잠입학 지망 · 위험도 C / 특기: [위장수사] 경찰 제압술과 위기 모면 / 배경: 청운학원 시절 하은율과 친했으나 집안 몰락 후 연락이 끊겼다가 스틱스에서 재회')" class="px-2 py-1 rounded bg-white/10 hover:bg-cyan-500 hover:text-slate-950 font-semibold transition">복사</button></div>
+              <p class="text-slate-400">이름: 강서진(남) · 잠입학 지망 · 위험도 C · 특기: [위장수사] · 청운 시절 하은율과 소꿉친구</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-black/50 border border-white/10 space-y-2 text-xs">
+              <div class="flex justify-between items-center"><strong class="text-rose-300">언더시티 토박이 신입으로 시작</strong><button onclick="copyToClipboard('이름: 유진 (여) / 외모: 은발 단발, 피어싱 / 성격: 호기심 많고 대담함 / 소속: 3구 시장가 출신 · 기만학 지망 · 위험도 C / 특기: [포커페이스] 어떤 거짓말도 심박수 변화 없이 해냄 / 배경: 시장가에서 잔뼈가 굵은 뒤 큰돈을 벌기 위해 스틱스에 입학')" class="px-2 py-1 rounded bg-white/10 hover:bg-rose-500 font-semibold transition">복사</button></div>
+              <p class="text-slate-400">이름: 유진(여) · 기만학 지망 · 위험도 C · 특기: [포커페이스] · 3구 시장가 출신</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: UNPICK Style Interactive Persona Maker -->
+        <div class="lg:col-span-6 rounded-2xl bg-[#0d1017] border border-cyan-500/25 p-6 space-y-5">
+          <div>
+            <span class="text-[10px] font-mono-code text-cyan-400">WHO AM I HERE // PERSONA BUILDER</span>
+            <h3 class="text-xl font-bold text-white mt-0.5">맞춤 페르소나 생성기</h3>
+            <p class="text-xs text-slate-400 mt-1">시작 방식과 엮일 인물을 고르고 이름만 적으면 챗봇에 바로 붙여넣을 페르소나가 완성됩니다.</p>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-slate-400 mb-1">시작 모드</label>
+                <select id="pm-start" onchange="buildPersonaText()" class="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-cyan-400">
+                  <option value="!아카 (NSPD 잠입생 · 하은율 소꿉)">!아카 (NSPD 잠입생)</option>
+                  <option value="!입학 (일반 신입생)">!입학 (자유 신입생)</option>
+                  <option value="!커스텀 (NSPD 현직 형사)">!커스텀 (NSPD 형사)</option>
+                  <option value="!커스텀 (언더시티 브로커/상급생)">!커스텀 (선배/브로커)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">엮이고 싶은 인물</label>
+                <select id="pm-tie" onchange="buildPersonaText()" class="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-cyan-400"></select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-3">
+              <div><label class="block text-slate-400 mb-1">이름 / 성별</label><input id="pm-name" oninput="buildPersonaText()" type="text" placeholder="예: 한결 (남)" class="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-cyan-400" /></div>
+              <div><label class="block text-slate-400 mb-1">전공 / 종족</label><input id="pm-major" oninput="buildPersonaText()" type="text" placeholder="잠입학 · 인간" class="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-cyan-400" /></div>
+              <div><label class="block text-slate-400 mb-1">특기 (1줄)</label><input id="pm-skill" oninput="buildPersonaText()" type="text" placeholder="예: [잠금해제]" class="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-cyan-400" /></div>
+            </div>
+
+            <div><label class="block text-slate-400 mb-1">외모 & 성격</label><input id="pm-desc" oninput="buildPersonaText()" type="text" placeholder="예: 흑발에 피곤한 눈매, 겉은 무심하지만 정의감이 남아 있음" class="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-cyan-400" /></div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs"><span class="font-mono-code text-emerald-400">GENERATED PERSONA</span><button onclick="copyPersonaResult()" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition">결과 복사하기</button></div>
+            <pre id="pm-output" class="p-3.5 rounded-xl bg-black/70 border border-white/10 text-xs text-slate-200 whitespace-pre-wrap font-mono-code leading-relaxed"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06. STYX ACADEMY (BLUEPRINT SVG · MAJORS · CLUBS · CALENDAR) ==================== -->
+    <section id="styx" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl logo-plate-white border border-slate-200 p-1.5 shrink-0 flex items-center justify-center">
+            <img src="https://silou.org/B0/logo/7.webp" referrerpolicy="no-referrer" alt="STYX" class="w-full h-full object-contain" />
+          </div>
+          <div>
+            <span class="text-[11px] font-mono-code text-slate-400 font-semibold">STYX ACADEMY // 7TH DISTRICT</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">범죄 아카데미 스틱스</h2>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="switchStyxSub('facilities')" data-ssub="facilities" class="styx-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-950">건물 단면도 SVG</button>
+          <button onclick="switchStyxSub('majors')" data-ssub="majors" class="styx-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">전공 · 주간일과</button>
+          <button onclick="switchStyxSub('clubs')" data-ssub="clubs" class="styx-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">5대 동아리</button>
+          <button onclick="switchStyxSub('calendar')" data-ssub="calendar" class="styx-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">학사 일정 달력</button>
         </div>
       </div>
 
-      <!-- Majors -->
-      <div id="ssub-majors" class="styx-sub-panel hidden grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-3"><div class="flex justify-between items-center"><span class="text-[11px] font-mono-code text-rose-400">STEALTH // TO 3명</span><button onclick="goToChar('p3')" class="text-xs px-2.5 py-1 rounded bg-white/10 hover:bg-rose-600 text-white font-semibold transition">담당: 나이프 →</button></div><h4 class="text-xl font-bold text-white">잠입학</h4><p class="text-xs text-slate-300 leading-relaxed">은밀 이동, 미행, 사각지대 돌파, 환풍구 침투, 무음 보행, 암살. 수강신청 조건: 나이프의 공격 버티기.</p></div>
-        <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-3"><div class="flex justify-between items-center"><span class="text-[11px] font-mono-code text-cyan-400">INFO-WAR // TO 3명</span><button onclick="goToChar('p2')" class="text-xs px-2.5 py-1 rounded bg-white/10 hover:bg-cyan-500 hover:text-slate-950 text-white font-semibold transition">담당: 글리치 →</button></div><h4 class="text-xl font-bold text-white">정보학</h4><p class="text-xs text-slate-300 leading-relaxed">해킹, 도청, 암호 해독, 백도어, 포렌식, CCTV·드론 교란. 수강신청 조건: 가짜 정보 3개 중 진짜 1개 색출.</p></div>
-        <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-3"><div class="flex justify-between items-center"><span class="text-[11px] font-mono-code text-purple-400">DECEPTION // TO 3명</span><button onclick="goToChar('p4')" class="text-xs px-2.5 py-1 rounded bg-white/10 hover:bg-purple-500 text-white font-semibold transition">담당: 알리바이 →</button></div><h4 class="text-xl font-bold text-white">기만학</h4><p class="text-xs text-slate-300 leading-relaxed">변장, 신분 위장, 연기, 위조품 식별, 심리전, 내부자 포섭. 수강신청 조건: 거짓말로 웃기거나 카지노 승리.</p></div>
-        <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-3"><div class="flex justify-between items-center"><span class="text-[11px] font-mono-code text-amber-400">TECH-CRAFT // TO 3명</span><button onclick="goToChar('p5')" class="text-xs px-2.5 py-1 rounded bg-white/10 hover:bg-amber-500 hover:text-slate-950 text-white font-semibold transition">담당: 퓨즈 →</button></div><h4 class="text-xl font-bold text-white">기술공작학</h4><p class="text-xs text-slate-300 leading-relaxed">차량·드론 운용, 락픽, 사제 폭발물 제조, 중화기 커스텀, 트랩 설계. 수강신청 조건: 함정 뚫고 실험실 접근.</p></div>
-        <div class="md:col-span-2 rounded-2xl bg-gradient-to-r from-[#1a1014] to-[#0d1017] border border-rose-500/25 p-6 space-y-3"><div class="flex justify-between items-center"><span class="text-[11px] font-mono-code text-rose-400">FRIDAY MISSION // 전교생</span><button onclick="goToChar('p1')" class="text-xs px-2.5 py-1 rounded bg-rose-600 hover:bg-rose-500 text-white font-semibold transition">총괄: 교장 니퍼 →</button></div><h4 class="text-xl font-bold text-white">금요일 종합 실습: 주간청부</h4><p class="text-xs text-slate-300 leading-relaxed">매주 금요일 흥신소 대길에서 수주한 3개 의뢰 중 1개를 선택해 수행합니다. 4대 전공을 결합한 실전 탈취·잠입·협상 미션이며, 실패 시 벌점 또는 늪지대 특별교육 행.</p></div>
+      <!-- SVG Building Cross-Section -->
+      <div id="ssub-facilities" class="styx-sub-panel grid lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 rounded-2xl bg-[#090b12] border border-white/[0.08] p-3 sm:p-4">
+          <svg id="styx-building-svg" viewBox="0 0 760 560" class="w-full h-auto select-none">
+            <defs>
+              <linearGradient id="cavernBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#05070c" /><stop offset="65%" stop-color="#0b0f19" /><stop offset="100%" stop-color="#14090d" /></linearGradient>
+              <pattern id="gridPat" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(148,163,184,0.06)" stroke-width="1"/></pattern>
+            </defs>
+            <rect width="760" height="560" rx="14" fill="url(#cavernBg)" />
+            <rect width="760" height="560" rx="14" fill="url(#gridPat)" />
+            <path d="M0,28 Q140,8 280,24 T560,18 T760,30 L760,0 L0,0 Z" fill="#131722" />
+            <text x="20" y="50" fill="#64748b" font-size="11" font-family="JetBrains Mono, monospace">SECTOR 07 // DEPTH -150M UNDERGROUND CAVERN</text>
+            <text x="740" y="50" text-anchor="end" fill="#e11d48" font-size="11" font-family="JetBrains Mono, monospace">STYX-6F+B2F</text>
+            <line x1="20" y1="398" x2="740" y2="398" stroke="#475569" stroke-width="2" stroke-dasharray="6 4" />
+            <text x="24" y="392" fill="#94a3b8" font-size="10" font-family="JetBrains Mono, monospace">GROUND / TRAM LEVEL (0m)</text>
+            <rect x="65" y="76" width="440" height="442" rx="6" fill="#0d111a" stroke="#334155" stroke-width="2" />
+            <rect x="215" y="58" width="140" height="18" rx="3" fill="#1e293b" stroke="#64748b" />
+            <text x="285" y="71" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">STYX ACADEMY</text>
+
+            <g class="styx-floor-group" data-floor="6F" onmouseenter="previewStyxFloor('6F')" onclick="selectStyxFloor('6F')"><rect class="floor-bg" x="73" y="84" width="424" height="46" rx="4" fill="#131c2b" stroke="#38bdf8" stroke-width="1" /><text x="90" y="112" fill="#38bdf8" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">6F</text><text x="132" y="106" fill="#f8fafc" font-size="13" font-weight="600">옥상 & 훈련장</text><text x="132" y="121" fill="#94a3b8" font-size="10">입학식 · 사격장 · 격투 · 장애물 돌파</text><circle cx="465" cy="107" r="10" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3 2" /><text x="465" y="111" text-anchor="middle" fill="#38bdf8" font-size="9" font-family="JetBrains Mono, monospace">H</text></g>
+            <g class="styx-floor-group" data-floor="5F" onmouseenter="previewStyxFloor('5F')" onclick="selectStyxFloor('5F')"><rect class="floor-bg" x="73" y="136" width="424" height="46" rx="4" fill="#161b28" stroke="#f59e0b" stroke-width="1" /><text x="90" y="164" fill="#f59e0b" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">5F</text><text x="132" y="158" fill="#f8fafc" font-size="13" font-weight="600">교장실 & 교수실</text><text x="132" y="173" fill="#94a3b8" font-size="10">니퍼 교장실(재즈) · 개인 무기 금고 · 교수별 마개조 함정</text></g>
+            <g class="styx-floor-group" data-floor="4F" onmouseenter="previewStyxFloor('4F')" onclick="selectStyxFloor('4F')"><rect class="floor-bg" x="73" y="188" width="424" height="46" rx="4" fill="#171928" stroke="#c084fc" stroke-width="1" /><text x="90" y="216" fill="#c084fc" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">4F</text><text x="132" y="210" fill="#f8fafc" font-size="13" font-weight="600">도서관 & 금서 구역</text><text x="132" y="225" fill="#94a3b8" font-size="10">범죄 기술 서가 · 정부 기밀/루팡 기록(교직원 카드 필요)</text></g>
+            <g class="styx-floor-group" data-floor="3F" onmouseenter="previewStyxFloor('3F')" onclick="selectStyxFloor('3F')"><rect class="floor-bg" x="73" y="240" width="424" height="46" rx="4" fill="#141a26" stroke="#64748b" stroke-width="1" /><text x="90" y="268" fill="#cbd5e1" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">3F</text><text x="132" y="262" fill="#f8fafc" font-size="13" font-weight="600">강의실 & 전공 실습실</text><text x="132" y="277" fill="#94a3b8" font-size="10">4대 전공 강의 · 9구 전선숲 연동 해킹 서버실</text></g>
+            <g class="styx-floor-group" data-floor="2F" onmouseenter="previewStyxFloor('2F')" onclick="selectStyxFloor('2F')"><rect class="floor-bg" x="73" y="292" width="424" height="46" rx="4" fill="#1c1624" stroke="#fb7185" stroke-width="1" /><text x="90" y="320" fill="#fb7185" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">2F</text><text x="132" y="314" fill="#f8fafc" font-size="13" font-weight="600">복지시설 & 실전 카지노</text><text x="132" y="329" fill="#94a3b8" font-size="10">식당 · 매점 · 바이탈 의무실 · 알리바이 카지노 · 헬스장</text></g>
+            <g class="styx-floor-group" data-floor="1F" onmouseenter="previewStyxFloor('1F')" onclick="selectStyxFloor('1F')"><rect class="floor-bg" x="73" y="344" width="424" height="48" rx="4" fill="#131f24" stroke="#34d399" stroke-width="1" /><text x="90" y="373" fill="#34d399" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">1F</text><text x="132" y="366" fill="#f8fafc" font-size="13" font-weight="600">중앙 로비 & 트램 정류장</text><text x="132" y="381" fill="#94a3b8" font-size="10">행정실 · 흑역사 게시판 · 박람회장 · 7구 순환 트램역</text></g>
+            <g class="styx-floor-group" data-floor="B1F" onmouseenter="previewStyxFloor('B1F')" onclick="selectStyxFloor('B1F')"><rect class="floor-bg" x="73" y="406" width="424" height="48" rx="4" fill="#1c1815" stroke="#fb923c" stroke-width="1" /><text x="86" y="435" fill="#fb923c" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">B1F</text><text x="132" y="428" fill="#f8fafc" font-size="13" font-weight="600">무기고 · 정비실 · 지하 예배실</text><text x="132" y="443" fill="#94a3b8" font-size="10">리벳 무기고 · 사이버웨어 정비실 · 창고 · 침묵의 예배실</text></g>
+            <g class="styx-floor-group" data-floor="B2F" onmouseenter="previewStyxFloor('B2F')" onclick="selectStyxFloor('B2F')"><rect class="floor-bg" x="73" y="460" width="424" height="50" rx="4" fill="#240e14" stroke="#e11d48" stroke-width="1.2" /><text x="86" y="490" fill="#f43f5e" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">B2F</text><text x="132" y="482" fill="#ffe4e6" font-size="13" font-weight="600">지하 감옥 & 고문실</text><text x="132" y="497" fill="#fda4af" font-size="10">강화유리 독방 · 학칙 위반자/스파이 수용 · 나이프 감시</text></g>
+
+            <rect x="505" y="362" width="35" height="20" fill="#1e293b" stroke="#475569" />
+            <g class="styx-floor-group" data-floor="DORM" onmouseenter="previewStyxFloor('DORM')" onclick="selectStyxFloor('DORM')"><rect class="floor-bg" x="540" y="190" width="165" height="202" rx="6" fill="#111827" stroke="#60a5fa" stroke-width="1.2" /><text x="622" y="218" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">DORMITORY</text><text x="622" y="236" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="600">학생 기숙사 동</text><rect x="562" y="255" width="30" height="24" rx="2" fill="#1e293b" stroke="#3b82f6" stroke-opacity="0.5" /><rect x="607" y="255" width="30" height="24" rx="2" fill="#1e293b" stroke="#3b82f6" stroke-opacity="0.5" /><rect x="652" y="255" width="30" height="24" rx="2" fill="#1e293b" stroke="#3b82f6" stroke-opacity="0.5" /><rect x="562" y="292" width="30" height="24" rx="2" fill="#1e293b" stroke="#3b82f6" stroke-opacity="0.5" /><rect x="607" y="292" width="30" height="24" rx="2" fill="#1e293b" stroke="#3b82f6" stroke-opacity="0.5" /><rect x="652" y="292" width="30" height="24" rx="2" fill="#1e293b" stroke="#3b82f6" stroke-opacity="0.5" /><text x="622" y="346" text-anchor="middle" fill="#94a3b8" font-size="10">현대식 1인실</text><text x="622" y="362" text-anchor="middle" fill="#94a3b8" font-size="10">생체 도어락 · 패드</text></g>
+          </svg>
+          <div id="styx-floor-pills" class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-white/[0.08]"></div>
+        </div>
+        <div id="styx-floor-detail" class="lg:col-span-5 rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4 min-h-[360px]"></div>
       </div>
 
-      <!-- Clubs (White Logo Backgrounds!) -->
+      <!-- Majors & Weekly Schedule -->
+      <div id="ssub-majors" class="styx-sub-panel hidden space-y-6">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-3"><div class="flex justify-between items-center"><span class="text-[11px] font-mono-code text-rose-400">STEALTH // TO 3명</span><button onclick="goToChar('p3')" class="text-xs px-2.5 py-1 rounded bg-white/10 hover:bg-rose-600 text-white font-semibold transition">담당: 나이프 →</button></div><h4 class="text-xl font-bold text-white">잠입학</h4><p class="text-xs text-slate-300 leading-relaxed">은밀 이동, 미행, 사각지대 돌파, 환풍구 침투, 무음 보행, 암살. 수강신청 조건: 나이프의 공격 버티기.</p></div>
+          <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-3"><div class="flex justify-between items-center"><span class="text-[11px] font-mono-code text-cyan-400">INFO-WAR // TO 3명</span><button onclick="goToChar('p2')" class="text-xs px-2.5 py-1 rounded bg-white/10 hover:bg-cyan-500 hover:text-slate-950 text-white font-semibold transition">담당: 글리치 →</button></div><h4 class="text-xl font-bold text-white">정보학</h4><p class="text-xs text-slate-300 leading-relaxed">해킹, 도청, 암호 해독, 백도어, 포렌식, CCTV·드론 교란. 수강신청 조건: 가짜 정보 3개 중 진짜 1개 색출.</p></div>
+          <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-3"><div class="flex justify-between items-center"><span class="text-[11px] font-mono-code text-purple-400">DECEPTION // TO 3명</span><button onclick="goToChar('p4')" class="text-xs px-2.5 py-1 rounded bg-white/10 hover:bg-purple-500 text-white font-semibold transition">담당: 알리바이 →</button></div><h4 class="text-xl font-bold text-white">기만학</h4><p class="text-xs text-slate-300 leading-relaxed">변장, 신분 위장, 연기, 위조품 식별, 심리전, 내부자 포섭. 수강신청 조건: 거짓말로 웃기거나 카지노 승리.</p></div>
+          <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-3"><div class="flex justify-between items-center"><span class="text-[11px] font-mono-code text-amber-400">TECH-CRAFT // TO 3명</span><button onclick="goToChar('p5')" class="text-xs px-2.5 py-1 rounded bg-white/10 hover:bg-amber-500 hover:text-slate-950 text-white font-semibold transition">담당: 퓨즈 →</button></div><h4 class="text-xl font-bold text-white">기술공작학</h4><p class="text-xs text-slate-300 leading-relaxed">차량·드론 운용, 락픽, 사제 폭발물 제조, 중화기 커스텀, 트랩 설계. 수강신청 조건: 함정 뚫고 실험실 접근.</p></div>
+          <div class="md:col-span-2 rounded-2xl bg-gradient-to-r from-[#1a1014] to-[#0d1017] border border-rose-500/25 p-6 space-y-3"><div class="flex justify-between items-center"><span class="text-[11px] font-mono-code text-rose-400">FRIDAY MISSION // 전교생</span><button onclick="goToChar('p1')" class="text-xs px-2.5 py-1 rounded bg-rose-600 hover:bg-rose-500 text-white font-semibold transition">총괄: 교장 니퍼 →</button></div><h4 class="text-xl font-bold text-white">금요일 종합 실습: 주간청부 & 학칙</h4><p class="text-xs text-slate-300 leading-relaxed">월~목 수업 후 매주 금요일 흥신소 대길 3가지 의뢰 중 1개를 수행합니다. 지각·결석은 범죄 증빙 시 인정, 무단 살인은 즉시 제적 및 B2F 투옥.</p></div>
+        </div>
+      </div>
+
+      <!-- Clubs -->
       <div id="ssub-clubs" class="styx-sub-panel hidden grid md:grid-cols-2 gap-5">
-        <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4">
-          <div class="flex items-center gap-4"><div class="w-16 h-16 rounded-xl logo-plate-white border border-slate-200 p-2 shrink-0 flex items-center justify-center"><img src="https://silou.org/B0/logo/12.webp" referrerpolicy="no-referrer" alt="로다위" class="w-full h-full object-contain logo-img" /></div><div><div class="text-[10px] font-mono-code text-amber-400">ROBOT RESTORATION CLUB</div><h4 class="text-lg font-bold text-white">로봇을 다시 위대하게 (로다위)</h4><div class="text-xs text-slate-400">소속: 시링크스(부장), 제나</div></div></div>
-          <div class="p-3 rounded-xl bg-white/[0.04] text-xs"><strong class="text-cyan-300 block mb-1">공식 활동 (위장):</strong> 교내 고장 난 자판기·단말기 수리 및 착한 로봇 봉사부.</div>
-          <div class="p-3 rounded-xl bg-rose-950/25 border border-rose-500/25 text-xs"><strong class="text-rose-400 block mb-1">⚠ 기밀 목적:</strong> 폐기 휴머노이드 해방 전선 및 무기 밀매.</div>
-        </div>
-        <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4">
-          <div class="flex items-center gap-4"><div class="w-16 h-16 rounded-xl logo-plate-white border border-slate-200 p-2 shrink-0 flex items-center justify-center"><img src="https://silou.org/B0/logo/13.webp" referrerpolicy="no-referrer" alt="독한 미식가" class="w-full h-full object-contain logo-img" /></div><div><div class="text-[10px] font-mono-code text-purple-400">GOURMET & DEMOLITION</div><h4 class="text-lg font-bold text-white">독한 미식가</h4><div class="text-xs text-slate-400">소속: 문가비(부장), 마키, 그레이스</div></div></div>
-          <div class="p-3 rounded-xl bg-white/[0.04] text-xs"><strong class="text-cyan-300 block mb-1">공식 활동 (위장):</strong> 급식 개선을 위한 우아한 다도·미식 동아리.</div>
-          <div class="p-3 rounded-xl bg-rose-950/25 border border-rose-500/25 text-xs"><strong class="text-rose-400 block mb-1">⚠ 기밀 목적:</strong> 상류층 파인다이닝 무장 습격 및 주방 폭파 테러.</div>
-        </div>
-        <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4">
-          <div class="flex items-center gap-4"><div class="w-16 h-16 rounded-xl logo-plate-white border border-slate-200 p-2 shrink-0 flex items-center justify-center"><img src="https://silou.org/B0/logo/14.webp" referrerpolicy="no-referrer" alt="우편배달부" class="w-full h-full object-contain logo-img" /></div><div><div class="text-[10px] font-mono-code text-emerald-400">STYX EXPRESS CARTEL</div><h4 class="text-lg font-bold text-white">우편배달부</h4><div class="text-xs text-slate-400">소속: 닉 테일러(부장), 쿠로, 하은율</div></div></div>
-          <div class="p-3 rounded-xl bg-white/[0.04] text-xs"><strong class="text-cyan-300 block mb-1">공식 활동 (위장):</strong> 우편물 수령 및 연애편지 배달 근로 봉사부.</div>
-          <div class="p-3 rounded-xl bg-rose-950/25 border border-rose-500/25 text-xs"><strong class="text-rose-400 block mb-1">⚠ 기밀 목적:</strong> 통금 이후 무기·마약·시험지 유출본 밀수 카르텔.</div>
-        </div>
-        <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4">
-          <div class="flex items-center gap-4"><div class="w-16 h-16 rounded-xl logo-plate-white border border-slate-200 p-2 shrink-0 flex items-center justify-center"><img src="https://silou.org/B0/logo/15.webp" referrerpolicy="no-referrer" alt="SBS" class="w-full h-full object-contain logo-img" /></div><div><div class="text-[10px] font-mono-code text-cyan-400">STYX BROADCASTING SYSTEM</div><h4 class="text-lg font-bold text-white">방송부 (SBS)</h4><div class="text-xs text-slate-400">소속: 제니 (언더갤 주딱 연계)</div></div></div>
-          <div class="p-3 rounded-xl bg-white/[0.04] text-xs"><strong class="text-cyan-300 block mb-1">공식 활동 (위장):</strong> 교내 라디오 방송 송출 및 학보 발간 언론부.</div>
-          <div class="p-3 rounded-xl bg-rose-950/25 border border-rose-500/25 text-xs"><strong class="text-rose-400 block mb-1">⚠ 기밀 목적:</strong> 교내 도청, 몰카, 흑역사 찌라시 협박 정보 마피아.</div>
-        </div>
-        <div class="md:col-span-2 rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4">
-          <div class="flex items-center gap-4"><div class="w-16 h-16 rounded-xl logo-plate-white border border-slate-200 flex items-center justify-center text-2xl shrink-0">🧹</div><div><div class="text-[10px] font-mono-code text-rose-400">CLEANUP & DISGUISE UNIT</div><h4 class="text-lg font-bold text-white">미화부 (1인 동아리)</h4><div class="text-xs text-slate-400">소속: 아리 (나 홀로 부장)</div></div></div>
-          <div class="grid sm:grid-cols-2 gap-3 text-xs"><div class="p-3 rounded-xl bg-white/[0.04]"><strong class="text-cyan-300 block mb-1">공식 활동 (위장):</strong> 교내 환경미화 및 분실물 보관.</div><div class="p-3 rounded-xl bg-rose-950/25 border border-rose-500/25"><strong class="text-rose-400 block mb-1">⚠ 기밀 목적:</strong> 혈흔·시체 인멸('런드리' 하청) 및 신분 세탁 변장실.</div></div>
-        </div>
+        <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4"><div class="flex items-center gap-4"><div class="w-16 h-16 rounded-xl logo-plate-white border border-slate-200 p-2 shrink-0 flex items-center justify-center"><img src="https://silou.org/B0/logo/12.webp" referrerpolicy="no-referrer" alt="로다위" class="w-full h-full object-contain logo-img" /></div><div><div class="text-[10px] font-mono-code text-amber-400">ROBOT RESTORATION CLUB</div><h4 class="text-lg font-bold text-white">로봇을 다시 위대하게 (로다위)</h4><div class="text-xs text-slate-400">소속: 시링크스(부장), 제나</div></div></div><div class="p-3 rounded-xl bg-white/[0.04] text-xs"><strong class="text-cyan-300 block mb-1">공식 활동 (위장):</strong> 교내 고장 난 자판기·단말기 수리 및 착한 로봇 봉사부.</div><div class="p-3 rounded-xl bg-rose-950/25 border border-rose-500/25 text-xs"><strong class="text-rose-400 block mb-1">⚠ 기밀 목적:</strong> 폐기 휴머노이드 해방 전선 및 무기 밀매.</div></div>
+        <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4"><div class="flex items-center gap-4"><div class="w-16 h-16 rounded-xl logo-plate-white border border-slate-200 p-2 shrink-0 flex items-center justify-center"><img src="https://silou.org/B0/logo/13.webp" referrerpolicy="no-referrer" alt="독한 미식가" class="w-full h-full object-contain logo-img" /></div><div><div class="text-[10px] font-mono-code text-purple-400">GOURMET & DEMOLITION</div><h4 class="text-lg font-bold text-white">독한 미식가</h4><div class="text-xs text-slate-400">소속: 문가비(부장), 마키, 그레이스</div></div></div><div class="p-3 rounded-xl bg-white/[0.04] text-xs"><strong class="text-cyan-300 block mb-1">공식 활동 (위장):</strong> 급식 개선을 위한 우아한 다도·미식 동아리.</div><div class="p-3 rounded-xl bg-rose-950/25 border border-rose-500/25 text-xs"><strong class="text-rose-400 block mb-1">⚠ 기밀 목적:</strong> 상류층 파인다이닝 무장 습격 및 주방 폭파 테러.</div></div>
+        <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4"><div class="flex items-center gap-4"><div class="w-16 h-16 rounded-xl logo-plate-white border border-slate-200 p-2 shrink-0 flex items-center justify-center"><img src="https://silou.org/B0/logo/14.webp" referrerpolicy="no-referrer" alt="우편배달부" class="w-full h-full object-contain logo-img" /></div><div><div class="text-[10px] font-mono-code text-emerald-400">STYX EXPRESS CARTEL</div><h4 class="text-lg font-bold text-white">우편배달부</h4><div class="text-xs text-slate-400">소속: 닉 테일러(부장), 쿠로, 하은율</div></div></div><div class="p-3 rounded-xl bg-white/[0.04] text-xs"><strong class="text-cyan-300 block mb-1">공식 활동 (위장):</strong> 우편물 수령 및 연애편지 배달 근로 봉사부.</div><div class="p-3 rounded-xl bg-rose-950/25 border border-rose-500/25 text-xs"><strong class="text-rose-400 block mb-1">⚠ 기밀 목적:</strong> 통금 이후 무기·마약·시험지 유출본 밀수 카르텔.</div></div>
+        <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4"><div class="flex items-center gap-4"><div class="w-16 h-16 rounded-xl logo-plate-white border border-slate-200 p-2 shrink-0 flex items-center justify-center"><img src="https://silou.org/B0/logo/15.webp" referrerpolicy="no-referrer" alt="SBS" class="w-full h-full object-contain logo-img" /></div><div><div class="text-[10px] font-mono-code text-cyan-400">STYX BROADCASTING SYSTEM</div><h4 class="text-lg font-bold text-white">방송부 (SBS)</h4><div class="text-xs text-slate-400">소속: 제니 (언더갤 주딱 연계)</div></div></div><div class="p-3 rounded-xl bg-white/[0.04] text-xs"><strong class="text-cyan-300 block mb-1">공식 활동 (위장):</strong> 교내 라디오 방송 송출 및 학보 발간 언론부.</div><div class="p-3 rounded-xl bg-rose-950/25 border border-rose-500/25 text-xs"><strong class="text-rose-400 block mb-1">⚠ 기밀 목적:</strong> 교내 도청, 몰카, 흑역사 찌라시 협박 정보 마피아.</div></div>
+        <div class="md:col-span-2 rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4"><div class="flex items-center gap-4"><div class="w-16 h-16 rounded-xl logo-plate-white border border-slate-200 flex items-center justify-center text-2xl shrink-0">🧹</div><div><div class="text-[10px] font-mono-code text-rose-400">CLEANUP & DISGUISE UNIT</div><h4 class="text-lg font-bold text-white">미화부 (1인 동아리)</h4><div class="text-xs text-slate-400">소속: 아리 (나 홀로 부장)</div></div></div><div class="grid sm:grid-cols-2 gap-3 text-xs"><div class="p-3 rounded-xl bg-white/[0.04]"><strong class="text-cyan-300 block mb-1">공식 활동 (위장):</strong> 교내 환경미화 및 분실물 보관.</div><div class="p-3 rounded-xl bg-rose-950/25 border border-rose-500/25"><strong class="text-rose-400 block mb-1">⚠ 기밀 목적:</strong> 혈흔·시체 인멸('런드리' 하청) 및 신분 세탁 변장실.</div></div></div>
       </div>
 
       <!-- Calendar -->
@@ -600,87 +620,69 @@
       </div>
     </section>
 
-    <!-- ==================== 04. FACTIONS & DIRECTORY ==================== -->
-    <section id="tab-directory" class="tab-section hidden space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
-        <div class="flex gap-2">
-          <button onclick="switchDirSub('characters')" data-dsub="characters" class="dir-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-rose-600 text-white">인물 도감 (32인)</button>
-          <button onclick="switchDirSub('factions')" data-dsub="factions" class="dir-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">세력 아카이브 (로고 포함)</button>
+    <!-- ==================== 07. MEASUREMENT RECORD (CHARACTERS — UNPICK STYLE!) ==================== -->
+    <section id="characters" class="scroll-mt-20 space-y-6">
+      <div class="border-b border-white/[0.08] pb-4 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-mono-code text-rose-400 font-semibold">MEASUREMENT RECORD // ARCHIVE</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">등장인물 기록부 (32명)</h2>
         </div>
-        <div id="logo-plate-controls" class="hidden items-center gap-2 text-xs">
-          <span class="text-slate-400">로고 배경:</span>
-          <button onclick="setLogoPlate('white')" class="px-2.5 py-1 rounded bg-white text-slate-950 font-semibold">화이트</button>
-          <button onclick="setLogoPlate('dark')" class="px-2.5 py-1 rounded bg-slate-900 text-slate-200 border border-white/20 font-semibold">다크</button>
+        <div class="text-xs text-amber-300 bg-amber-500/10 px-3 py-1.5 rounded-lg border border-amber-500/20">⚠️ 핵심 비밀은 스포일러 방지를 위해 블러 처리되어 있습니다</div>
+      </div>
+
+      <!-- Dual Filters (Risk Rank + Faction + Search) -->
+      <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
+          <div class="relative flex-1 max-w-md">
+            <input id="char-search" type="text" oninput="renderCharacters()" placeholder="이름, 코드(a1), 능력, 세력 검색..." class="w-full bg-black/45 border border-white/15 rounded-xl pl-10 pr-4 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-rose-500 transition" />
+            <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <!-- Risk Rank Filter Bar (UNPICK F E D C B A S SS 스타일) -->
+          <div id="risk-filters" class="flex flex-wrap items-center gap-1 font-mono-code">
+            <button onclick="setRiskFilter('all')" data-risk="all" class="risk-btn px-2.5 py-1 rounded text-xs font-bold bg-white text-slate-950">ALL</button>
+            <button onclick="setRiskFilter('D')" data-risk="D" class="risk-btn px-2.5 py-1 rounded text-xs font-bold bg-white/[0.05] text-slate-300 hover:bg-white/10">D</button>
+            <button onclick="setRiskFilter('C')" data-risk="C" class="risk-btn px-2.5 py-1 rounded text-xs font-bold bg-white/[0.05] text-emerald-300 hover:bg-white/10">C</button>
+            <button onclick="setRiskFilter('B')" data-risk="B" class="risk-btn px-2.5 py-1 rounded text-xs font-bold bg-white/[0.05] text-cyan-300 hover:bg-white/10">B</button>
+            <button onclick="setRiskFilter('A')" data-risk="A" class="risk-btn px-2.5 py-1 rounded text-xs font-bold bg-white/[0.05] text-purple-300 hover:bg-white/10">A</button>
+            <button onclick="setRiskFilter('S')" data-risk="S" class="risk-btn px-2.5 py-1 rounded text-xs font-bold bg-white/[0.05] text-rose-400 hover:bg-white/10">S</button>
+            <button onclick="setRiskFilter('SS')" data-risk="SS" class="risk-btn px-2.5 py-1 rounded text-xs font-bold bg-white/[0.05] text-amber-300 hover:bg-white/10">SS</button>
+          </div>
+        </div>
+
+        <div id="faction-filters" class="flex flex-wrap gap-2">
+          <button onclick="setFactionFilter('all')" data-fac="all" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 text-white">전체 (32)</button>
+          <button onclick="setFactionFilter('1학년')" data-fac="1학년" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">1학년 (10)</button>
+          <button onclick="setFactionFilter('2학년')" data-fac="2학년" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">2학년 (3)</button>
+          <button onclick="setFactionFilter('3학년')" data-fac="3학년" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">3학년 (3)</button>
+          <button onclick="setFactionFilter('교수진')" data-fac="교수진" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">교수진 (7)</button>
+          <button onclick="setFactionFilter('언더시티')" data-fac="언더시티" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">언더시티 (5)</button>
+          <button onclick="setFactionFilter('NSPD')" data-fac="NSPD" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">NSPD (3)</button>
+          <button onclick="setFactionFilter('시청')" data-fac="시청" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">시청·팬텀 (2)</button>
         </div>
       </div>
 
-      <div id="dsub-characters" class="dir-sub-panel space-y-6">
-        <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-4 sm:p-5 space-y-4">
-          <div class="flex flex-col sm:flex-row gap-3 justify-between">
-            <div class="relative flex-1 max-w-md">
-              <input id="char-search" type="text" oninput="renderCharacters()" placeholder="이름, 코드(a1), 능력, 세력 검색..." class="w-full bg-black/45 border border-white/15 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-rose-500 transition" />
-              <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-            </div>
-            <div class="text-xs text-amber-300 flex items-center gap-1.5 bg-amber-500/10 px-3 py-1.5 rounded-lg border border-amber-500/20">⚠️ 중요 비밀은 스포일러 방지를 위해 블러 처리되어 있습니다</div>
-          </div>
-          <div id="faction-filters" class="flex flex-wrap gap-2">
-            <button onclick="setFactionFilter('all')" data-fac="all" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 text-white">전체 (32)</button>
-            <button onclick="setFactionFilter('1학년')" data-fac="1학년" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">1학년</button>
-            <button onclick="setFactionFilter('2학년')" data-fac="2학년" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">2학년</button>
-            <button onclick="setFactionFilter('3학년')" data-fac="3학년" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">3학년</button>
-            <button onclick="setFactionFilter('교수진')" data-fac="교수진" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">교수진</button>
-            <button onclick="setFactionFilter('언더시티')" data-fac="언더시티" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">언더시티</button>
-            <button onclick="setFactionFilter('NSPD')" data-fac="NSPD" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">NSPD</button>
-            <button onclick="setFactionFilter('시청')" data-fac="시청" class="fac-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">시청·팬텀</button>
-          </div>
-        </div>
-        <div id="char-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
-      </div>
-
-      <div id="dsub-factions" class="dir-sub-panel hidden space-y-8">
-        <div class="space-y-3"><h3 class="text-lg font-bold text-cyan-400 font-mono-code">NEW SEOUL // 지상 권력 & 기업</h3><div id="factions-seoul-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div></div>
-        <div class="space-y-3"><h3 class="text-lg font-bold text-orange-400 font-mono-code">UNDERCITY // 지하 세력 & 카르텔</h3><div id="factions-under-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div></div>
-        <div class="space-y-3"><h3 class="text-lg font-bold text-slate-300 font-mono-code">STYX CLUBS // 교내 5대 동아리</h3><div id="factions-clubs-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div></div>
-      </div>
+      <div id="char-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
     </section>
 
-    <!-- ==================== 05. INTERACTIVE TERMINAL ==================== -->
-    <section id="tab-terminal" class="tab-section hidden space-y-6">
-      <div class="flex flex-wrap gap-2 border-b border-white/[0.08] pb-4">
-        <button onclick="switchTermSub('device')" data-tsub="device" class="term-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-cyan-500 text-slate-950">📱 STYX 단말기</button>
-        <button onclick="switchTermSub('combat')" data-tsub="combat" class="term-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">⚔ 전투 미션창</button>
-        <button onclick="switchTermSub('market')" data-tsub="market" class="term-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">🗡 단검마켓</button>
-        <button onclick="switchTermSub('darkweb')" data-tsub="darkweb" class="term-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">🕸 다크웹 의뢰판</button>
-        <button onclick="switchTermSub('social')" data-tsub="social" class="term-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">💬 언더갤 · 문자 · 라디오</button>
-      </div>
-
-      <div id="tsub-device" class="term-sub-panel grid lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-5 rounded-2xl bg-[#0a0c13] border-2 border-slate-700/80 p-5 font-mono-code space-y-4 shadow-2xl">
-          <div class="flex items-center justify-between border-b border-white/10 pb-3"><span class="text-xs text-emerald-400 font-bold">● STYX_PAD v4.2 // ONLINE</span><span id="term-mode-badge" class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-xs">📚 아카데미 모드</span></div>
-          <div class="space-y-2 text-xs">
-            <div class="flex justify-between"><span class="text-slate-400">STUDENT ID:</span><span class="text-white font-bold">STX-2100-0114 (잠입생)</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">AFFILIATION:</span><span class="text-rose-400">스틱스 1학년 (NSPD 비밀 파견)</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">CREDITS:</span><span class="text-amber-400 font-bold">100 CR</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">THREAT / RANK:</span><span class="text-cyan-300">위험도 C / 지하 무등급</span></div>
-          </div>
-          <div class="p-3 rounded-xl bg-rose-950/30 border border-rose-500/25 text-xs space-y-1"><div class="text-rose-400 font-bold">[학사 일정 알림 D-1]</div><div class="text-slate-200">3월 3일 09:00 — 신입 신고식 (스틱스 입구)</div><div class="text-slate-400 text-[11px]">※ 불독 과장: "자정마다 동향 보고해라."</div></div>
-          <div class="flex gap-2 pt-2">
-            <button onclick="document.getElementById('term-mode-badge').textContent='📚 아카데미 (하은율 소꿉)'" class="flex-1 py-1.5 rounded bg-white/10 hover:bg-white/20 text-[11px] text-white">📚 !아카</button>
-            <button onclick="document.getElementById('term-mode-badge').textContent='🧧 일반 입학 (소꿉 X)'" class="flex-1 py-1.5 rounded bg-white/10 hover:bg-white/20 text-[11px] text-white">🧧 !입학</button>
-            <button onclick="document.getElementById('term-mode-badge').textContent='🎨 커스텀 모드'" class="flex-1 py-1.5 rounded bg-white/10 hover:bg-white/20 text-[11px] text-white">🎨 !커스텀</button>
-          </div>
+    <!-- ==================== 08. INTERACTIVE TERMINAL & COMMANDS ==================== -->
+    <section id="terminal" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-4">
+        <div>
+          <span class="text-[11px] font-mono-code text-cyan-400 font-semibold">HOW TO PLAY // INTERACTIVE TERMINAL</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">실제 챗봇 터미널 & 명령어</h2>
         </div>
-        <div class="lg:col-span-7 rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4">
-          <h3 class="text-xl font-bold text-white">STYX 데이터패드 시스템</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">모든 신입생에게 지급되는 단말기입니다. 현재 모드(`📚` / `🧧` / `🎨`), 소지 크레딧(100CR), 그리고 <strong>7일 전부터 다가오는 학사 일정</strong>이 자동 표시됩니다.</p>
-          <div class="grid sm:grid-cols-2 gap-3 text-xs text-slate-300">
-            <div class="p-3.5 rounded-xl bg-white/[0.04]"><strong class="text-cyan-300">📚 아카데미 모드 (!아카):</strong> 하은율 소꿉친구 설정 + 불독 상사와의 비밀 접선 루트.</div>
-            <div class="p-3.5 rounded-xl bg-white/[0.04]"><strong class="text-rose-300">🧧 일반 입학 (!입학):</strong> 순수 입학 루트로 자유롭게 관계 형성 및 주간청부 수행.</div>
-          </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="switchTermSub('commands')" data-tsub="commands" class="term-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-950">⌨️ 명령어 복사</button>
+          <button onclick="switchTermSub('combat')" data-tsub="combat" class="term-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">⚔ 전투 미션창</button>
+          <button onclick="switchTermSub('market')" data-tsub="market" class="term-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">🗡 단검마켓</button>
+          <button onclick="switchTermSub('darkweb')" data-tsub="darkweb" class="term-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">🕸 다크웹 의뢰</button>
+          <button onclick="switchTermSub('social')" data-tsub="social" class="term-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10">💬 언더갤 · 라디오</button>
         </div>
       </div>
 
-      <div id="tsub-combat" class="term-sub-panel hidden space-y-6">
+      <div id="tsub-commands" class="term-sub-panel grid md:grid-cols-2 gap-4"></div>
+
+      <div id="tsub-combat" class="term-sub-panel hidden">
         <div class="rounded-2xl bg-[#0a0c13] border border-rose-500/35 p-5 sm:p-6 font-mono-code space-y-4 shadow-2xl">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
             <div class="flex items-center gap-3"><span class="px-2.5 py-1 rounded bg-rose-600 text-white text-xs font-bold">⚔ TACTICAL MISSION</span><span class="text-white font-bold text-sm">편의점 습격 · 비밀 금고 탈취</span></div>
@@ -728,47 +730,27 @@
             </div>
           </div>
         </div>
-        <div class="lg:col-span-5 space-y-4">
-          <div class="rounded-2xl bg-[#0d1017] border border-cyan-500/20 p-5 space-y-2 text-xs">
-            <div class="font-bold text-white text-sm">📱 메신저 (!문자) — 하은율</div>
-            <div class="bg-white/10 text-slate-200 p-2.5 rounded-xl max-w-[85%]">통신 연결됐어? 지금 어디야?</div>
-            <div class="bg-cyan-600 text-white p-2.5 rounded-xl max-w-[85%] ml-auto">B3F 통로 지나고 있어.</div>
-            <div class="bg-white/10 text-slate-200 p-2.5 rounded-xl max-w-[85%]">조심해. 불독 패거리가 그쪽으로 갔다.</div>
-          </div>
-          <div class="rounded-2xl bg-[#0d1017] border border-emerald-500/20 p-5 space-y-2">
-            <div class="flex justify-between items-center"><h4 class="font-bold text-white text-sm">📻 라디오 단신 (📻)</h4><button onclick="rotateRadio()" class="px-2 py-1 rounded bg-emerald-500/20 text-emerald-300 text-[11px] font-semibold">채널 변경 ↻</button></div>
-            <div id="radio-preview-box" class="space-y-2 text-xs font-mono-code bg-black/50 p-3 rounded-xl border border-white/5"></div>
-          </div>
+        <div class="lg:col-span-5 rounded-2xl bg-[#0d1017] border border-emerald-500/20 p-5 space-y-3">
+          <div class="flex justify-between items-center"><h4 class="font-bold text-white text-sm">📻 라디오 단신 (📻)</h4><button onclick="rotateRadio()" class="px-2 py-1 rounded bg-emerald-500/20 text-emerald-300 text-[11px] font-semibold">채널 변경 ↻</button></div>
+          <div id="radio-preview-box" class="space-y-2 text-xs font-mono-code bg-black/50 p-3.5 rounded-xl border border-white/5"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 06. GUIDE & COMMANDS ==================== -->
-    <section id="tab-guide" class="tab-section hidden space-y-6">
-      <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-6 space-y-4">
-        <h2 class="text-2xl font-bold text-white">플레이 가이드 & 시스템 명령어</h2>
-        <div class="grid md:grid-cols-3 gap-3 text-xs">
-          <div class="p-4 rounded-xl bg-cyan-950/25 border border-cyan-500/25 space-y-1"><div class="font-bold text-cyan-300 text-sm">📚 !아카 (하은율 소꿉 루트)</div><p class="text-slate-300">하은율 소꿉친구 + 불독 비밀 보고 루트. 목표: 루팡 찾기 & 4/2 건도제 테러 저지.</p></div>
-          <div class="p-4 rounded-xl bg-rose-950/25 border border-rose-500/25 space-y-1"><div class="font-bold text-rose-300 text-sm">🧧 !입학 (일반 아카데미 모드)</div><p class="text-slate-300">순수 신입생 입학 루트. 기본 100CR로 1년간의 스틱스 커리큘럼 진행.</p></div>
-          <div class="p-4 rounded-xl bg-amber-950/25 border border-amber-500/25 space-y-1"><div class="font-bold text-amber-300 text-sm">🎨 !커스텀 (자유 모드)</div><p class="text-slate-300">원하는 소속·배경·설정에 맞춰 자유롭게 플레이.</p></div>
-        </div>
-      </div>
-      <div id="commands-grid" class="grid md:grid-cols-2 gap-4"></div>
-    </section>
   </main>
 
   <footer class="border-t border-white/[0.08] bg-[#07080d] py-6 pb-24 md:pb-6 px-4 text-center text-[11px] font-mono-code text-slate-500">
     STYX & NEW SEOUL ARCHIVE · 2100 · ALL RECORDS CLASSIFIED
   </footer>
 
-  <!-- Mobile Bottom Tab Bar -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#07080d]/95 backdrop-blur-lg border-t border-white/10 px-1 py-1.5 grid grid-cols-6 gap-0.5">
-    <button data-tab="overview" onclick="switchMainTab('overview')" class="mob-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-white bg-rose-600/25"><span class="text-base leading-none">🏠</span><span class="text-[10px] font-semibold mt-1">홈</span></button>
-    <button data-tab="world" onclick="switchMainTab('world')" class="mob-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-slate-400"><span class="text-base leading-none">🗺️</span><span class="text-[10px] font-semibold mt-1">세계관</span></button>
-    <button data-tab="styx" onclick="switchMainTab('styx')" class="mob-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-slate-400"><span class="text-base leading-none">🏛️</span><span class="text-[10px] font-semibold mt-1">스틱스</span></button>
-    <button data-tab="directory" onclick="switchMainTab('directory')" class="mob-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-slate-400"><span class="text-base leading-none">👥</span><span class="text-[10px] font-semibold mt-1">도감</span></button>
-    <button data-tab="terminal" onclick="switchMainTab('terminal')" class="mob-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-slate-400"><span class="text-base leading-none">💻</span><span class="text-[10px] font-semibold mt-1">단말기</span></button>
-    <button data-tab="guide" onclick="switchMainTab('guide')" class="mob-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-slate-400"><span class="text-base leading-none">⌨️</span><span class="text-[10px] font-semibold mt-1">명령어</span></button>
+  <!-- Mobile Fixed Bottom Navigation Bar (Lumia / UNPICK Style) -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#07080d]/95 backdrop-blur-lg border-t border-white/10 px-1 py-1.5 grid grid-cols-6 gap-0.5">
+    <a href="#hero" class="mob-nav-link flex flex-col items-center justify-center py-1 rounded-lg text-white bg-rose-600/20"><span class="text-base leading-none">🏠</span><span class="text-[10px] font-semibold mt-1">홈</span></a>
+    <a href="#atlas" class="mob-nav-link flex flex-col items-center justify-center py-1 rounded-lg text-slate-400"><span class="text-base leading-none">🗺️</span><span class="text-[10px] font-semibold mt-1">지도·세력</span></a>
+    <a href="#guide" class="mob-nav-link flex flex-col items-center justify-center py-1 rounded-lg text-slate-400"><span class="text-base leading-none">📖</span><span class="text-[10px] font-semibold mt-1">가이드</span></a>
+    <a href="#styx" class="mob-nav-link flex flex-col items-center justify-center py-1 rounded-lg text-slate-400"><span class="text-base leading-none">🏛️</span><span class="text-[10px] font-semibold mt-1">스틱스</span></a>
+    <a href="#characters" class="mob-nav-link flex flex-col items-center justify-center py-1 rounded-lg text-slate-400"><span class="text-base leading-none">👥</span><span class="text-[10px] font-semibold mt-1">인물</span></a>
+    <a href="#terminal" class="mob-nav-link flex flex-col items-center justify-center py-1 rounded-lg text-slate-400"><span class="text-base leading-none">⌨️</span><span class="text-[10px] font-semibold mt-1">명령어</span></a>
   </nav>
 
   <!-- Global Search Modal -->
@@ -788,8 +770,8 @@
     <div class="relative w-full max-w-5xl max-h-[92vh] bg-[#0d1017] border border-white/15 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
       <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 bg-[#07080d] border-b border-white/10">
         <div class="flex items-center gap-2">
-          <button onclick="navigateChar(-1)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs font-semibold text-slate-200 border border-white/10 transition">◀ 이전</button>
-          <button onclick="navigateChar(1)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs font-semibold text-slate-200 border border-white/10 transition">다음 ▶</button>
+          <button onclick="navigateChar(-1)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs font-semibold text-slate-200 border border-white/10 transition">◀ 이전 인물</button>
+          <button onclick="navigateChar(1)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs font-semibold text-slate-200 border border-white/10 transition">다음 인물 ▶</button>
           <span id="modal-counter" class="text-xs font-mono-code text-slate-500 ml-2">1 / 32</span>
         </div>
         <button onclick="closeCharModal()" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-rose-600 text-slate-300 hover:text-white flex items-center justify-center font-bold transition">✕</button>
@@ -808,22 +790,45 @@
     </div>
   </div>
 
-  <div id="toast" class="fixed bottom-20 md:bottom-6 right-6 z-[70] hidden px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm shadow-xl">알림</div>
+  <div id="toast" class="fixed bottom-20 lg:bottom-6 right-6 z-[70] hidden px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm shadow-xl">알림</div>
 
+  <!-- Data File -->
   <script src="data.js"></script>
+
   <script>
+    // ==================== STATE ====================
     let currentMapMode = 'seoul';
-    let selectedDistrictId = null; // Starts clean & un-dimmed until hovered/clicked!
+    let selectedDistrictId = null;
     let hoveredDistrictId = null;
     let currentStyxFloor = '6F';
     let currentCalMonth = 3;
     let currentFaction = 'all';
+    let currentRiskFilter = 'all';
     let currentFilteredChars = [];
     let currentModalCharIndex = 0;
     let currentCharMode = 0;
     let currentLogoPlate = 'white';
-    let selectedThreatRank = 'D';
     let radioIndex = 0;
+
+    // Hero Flip Card Data
+    const heroCards = [
+      { id: 'a1', code: 0, modeLabel: '기본', name: '하은율', tag: '소꿉친구 · 정보학 1학년', sub: '입학식에서 재회한 청운학원 옛 친구' },
+      { id: 'a1', code: 21, modeLabel: '전투 ⚔', name: '하은율', tag: '좌안 [경고] 발동', sub: '"경고 3회. …이젠 돌이킬 수 없어."' },
+      { id: 'a7', code: 0, modeLabel: '기본', name: '아르웬', tag: '잠입학 1학년 · 최약체(?)', sub: '입만 산 건방진 꼬맹이… 그리고 숨겨진 진실' },
+      { id: 'p1', code: 0, modeLabel: '기본', name: '니퍼', tag: '스틱스 교장 · S급', sub: '"내 새끼들 건드린 놈은 대가리 깨진다."' }
+    ];
+    let heroCardIdx = 0;
+
+    // Guide FAQ Phone Data (하은율의 응답)
+    const FAQ_ITEMS = [
+      { q: '기숙사는 어때?', a: '본관 옆에 붙어 있는 현대식 1인실이야. 생체 도어락 달려 있고 침대 옆에 데이터패드 하나씩 놓여 있어. …물론 매달 28일 퍼지 나이트 땐 도어락 뚫고 들어오는 미친 동기들 조심해야 해. 경고 1회째, 문단속 똑바로 해.' },
+      { q: '전공은 뭐가 있어?', a: '잠입학(나이프), 정보학(글리치), 기만학(알리바이), 기술공작학(퓨즈) 4개야. 각 정원 3명 선착순이라 3/2 오후 1시에 교수님 찾아서 테스트 통과하고 서명받아야 해. 금요일엔 전원 주간청부 나가고.' },
+      { q: '동아리는 꼭 들어야 해?', a: '필수는 아닌데… 박람회 때 무료 다과나 경품권에 이름 적는 순간 자동으로 입부서 돼서 다들 끌려 들어가. 내가 있는 우편배달부? …건전한 근로 봉사부라고 믿고 들어왔다가 지금 야간 밀수 루트 짜는 중이야. 묻지 마.' },
+      { q: '퍼지 나이트가 뭐야?', a: '매월 28일 밤 12시부터 새벽 2시까지. 그 두 시간 동안만 교내 절도랑 폭력이 합법이야. 허가 없는 살인은 여전히 제적·감옥 행이지만… 어설픈 놈들 지갑이랑 시험지 털리는 건 일상이지.' },
+      { q: '돈(CR)은 어떻게 벌어?', a: '1CR이 대략 지상 1,000원 가치야. 금요일 주간청부나 3구 흥신소 대길 의뢰를 뛰거나, 훔친 장물을 단검마켓에 팔아. …나처럼 우편배달부 알바 뛰면서 정산 맞출 수도 있고.' },
+      { q: '성수행 심야차는 뭐야?', a: '지상 신서울과 지하 1구 게이트를 잇는 유일한 열차야. 매일 23:50에 성수역 차고지에서 딱 한 번 출발해. 인가증이나 승차권 없이 탔다간 파수나 NSPD한테 바로 체포되니까 헛짓거리 마.' },
+      { q: '신서울 등급제는 뭔데?', a: 'AI 아르고스가 사람 가치를 1등급(금성)~5등급(무등급)으로 매기는 개같은 시스템이야. 5등급 아래로 떨어지면 신용 말소당하고 1구 나락역으로 버려져. …내가 여기 온 이유기도 하고.' }
+    ];
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -831,82 +836,82 @@
       setTimeout(() => t.classList.add('hidden'), 1800);
     }
 
-    function switchMainTab(tab) {
-      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
-      document.getElementById(`tab-${tab}`).classList.remove('hidden');
-      document.querySelectorAll('.main-tab-btn').forEach(btn => {
-        btn.className = btn.dataset.tab === tab
-          ? 'main-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-mono-code font-semibold bg-white text-slate-950 transition'
-          : 'main-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-mono-code font-semibold text-slate-400 hover:text-white hover:bg-white/[0.06] transition';
-      });
-      document.querySelectorAll('.mob-tab-btn').forEach(btn => {
-        btn.className = btn.dataset.tab === tab
-          ? 'mob-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-white bg-rose-600/25 border border-rose-500/40'
-          : 'mob-tab-btn flex flex-col items-center justify-center py-1 rounded-lg text-slate-400';
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function flipHeroCard() {
+      heroCardIdx = (heroCardIdx + 1) % heroCards.length;
+      const item = heroCards[heroCardIdx];
+      document.getElementById('hero-card-img').src = `https://silou.org/B0/${item.id}/${item.code}.webp`;
+      document.getElementById('hero-card-name').textContent = item.name;
+      document.getElementById('hero-card-tag').textContent = item.tag;
+      document.getElementById('hero-card-sub').textContent = item.sub;
+      const badge = document.getElementById('hero-card-mode');
+      badge.textContent = item.modeLabel;
+      badge.className = item.code === 21 ? 'px-2 py-0.5 rounded bg-rose-600 text-white font-mono-code text-[10px] font-bold' : 'px-2 py-0.5 rounded bg-cyan-500 text-slate-950 font-mono-code text-[10px] font-bold';
     }
 
-    function goToSection(mainTab, subTab) {
-      switchMainTab(mainTab);
-      if (mainTab === 'world') switchWorldSub(subTab);
-      if (mainTab === 'styx') switchStyxSub(subTab);
-      if (mainTab === 'directory') switchDirSub(subTab);
-      if (mainTab === 'terminal') switchTermSub(subTab);
-    }
-
-    function goToChar(id) {
-      switchMainTab('directory'); switchDirSub('characters'); setFactionFilter('all');
-      document.getElementById('char-search').value = '';
-      renderCharacters(); handleCharacterClick(id);
-    }
-
-    function renderHomeThreat(rank) {
-      selectedThreatRank = rank;
-      document.getElementById('home-threat-tabs').innerHTML = THREAT_LEVELS.map(t => `
-        <button onclick="renderHomeThreat('${t.rank}')" class="px-4 py-2 rounded-xl font-mono-code text-xs sm:text-sm font-bold border transition
-          ${t.rank === rank ? 'bg-rose-600 text-white border-rose-400 shadow-lg shadow-rose-600/20' : 'bg-white/[0.04] text-slate-300 border-white/10 hover:bg-white/10'}">
-          ${t.rank}급
+    // ==================== GUIDE PHONE FAQ ====================
+    function renderGuideFaq() {
+      document.getElementById('faq-pills').innerHTML = FAQ_ITEMS.map((item, idx) => `
+        <button onclick="askFaq(${idx})" class="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-400/50 text-[11px] text-slate-200 transition">
+          ${item.q}
         </button>
       `).join('');
-
-      const info = THREAT_LEVELS.find(t => t.rank === rank) || THREAT_LEVELS[0];
-      document.getElementById('home-threat-detail').innerHTML = `
-        <div class="space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5"><span class="px-2.5 py-0.5 rounded font-mono-code font-bold text-sm ${getRiskBadgeClass(info.rank)}">${info.rank}</span><h4 class="font-bold text-white text-base">${info.label}</h4></div>
-            <span class="font-mono-code text-xs text-slate-400">${info.summary}</span>
-          </div>
-          <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="h-full ${info.barCls} transition-all duration-300" style="width:${info.pct}%"></div></div>
-          <p class="text-sm text-slate-300 leading-relaxed">${info.desc}</p>
-          <div class="flex flex-wrap items-center gap-2 pt-1">
-            <span class="text-xs text-slate-500">대표 인물:</span>
-            ${info.examples.map(cid => {
-              const ch = CHARACTERS.find(c => c.id === cid);
-              return ch ? `<button onclick="goToChar('${cid}')" class="px-2.5 py-1 rounded bg-white/[0.05] hover:bg-rose-600 text-xs font-semibold text-slate-200 transition">${ch.name}</button>` : '';
-            }).join('')}
-          </div>
-        </div>
-      `;
     }
 
-    // ==================== DETACHED 3D FLOATING DISTRICT MAP ====================
-    function switchWorldSub(sub) {
-      document.getElementById('wsub-map-container').classList.add('hidden');
-      document.getElementById('wsub-system').classList.add('hidden');
-      document.getElementById('wsub-timeline').classList.add('hidden');
+    function askFaq(idx) {
+      const item = FAQ_ITEMS[idx];
+      const log = document.getElementById('faq-chat-log');
+      log.innerHTML += `
+        <div class="bg-cyan-600 text-white p-2.5 rounded-xl rounded-tr-none max-w-[85%] ml-auto">${item.q}</div>
+        <div class="bg-white/10 text-slate-200 p-2.5 rounded-xl rounded-tl-none max-w-[88%] leading-relaxed">${item.a}</div>
+      `;
+      log.scrollTop = log.scrollHeight;
+    }
 
-      if (sub === 'seoul' || sub === 'undercity') {
-        document.getElementById('wsub-map-container').classList.remove('hidden');
-        switchMapMode(sub);
+    // ==================== PERSONA BUILDER ====================
+    function initPersonaBuilder() {
+      const sel = document.getElementById('pm-tie');
+      const featured = ['a1','a2','a3','a4','a5','a6','a7','a8','a9','a10','b1','b2','b3','c1','c2','c3','p1','u1','u2','u3','f1','f2','g1'];
+      sel.innerHTML = `<option value="없음 (독립 행동)">특정 인물 연결 없음</option>` + featured.map(id => {
+        const c = CHARACTERS.find(x => x.id === id);
+        return c ? `<option value="${c.name} (${c.role})">${c.name} — ${c.role}</option>` : '';
+      }).join('');
+      buildPersonaText();
+    }
+
+    function buildPersonaText() {
+      const start = document.getElementById('pm-start').value;
+      const tie = document.getElementById('pm-tie').value;
+      const name = document.getElementById('pm-name').value.trim() || '한결 (남)';
+      const major = document.getElementById('pm-major').value.trim() || '잠입학 · 인간';
+      const skill = document.getElementById('pm-skill').value.trim() || '[위장수사] 현장 임기응변';
+      const desc = document.getElementById('pm-desc').value.trim() || '침착하고 냉정해 보이지만, 의외로 동기들을 챙기는 면이 있다.';
+
+      const out = `[시작 명령어] ${start.split(' ')[0]}\n이름: ${name}\n소속/전공: ${major}\n위험도: C\n특기: ${skill}\n외모 및 성격: ${desc}\n관계 설정: ${tie === '없음 (독립 행동)' ? '입학식에서 처음 만나는 동기들과 자유롭게 관계 형성' : `${tie}와(과) 과거 혹은 현재 깊이 얽혀 있음`}`;
+      document.getElementById('pm-output').textContent = out;
+    }
+
+    function copyPersonaResult() {
+      copyToClipboard(document.getElementById('pm-output').textContent);
+    }
+
+    // ==================== ATLAS (3D MAP · FACTIONS · AFTER) ====================
+    function switchAtlasTab(tab) {
+      document.getElementById('atlas-map-view').classList.add('hidden');
+      document.getElementById('atlas-factions-view').classList.add('hidden');
+      document.getElementById('atlas-after-view').classList.add('hidden');
+
+      if (tab === 'seoul' || tab === 'undercity') {
+        document.getElementById('atlas-map-view').classList.remove('hidden');
+        switchMapMode(tab);
       } else {
-        document.getElementById(`wsub-${sub}`).classList.remove('hidden');
+        document.getElementById(`atlas-${tab}-view`).classList.remove('hidden');
       }
 
-      document.querySelectorAll('.world-sub-btn').forEach(btn => {
-        btn.className = btn.dataset.wsub === sub
-          ? `world-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition ${sub === 'undercity' ? 'bg-orange-600 text-white' : (sub === 'seoul' ? 'bg-cyan-500 text-slate-950' : 'bg-white text-slate-950')}`
-          : 'world-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10 transition';
+      document.querySelectorAll('.atlas-tab-btn').forEach(btn => {
+        const active = btn.dataset.atab === tab;
+        btn.className = active
+          ? `atlas-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${tab === 'undercity' ? 'bg-orange-600 text-white' : (tab === 'seoul' ? 'bg-cyan-500 text-slate-950' : 'bg-white text-slate-950')}`
+          : 'atlas-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10 transition';
       });
     }
 
@@ -914,21 +919,7 @@
       currentMapMode = mode;
       hoveredDistrictId = null;
       selectedDistrictId = null;
-      const baseImg = document.getElementById('map-base-img');
-      const eyebrow = document.getElementById('world-map-eyebrow');
-      const title = document.getElementById('world-map-title');
-
-      if (mode === 'seoul') {
-        baseImg.src = 'https://itimg.kr/2094/bg/smap.webp';
-        eyebrow.textContent = 'ABOVE GROUND // NEO SEOUL 25 DISTRICTS';
-        eyebrow.className = 'text-[11px] font-mono-code text-cyan-400 font-semibold';
-        title.textContent = '신서울 구역 데이터베이스';
-      } else {
-        baseImg.src = 'https://itimg.kr/2094/bg/umap.webp';
-        eyebrow.textContent = 'DEPTH -150M // UNDERCITY 10 SECTORS';
-        eyebrow.className = 'text-[11px] font-mono-code text-orange-400 font-semibold';
-        title.textContent = '언더시티 구역 데이터베이스';
-      }
+      document.getElementById('map-base-img').src = mode === 'seoul' ? 'https://itimg.kr/2094/bg/smap.webp' : 'https://itimg.kr/2094/bg/umap.webp';
       renderMap();
     }
 
@@ -940,7 +931,6 @@
       const pills = document.getElementById('district-pills');
 
       layer.innerHTML = list.map(d => {
-        // Position side card to the right if district is on left half, or left if on right half
         const clampedY = Math.max(16, Math.min(84, d.y));
         const sideStyle = d.x < 54
           ? `left: min(calc(${d.x}% + 44px), 66%); top: ${clampedY}%;`
@@ -948,10 +938,7 @@
 
         return `
           <div data-id="${d.id}" class="district-float-wrap ${isSeoul ? 'seoul-piece' : 'under-piece'} absolute inset-0 pointer-events-none">
-            <!-- Dark socket left underneath when district separates and rises -->
             <div class="district-socket absolute inset-0" style="clip-path: polygon(${d.poly});"></div>
-
-            <!-- Detached & floating district cutout -->
             <div class="district-lift absolute inset-0" style="transform-origin: ${d.x}% ${d.y}%;">
               <div class="district-clip absolute inset-0 pointer-events-auto cursor-pointer"
                    style="clip-path: polygon(${d.poly});"
@@ -960,19 +947,14 @@
                 <img src="${imgUrl}" referrerpolicy="no-referrer" alt="${d.name}" class="w-full h-auto block brightness-110 contrast-105 select-none" />
               </div>
             </div>
-
-            <!-- Side Floating Description Card -->
-            <div class="district-side-card absolute w-56 sm:w-64 p-3.5 rounded-xl bg-[#07080d]/95 backdrop-blur-md border ${isSeoul ? 'border-cyan-400/70' : 'border-orange-500/70'} shadow-2xl z-50"
-                 style="${sideStyle}">
+            <div class="district-side-card absolute w-56 sm:w-64 p-3.5 rounded-xl bg-[#07080d]/95 backdrop-blur-md border ${isSeoul ? 'border-cyan-400/70' : 'border-orange-500/70'} shadow-2xl z-50" style="${sideStyle}">
               <div class="flex items-center justify-between gap-1.5">
                 <span class="text-sm font-bold text-white">${d.name}</span>
                 <span class="px-1.5 py-0.5 rounded text-[10px] font-mono-code font-semibold ${isSeoul ? 'bg-cyan-500/20 text-cyan-300' : 'bg-orange-500/20 text-orange-300'}">${d.risk}</span>
               </div>
               <div class="text-[11px] font-semibold ${isSeoul ? 'text-cyan-400' : 'text-orange-400'} mt-0.5">${d.zone}</div>
               <p class="text-[11px] text-slate-300 mt-1.5 leading-snug line-clamp-3">${d.desc}</p>
-              <div class="text-[10px] text-slate-400 mt-2 pt-1.5 border-t border-white/10 truncate">
-                🏛 ${d.facilities.map(f=>f.n).join(', ')}
-              </div>
+              <div class="text-[10px] text-slate-400 mt-2 pt-1.5 border-t border-white/10 truncate">🏛 ${d.facilities.map(f=>f.n).join(', ')}</div>
             </div>
           </div>
         `;
@@ -980,12 +962,7 @@
 
       pills.innerHTML = list.map(d => {
         const isCore = d.isCore !== false;
-        return `
-          <button data-id="${d.id}" onclick="selectDistrict('${d.id}')" onmouseenter="hoverDistrict('${d.id}')" onmouseleave="unhoverDistrict()"
-            class="district-pill-btn px-2.5 py-1 rounded-md text-xs font-semibold transition ${isCore ? 'bg-white/[0.06] text-slate-200' : 'bg-white/[0.02] text-slate-500'} hover:bg-white/15 hover:text-white">
-            ${d.num}
-          </button>
-        `;
+        return `<button data-id="${d.id}" onclick="selectDistrict('${d.id}')" onmouseenter="hoverDistrict('${d.id}')" onmouseleave="unhoverDistrict()" class="district-pill-btn px-2.5 py-1 rounded-md text-xs font-semibold transition ${isCore ? 'bg-white/[0.06] text-slate-200' : 'bg-white/[0.02] text-slate-500'} hover:bg-white/15 hover:text-white">${d.num}</button>`;
       }).join('');
 
       updateMapVisualState();
@@ -994,44 +971,32 @@
 
     function hoverDistrict(id) {
       if (hoveredDistrictId === id) return;
-      hoveredDistrictId = id;
-      updateMapVisualState();
-      renderDistrictDetail(id, true);
+      hoveredDistrictId = id; updateMapVisualState(); renderDistrictDetail(id, true);
     }
-
     function unhoverDistrict() {
-      hoveredDistrictId = null;
-      updateMapVisualState();
+      hoveredDistrictId = null; updateMapVisualState();
       const list = currentMapMode === 'seoul' ? SEOUL_DISTRICTS : UNDERCITY_DISTRICTS;
       renderDistrictDetail(selectedDistrictId || list[0].id, false);
     }
-
     function selectDistrict(id) {
-      selectedDistrictId = (selectedDistrictId === id) ? null : id;
-      updateMapVisualState();
+      selectedDistrictId = (selectedDistrictId === id) ? null : id; updateMapVisualState();
       const list = currentMapMode === 'seoul' ? SEOUL_DISTRICTS : UNDERCITY_DISTRICTS;
       renderDistrictDetail(selectedDistrictId || list[0].id, false);
     }
-
     function updateMapVisualState() {
       const activeId = hoveredDistrictId || selectedDistrictId;
       document.querySelectorAll('.district-float-wrap').forEach(el => {
         const did = el.dataset.id;
-        const isHov = did === hoveredDistrictId;
-        const isSel = did === selectedDistrictId;
-        el.classList.toggle('is-hovered', isHov);
-        el.classList.toggle('is-selected', isSel && !hoveredDistrictId);
-        el.style.zIndex = isHov ? 40 : (isSel ? 25 : 10);
+        el.classList.toggle('is-hovered', did === hoveredDistrictId);
+        el.classList.toggle('is-selected', did === selectedDistrictId && !hoveredDistrictId);
+        el.style.zIndex = did === hoveredDistrictId ? 40 : (did === selectedDistrictId ? 25 : 10);
       });
-
       const isSeoul = currentMapMode === 'seoul';
       document.querySelectorAll('.district-pill-btn').forEach(btn => {
         const isAct = btn.dataset.id === activeId;
-        if (isAct) {
-          btn.className = `district-pill-btn px-2.5 py-1 rounded-md text-xs font-bold transition ${isSeoul ? 'bg-cyan-500 text-slate-950' : 'bg-orange-600 text-white'}`;
-        } else {
-          btn.className = 'district-pill-btn px-2.5 py-1 rounded-md text-xs font-semibold transition bg-white/[0.04] text-slate-400 hover:bg-white/15 hover:text-white';
-        }
+        btn.className = isAct
+          ? `district-pill-btn px-2.5 py-1 rounded-md text-xs font-bold transition ${isSeoul ? 'bg-cyan-500 text-slate-950' : 'bg-orange-600 text-white'}`
+          : 'district-pill-btn px-2.5 py-1 rounded-md text-xs font-semibold transition bg-white/[0.04] text-slate-400 hover:bg-white/15 hover:text-white';
       });
     }
 
@@ -1041,10 +1006,7 @@
       const isSeoul = currentMapMode === 'seoul';
       document.getElementById('district-detail-panel').innerHTML = `
         <div class="border-b border-white/10 pb-3 space-y-1">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-mono-code ${isSeoul ? 'text-cyan-400' : 'text-orange-400'}">${d.code} ${isHover ? '· HOVERING' : ''}</span>
-            <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${isSeoul ? 'bg-cyan-500/15 text-cyan-300' : 'bg-orange-500/15 text-orange-300'}">${d.zone}</span>
-          </div>
+          <div class="flex items-center justify-between"><span class="text-[11px] font-mono-code ${isSeoul ? 'text-cyan-400' : 'text-orange-400'}">${d.code} ${isHover ? '· HOVERING' : ''}</span><span class="px-2 py-0.5 rounded text-[11px] font-semibold ${isSeoul ? 'bg-cyan-500/15 text-cyan-300' : 'bg-orange-500/15 text-orange-300'}">${d.zone}</span></div>
           <h3 class="text-2xl font-bold text-white">${d.name}</h3>
         </div>
         <p class="text-sm text-slate-300 leading-relaxed">${d.desc}</p>
@@ -1052,141 +1014,13 @@
           <div class="p-2.5 rounded-lg bg-white/[0.04]"><span class="text-slate-400 block text-[10px]">지배·주요 세력</span><strong class="text-white font-semibold">${d.faction}</strong></div>
           <div class="p-2.5 rounded-lg bg-white/[0.04]"><span class="text-slate-400 block text-[10px]">위험·보안도</span><strong class="${isSeoul ? 'text-cyan-300' : 'text-rose-400'} font-semibold">${d.risk}</strong></div>
         </div>
-        <div class="space-y-2">
-          <div class="text-[11px] font-mono-code text-slate-400">FACILITIES // 주요 시설</div>
-          ${d.facilities.map(f => `<div class="p-3 rounded-xl bg-black/40 border border-white/[0.07]"><div class="font-semibold text-white text-xs">${f.n}</div><div class="text-xs text-slate-400 mt-0.5">${f.d}</div></div>`).join('')}
-        </div>
-        <div class="text-xs text-slate-400 pt-2 border-t border-white/10 space-y-1">
-          <div><strong class="text-slate-200 font-semibold">교통:</strong> ${d.transport}</div>
-          <div><strong class="text-slate-200 font-semibold">비고:</strong> ${d.note}</div>
-        </div>
+        <div class="space-y-2"><div class="text-[11px] font-mono-code text-slate-400">FACILITIES // 주요 시설</div>${d.facilities.map(f => `<div class="p-3 rounded-xl bg-black/40 border border-white/[0.07]"><div class="font-semibold text-white text-xs">${f.n}</div><div class="text-xs text-slate-400 mt-0.5">${f.d}</div></div>`).join('')}</div>
+        <div class="text-xs text-slate-400 pt-2 border-t border-white/10 space-y-1"><div><strong class="text-slate-200">교통:</strong> ${d.transport}</div><div><strong class="text-slate-200">비고:</strong> ${d.note}</div></div>
       `;
     }
 
-    // ==================== STYX, CALENDAR, DIRECTORY, TERMINAL ====================
-    function switchStyxSub(sub) {
-      document.querySelectorAll('.styx-sub-panel').forEach(el => el.classList.add('hidden'));
-      document.getElementById(`ssub-${sub}`).classList.remove('hidden');
-      document.querySelectorAll('.styx-sub-btn').forEach(btn => {
-        btn.className = btn.dataset.ssub === sub
-          ? 'styx-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-950 transition'
-          : 'styx-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10 transition';
-      });
-    }
-
-    function previewStyxFloor(floorId) { renderStyxFloorDetail(floorId, true); }
-    function selectStyxFloor(floorId) { currentStyxFloor = floorId; renderStyxFloorPills(); renderStyxFloorDetail(floorId, false); }
-
-    function renderStyxFloorPills() {
-      document.querySelectorAll('.styx-floor-group').forEach(g => {
-        if (g.dataset.floor === currentStyxFloor) g.classList.add('active');
-        else g.classList.remove('active');
-      });
-      document.getElementById('styx-floor-pills').innerHTML = STYX_FLOORS.map(f => `
-        <button onclick="selectStyxFloor('${f.floor}')" class="px-2.5 py-1 rounded text-xs font-mono-code font-semibold transition
-          ${f.floor === currentStyxFloor ? 'bg-rose-600 text-white' : 'bg-white/[0.05] text-slate-400 hover:bg-white/15 hover:text-white'}">
-          ${f.floor}
-        </button>
-      `).join('');
-    }
-
-    function renderStyxFloorDetail(floorId, isHover = false) {
-      const f = STYX_FLOORS.find(x => x.floor === floorId) || STYX_FLOORS[0];
-      document.getElementById('styx-floor-detail').innerHTML = `
-        <div class="border-b border-white/10 pb-3 space-y-1">
-          <div class="flex items-center justify-between"><span class="text-xs font-mono-code font-semibold text-cyan-400">${f.code} ${isHover ? '· HOVER' : ''}</span><span class="px-2 py-0.5 rounded font-mono-code text-xs font-bold bg-white/10 text-white">${f.floor}</span></div>
-          <h3 class="text-2xl font-bold text-white">${f.title}</h3>
-        </div>
-        <p class="text-sm text-slate-300 leading-relaxed">${f.desc}</p>
-        <div class="space-y-1.5"><div class="text-[11px] font-mono-code text-slate-400">KEY ZONES</div><div class="flex flex-wrap gap-1.5">${f.tags.map(t => `<span class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 text-xs text-slate-200">${t}</span>`).join('')}</div></div>
-        ${f.characters.length ? `<div class="space-y-1.5 pt-2 border-t border-white/10"><div class="text-[11px] font-mono-code text-slate-400">주요 관련 인물</div><div class="flex flex-wrap gap-1.5">${f.characters.map(cid => { const ch = CHARACTERS.find(c => c.id === cid); return ch ? `<button onclick="goToChar('${cid}')" class="px-2.5 py-1 rounded bg-white/[0.05] hover:bg-rose-600 text-xs font-semibold text-slate-200 transition">👤 ${ch.name}</button>` : ''; }).join('')}</div></div>` : ''}
-        <div class="p-3.5 rounded-xl bg-rose-950/25 border border-rose-500/20 text-xs text-slate-300"><strong class="text-rose-400 block mb-0.5">특이사항</strong>${f.note}</div>
-      `;
-    }
-
-    function renderCalendar(month) {
-      currentCalMonth = month;
-      document.getElementById('calendar-month-tabs').innerHTML = Array.from({length: 12}, (_, i) => i + 1).map(m => `
-        <button onclick="renderCalendar(${m})" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${m === month ? 'bg-rose-600 text-white' : 'bg-white/[0.05] text-slate-400 hover:bg-white/15 hover:text-white'}">${m}월</button>
-      `).join('');
-
-      document.getElementById('cal-month-title').textContent = `${month}월 학사 및 공용 일정`;
-      const events = CALENDAR_EVENTS[month] || [];
-      const daysInMonth = new Date(2100, month, 0).getDate();
-      const startDay = new Date(2100, month - 1, 1).getDay();
-
-      let cells = '';
-      for (let i = 0; i < startDay; i++) cells += `<div class="h-14 rounded-lg bg-black/20"></div>`;
-      for (let d = 1; d <= daysInMonth; d++) {
-        const ev = events.find(e => e.day === d);
-        const isPurge = d === 28;
-        let cls = 'bg-white/[0.04] text-slate-400 border-white/[0.06]', label = '', clickAttr = '';
-        if (ev) {
-          cls = ev.type === '핵심사건' ? 'bg-amber-500/20 text-amber-200 border-amber-400 cursor-pointer hover:bg-amber-500/30'
-              : ev.type === '공용' ? 'bg-cyan-500/15 text-cyan-200 border-cyan-500/40 cursor-pointer hover:bg-cyan-500/25'
-              : 'bg-rose-600/20 text-rose-200 border-rose-500/45 cursor-pointer hover:bg-rose-600/35';
-          label = `<div class="text-[9px] font-semibold truncate mt-0.5">${ev.title}</div>`;
-          clickAttr = `onclick="showCalendarEvent(${month}, ${d})"`;
-        } else if (isPurge) {
-          cls = 'bg-rose-950/35 text-rose-300 border-rose-500/25 cursor-pointer hover:bg-rose-900/45';
-          label = `<div class="text-[9px] truncate mt-0.5">퍼지나이트</div>`;
-          clickAttr = `onclick="showPurgeEvent(${month})"`;
-        }
-        cells += `<div ${clickAttr} class="h-14 p-1.5 rounded-lg border ${cls} flex flex-col justify-between transition"><span class="text-[11px] font-mono-code font-semibold">${d}</span>${label}</div>`;
-      }
-      document.getElementById('calendar-grid').innerHTML = cells;
-      if (events.length > 0) showCalendarEvent(month, events[0].day);
-      else showPurgeEvent(month);
-    }
-
-    function showCalendarEvent(month, day) {
-      const ev = (CALENDAR_EVENTS[month] || []).find(e => e.day === day);
-      if (!ev) return;
-      document.getElementById('calendar-event-detail').innerHTML = `
-        <div class="flex items-center justify-between border-b border-white/10 pb-3"><span class="px-2.5 py-0.5 rounded text-xs font-semibold ${ev.type === '핵심사건' ? 'bg-amber-500 text-slate-950' : (ev.type === '공용' ? 'bg-cyan-500 text-slate-950' : 'bg-rose-600 text-white')}">${ev.type}</span><span class="font-mono-code text-xs text-slate-400">2100.${String(month).padStart(2,'0')}.${String(day).padStart(2,'0')}</span></div>
-        <h3 class="text-2xl font-bold text-white">${ev.title}</h3>
-        <div class="text-xs text-slate-400"><strong class="text-slate-200">장소:</strong> ${ev.loc}</div>
-        <p class="text-sm text-slate-300 leading-relaxed p-4 rounded-xl bg-black/40 border border-white/[0.08]">${ev.desc}</p>
-      `;
-    }
-
-    function showPurgeEvent(month) {
-      document.getElementById('calendar-event-detail').innerHTML = `
-        <div class="flex items-center justify-between border-b border-white/10 pb-3"><span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-rose-600 text-white">월례 학사</span><span class="font-mono-code text-xs text-slate-400">2100.${String(month).padStart(2,'0')}.28</span></div>
-        <h3 class="text-2xl font-bold text-white">평판순위 발표 & 퍼지 나이트</h3>
-        <div class="text-xs text-slate-400"><strong class="text-slate-200">시간:</strong> 24:00 ~ 익일 02:00</div>
-        <p class="text-sm text-slate-300 leading-relaxed p-4 rounded-xl bg-black/40 border border-white/[0.08]">성적 최하위 3명은 10구 늪지대로 특별교육을 떠나며, 밤 12시부터 2시간 동안 교내 절도·폭력이 합법화됩니다. (살인 금지)</p>
-      `;
-    }
-
-    function switchDirSub(sub) {
-      document.querySelectorAll('.dir-sub-panel').forEach(el => el.classList.add('hidden'));
-      document.getElementById(`dsub-${sub}`).classList.remove('hidden');
-      const logoCtrl = document.getElementById('logo-plate-controls');
-      if (sub === 'factions') { logoCtrl.classList.remove('hidden'); logoCtrl.classList.add('flex'); }
-      else { logoCtrl.classList.add('hidden'); logoCtrl.classList.remove('flex'); }
-      document.querySelectorAll('.dir-sub-btn').forEach(btn => {
-        btn.className = btn.dataset.dsub === sub
-          ? 'dir-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-rose-600 text-white transition'
-          : 'dir-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10 transition';
-      });
-    }
-
+    // ==================== FACTIONS (WHITE PLATE LOGOS) ====================
     function setLogoPlate(style) { currentLogoPlate = style; renderFactions(); }
-
-    function renderHomeFactions() {
-      const mkMini = (f, borderCls) => `
-        <div onclick="goToSection('directory', 'factions')" class="cursor-pointer p-3 rounded-xl bg-black/45 border ${borderCls} hover:bg-white/[0.06] flex items-center gap-3 transition">
-          <div class="w-11 h-11 rounded-lg logo-plate-white border border-slate-200 p-1.5 shrink-0 flex items-center justify-center">
-            ${f.logo ? `<img src="https://silou.org/B0/logo/${f.logo}.webp" referrerpolicy="no-referrer" alt="${f.name}" class="w-full h-full object-contain logo-img" />` : `<span class="text-lg">${f.icon}</span>`}
-          </div>
-          <div class="min-w-0"><div class="font-semibold text-white text-xs truncate">${f.name}</div><div class="text-[10px] text-slate-400 truncate">${f.tag}</div></div>
-        </div>
-      `;
-      document.getElementById('home-seoul-factions').innerHTML = FACTIONS_DATA.seoul.slice(0, 4).map(f => mkMini(f, 'border-cyan-500/20')).join('');
-      document.getElementById('home-under-factions').innerHTML = FACTIONS_DATA.under.slice(1, 5).map(f => mkMini(f, 'border-orange-500/20')).join('');
-    }
-
     function renderFactions() {
       const plateClass = currentLogoPlate === 'dark' ? 'logo-plate-dark border-white/20' : 'logo-plate-white border-slate-200';
       const mkCard = (f, accent) => `
@@ -1211,6 +1045,92 @@
       document.getElementById('factions-clubs-grid').innerHTML = FACTIONS_DATA.clubs.map(f => mkCard(f, 'text-amber-400')).join('');
     }
 
+    // ==================== STYX SUB-TABS & CALENDAR ====================
+    function switchStyxSub(sub) {
+      document.querySelectorAll('.styx-sub-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`ssub-${sub}`).classList.remove('hidden');
+      document.querySelectorAll('.styx-sub-btn').forEach(btn => {
+        btn.className = btn.dataset.ssub === sub
+          ? 'styx-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-950 transition'
+          : 'styx-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10 transition';
+      });
+    }
+    function previewStyxFloor(floorId) { renderStyxFloorDetail(floorId, true); }
+    function selectStyxFloor(floorId) { currentStyxFloor = floorId; renderStyxFloorPills(); renderStyxFloorDetail(floorId, false); }
+    function renderStyxFloorPills() {
+      document.querySelectorAll('.styx-floor-group').forEach(g => { g.classList.toggle('active', g.dataset.floor === currentStyxFloor); });
+      document.getElementById('styx-floor-pills').innerHTML = STYX_FLOORS.map(f => `<button onclick="selectStyxFloor('${f.floor}')" class="px-2.5 py-1 rounded text-xs font-mono-code font-semibold transition ${f.floor === currentStyxFloor ? 'bg-rose-600 text-white' : 'bg-white/[0.05] text-slate-400 hover:bg-white/15 hover:text-white'}">${f.floor}</button>`).join('');
+    }
+    function renderStyxFloorDetail(floorId, isHover = false) {
+      const f = STYX_FLOORS.find(x => x.floor === floorId) || STYX_FLOORS[0];
+      document.getElementById('styx-floor-detail').innerHTML = `
+        <div class="border-b border-white/10 pb-3 space-y-1">
+          <div class="flex items-center justify-between"><span class="text-xs font-mono-code font-semibold text-cyan-400">${f.code} ${isHover ? '· HOVER' : ''}</span><span class="px-2 py-0.5 rounded font-mono-code text-xs font-bold bg-white/10 text-white">${f.floor}</span></div>
+          <h3 class="text-2xl font-bold text-white">${f.title}</h3>
+        </div>
+        <p class="text-sm text-slate-300 leading-relaxed">${f.desc}</p>
+        <div class="space-y-1.5"><div class="text-[11px] font-mono-code text-slate-400">KEY ZONES</div><div class="flex flex-wrap gap-1.5">${f.tags.map(t => `<span class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 text-xs text-slate-200">${t}</span>`).join('')}</div></div>
+        ${f.characters.length ? `<div class="space-y-1.5 pt-2 border-t border-white/10"><div class="text-[11px] font-mono-code text-slate-400">주요 관련 인물</div><div class="flex flex-wrap gap-1.5">${f.characters.map(cid => { const ch = CHARACTERS.find(c => c.id === cid); return ch ? `<button onclick="goToChar('${cid}')" class="px-2.5 py-1 rounded bg-white/[0.05] hover:bg-rose-600 text-xs font-semibold text-slate-200 transition">👤 ${ch.name}</button>` : ''; }).join('')}</div></div>` : ''}
+        <div class="p-3.5 rounded-xl bg-rose-950/25 border border-rose-500/20 text-xs text-slate-300"><strong class="text-rose-400 block mb-0.5">특이사항</strong>${f.note}</div>
+      `;
+    }
+
+    function renderCalendar(month) {
+      currentCalMonth = month;
+      document.getElementById('calendar-month-tabs').innerHTML = Array.from({length: 12}, (_, i) => i + 1).map(m => `<button onclick="renderCalendar(${m})" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${m === month ? 'bg-rose-600 text-white' : 'bg-white/[0.05] text-slate-400 hover:bg-white/15 hover:text-white'}">${m}월</button>`).join('');
+      document.getElementById('cal-month-title').textContent = `${month}월 학사 및 공용 일정`;
+      const events = CALENDAR_EVENTS[month] || [];
+      const daysInMonth = new Date(2100, month, 0).getDate();
+      const startDay = new Date(2100, month - 1, 1).getDay();
+      let cells = '';
+      for (let i = 0; i < startDay; i++) cells += `<div class="h-14 rounded-lg bg-black/20"></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ev = events.find(e => e.day === d), isPurge = d === 28;
+        let cls = 'bg-white/[0.04] text-slate-400 border-white/[0.06]', label = '', clickAttr = '';
+        if (ev) {
+          cls = ev.type === '핵심사건' ? 'bg-amber-500/20 text-amber-200 border-amber-400 cursor-pointer hover:bg-amber-500/30'
+              : ev.type === '공용' ? 'bg-cyan-500/15 text-cyan-200 border-cyan-500/40 cursor-pointer hover:bg-cyan-500/25'
+              : 'bg-rose-600/20 text-rose-200 border-rose-500/45 cursor-pointer hover:bg-rose-600/35';
+          label = `<div class="text-[9px] font-semibold truncate mt-0.5">${ev.title}</div>`;
+          clickAttr = `onclick="showCalendarEvent(${month}, ${d})"`;
+        } else if (isPurge) {
+          cls = 'bg-rose-950/35 text-rose-300 border-rose-500/25 cursor-pointer hover:bg-rose-900/45';
+          label = `<div class="text-[9px] truncate mt-0.5">퍼지나이트</div>`;
+          clickAttr = `onclick="showPurgeEvent(${month})"`;
+        }
+        cells += `<div ${clickAttr} class="h-14 p-1.5 rounded-lg border ${cls} flex flex-col justify-between transition"><span class="text-[11px] font-mono-code font-semibold">${d}</span>${label}</div>`;
+      }
+      document.getElementById('calendar-grid').innerHTML = cells;
+      if (events.length > 0) showCalendarEvent(month, events[0].day); else showPurgeEvent(month);
+    }
+    function showCalendarEvent(month, day) {
+      const ev = (CALENDAR_EVENTS[month] || []).find(e => e.day === day); if (!ev) return;
+      document.getElementById('calendar-event-detail').innerHTML = `
+        <div class="flex items-center justify-between border-b border-white/10 pb-3"><span class="px-2.5 py-0.5 rounded text-xs font-semibold ${ev.type === '핵심사건' ? 'bg-amber-500 text-slate-950' : (ev.type === '공용' ? 'bg-cyan-500 text-slate-950' : 'bg-rose-600 text-white')}">${ev.type}</span><span class="font-mono-code text-xs text-slate-400">2100.${String(month).padStart(2,'0')}.${String(day).padStart(2,'0')}</span></div>
+        <h3 class="text-2xl font-bold text-white">${ev.title}</h3>
+        <div class="text-xs text-slate-400"><strong class="text-slate-200">장소:</strong> ${ev.loc}</div>
+        <p class="text-sm text-slate-300 leading-relaxed p-4 rounded-xl bg-black/40 border border-white/[0.08]">${ev.desc}</p>
+      `;
+    }
+    function showPurgeEvent(month) {
+      document.getElementById('calendar-event-detail').innerHTML = `
+        <div class="flex items-center justify-between border-b border-white/10 pb-3"><span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-rose-600 text-white">월례 학사</span><span class="font-mono-code text-xs text-slate-400">2100.${String(month).padStart(2,'0')}.28</span></div>
+        <h3 class="text-2xl font-bold text-white">평판순위 발표 & 퍼지 나이트</h3>
+        <div class="text-xs text-slate-400"><strong class="text-slate-200">시간:</strong> 24:00 ~ 익일 02:00</div>
+        <p class="text-sm text-slate-300 leading-relaxed p-4 rounded-xl bg-black/40 border border-white/[0.08]">성적 최하위 3명은 10구 늪지대로 특별교육을 떠나며, 밤 12시부터 2시간 동안 교내 절도·폭력이 합법화됩니다. (살인 금지)</p>
+      `;
+    }
+
+    // ==================== CHARACTERS (DUAL FILTER + MODAL) ====================
+    function setRiskFilter(r) {
+      currentRiskFilter = r;
+      document.querySelectorAll('.risk-btn').forEach(btn => {
+        btn.className = btn.dataset.risk === r
+          ? 'risk-btn px-2.5 py-1 rounded text-xs font-bold bg-white text-slate-950'
+          : 'risk-btn px-2.5 py-1 rounded text-xs font-bold bg-white/[0.05] text-slate-300 hover:bg-white/10';
+      });
+      renderCharacters();
+    }
     function setFactionFilter(fac) {
       currentFaction = fac;
       document.querySelectorAll('.fac-btn').forEach(btn => {
@@ -1220,7 +1140,6 @@
       });
       renderCharacters();
     }
-
     function getRiskBadgeClass(risk) {
       if (risk.includes('SS')) return 'bg-amber-500 text-slate-950';
       if (risk.includes('S')) return 'bg-rose-600 text-white';
@@ -1234,12 +1153,13 @@
       const q = document.getElementById('char-search').value.trim().toLowerCase();
       currentFilteredChars = CHARACTERS.filter(c => {
         const matchFac = currentFaction === 'all' || c.faction === currentFaction;
+        const matchRisk = currentRiskFilter === 'all' || c.risk.split(' ')[0] === currentRiskFilter || (currentRiskFilter === 'A' && c.risk.includes('실제 A'));
         const text = `${c.id} ${c.name} ${c.role} ${c.ability.name} ${c.species} ${c.faction}`.toLowerCase();
-        return matchFac && (!q || text.includes(q));
+        return matchFac && matchRisk && (!q || text.includes(q));
       });
 
       const grid = document.getElementById('char-grid');
-      if (currentFilteredChars.length === 0) {
+      if (!currentFilteredChars.length) {
         grid.innerHTML = `<div class="col-span-full py-16 text-center text-slate-500 text-sm">검색 조건에 맞는 인물이 없습니다.</div>`;
         return;
       }
@@ -1267,19 +1187,24 @@
       }).join('');
     }
 
+    function goToChar(id) {
+      setFactionFilter('all'); setRiskFilter('all');
+      document.getElementById('char-search').value = '';
+      renderCharacters();
+      document.getElementById('characters').scrollIntoView({ behavior: 'smooth' });
+      handleCharacterClick(id);
+    }
+
     function handleCharacterClick(id) {
       const idx = currentFilteredChars.findIndex(c => c.id === id);
       if (idx === -1) return;
       currentModalCharIndex = idx;
-      if (id === 'p0') playLupinHackEffect(() => openCharModal());
-      else openCharModal();
+      if (id === 'p0') playLupinHackEffect(() => openCharModal()); else openCharModal();
     }
 
     function playLupinHackEffect(callback) {
-      const overlay = document.getElementById('hack-overlay');
-      const log = document.getElementById('hack-log');
-      overlay.classList.remove('hidden'); overlay.classList.add('flex');
-      log.innerHTML = '';
+      const overlay = document.getElementById('hack-overlay'), log = document.getElementById('hack-log');
+      overlay.classList.remove('hidden'); overlay.classList.add('flex'); log.innerHTML = '';
       const lines = ['> DETECTING UNAUTHORIZED ACCESS...','> TARGET: STYX_FOUNDER_P0 [LUPIN]','> OVERRIDING ARGOS ENCRYPTION: ████████ 100%','> WARNING: DATA CORRUPTION DETECTED. RENDERING FILE...'];
       let i = 0;
       const timer = setInterval(() => {
@@ -1295,45 +1220,33 @@
       document.body.style.overflow = 'hidden';
       renderModalContent();
     }
-
     function closeCharModal() {
       const modal = document.getElementById('char-modal');
       modal.classList.add('hidden'); modal.classList.remove('flex');
       document.body.style.overflow = '';
     }
-
     function navigateChar(dir) {
-      const len = currentFilteredChars.length;
-      if (!len) return;
+      const len = currentFilteredChars.length; if (!len) return;
       currentModalCharIndex = (currentModalCharIndex + dir + len) % len;
       currentCharMode = 0;
       const nextChar = currentFilteredChars[currentModalCharIndex];
-      if (nextChar.id === 'p0') playLupinHackEffect(() => renderModalContent());
-      else renderModalContent();
+      if (nextChar.id === 'p0') playLupinHackEffect(() => renderModalContent()); else renderModalContent();
     }
-
     function setCharImageMode(code) {
       currentCharMode = code;
       const c = currentFilteredChars[currentModalCharIndex];
-      const img = document.getElementById('modal-char-img');
-      const fallback = document.getElementById('modal-img-fallback');
+      const img = document.getElementById('modal-char-img'), fallback = document.getElementById('modal-img-fallback');
       img.classList.remove('hidden'); fallback.classList.add('hidden');
       img.src = `https://silou.org/B0/${c.id}/${code}.webp`;
       document.getElementById('modal-expr-label').textContent = code === 21 ? '⚔ 전투 모드 (21)' : '🧑 기본 모습 (0)';
       document.getElementById('btn-mode-0').className = code === 0 ? 'flex-1 py-2 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition' : 'flex-1 py-2 rounded-lg text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/15 transition';
       document.getElementById('btn-mode-21').className = code === 21 ? 'flex-1 py-2 rounded-lg text-xs font-bold bg-rose-600 text-white transition' : 'flex-1 py-2 rounded-lg text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/15 transition';
     }
-
     function toggleCharImageClick() { setCharImageMode(currentCharMode === 0 ? 21 : 0); }
-
     function toggleSpoiler() {
-      const box = document.getElementById('secret-content');
-      const btn = document.getElementById('secret-toggle-btn');
-      if (box.classList.contains('spoiler-blur')) {
-        box.classList.remove('spoiler-blur'); box.classList.add('spoiler-revealed'); btn.textContent = '🔒 비밀 다시 가리기';
-      } else {
-        box.classList.add('spoiler-blur'); box.classList.remove('spoiler-revealed'); btn.textContent = '⚠️ 스포일러 주의 — 비밀 열람하기';
-      }
+      const box = document.getElementById('secret-content'), btn = document.getElementById('secret-toggle-btn');
+      if (box.classList.contains('spoiler-blur')) { box.classList.remove('spoiler-blur'); box.classList.add('spoiler-revealed'); btn.textContent = '🔒 비밀 다시 가리기'; }
+      else { box.classList.add('spoiler-blur'); box.classList.remove('spoiler-revealed'); btn.textContent = '⚠️ 스포일러 주의 — 비밀 열람하기'; }
     }
 
     function buildJojoHexSVG(stats) {
@@ -1341,30 +1254,20 @@
       const rankColor = (r) => r === 'SS' ? '#fbbf24' : r === 'S' ? '#f43f5e' : r === 'A' ? '#c084fc' : r === 'B' ? '#38bdf8' : r === 'C' ? '#34d399' : '#94a3b8';
       const cx = 160, cy = 150, maxR = 90, levels = 6;
       const angles = [-90, -30, 30, 90, 150, 210].map(a => (a * Math.PI) / 180);
-
       let rings = '';
-      for (let lv = 1; lv <= levels; lv++) {
-        const r = (maxR / levels) * lv;
-        rings += `<polygon points="${angles.map(ang => `${cx + r * Math.cos(ang)},${cy + r * Math.sin(ang)}`).join(' ')}" fill="none" stroke="${lv === levels ? 'rgba(245,158,11,0.55)' : 'rgba(255,255,255,0.12)'}" stroke-width="${lv === levels ? 1.5 : 1}" />`;
-      }
+      for (let lv = 1; lv <= levels; lv++) { const r = (maxR / levels) * lv; rings += `<polygon points="${angles.map(ang => `${cx + r * Math.cos(ang)},${cy + r * Math.sin(ang)}`).join(' ')}" fill="none" stroke="${lv === levels ? 'rgba(245,158,11,0.55)' : 'rgba(255,255,255,0.12)'}" stroke-width="${lv === levels ? 1.5 : 1}" />`; }
       const ssR = (maxR / levels) * 6.7;
       rings += `<polygon points="${angles.map(ang => `${cx + ssR * Math.cos(ang)},${cy + ssR * Math.sin(ang)}`).join(' ')}" fill="none" stroke="rgba(245,158,11,0.22)" stroke-dasharray="3 3" stroke-width="1" />`;
-
       const axes = angles.map(ang => `<line x1="${cx}" y1="${cy}" x2="${cx + maxR * Math.cos(ang)}" y2="${cy + maxR * Math.sin(ang)}" stroke="rgba(255,255,255,0.18)" stroke-width="1" />`).join('');
       const dataPoints = stats.map((st, idx) => { const r = (maxR / levels) * rankToVal(st[1]); return [cx + r * Math.cos(angles[idx]), cy + r * Math.sin(angles[idx])]; });
       const polyStr = dataPoints.map(p => `${p[0]},${p[1]}`).join(' ');
       const dots = dataPoints.map((p, idx) => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${rankColor(stats[idx][1])}" stroke="#07080d" stroke-width="1.5" />`).join('');
-      const labels = stats.map((st, idx) => {
-        const lr = maxR + 28, lx = cx + lr * Math.cos(angles[idx]), ly = cy + lr * Math.sin(angles[idx]);
-        return `<g transform="translate(${lx}, ${ly})"><text x="0" y="-5" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="600">${st[0]}</text><text x="0" y="12" text-anchor="middle" fill="${rankColor(st[1])}" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">${st[1]}</text></g>`;
-      }).join('');
-
+      const labels = stats.map((st, idx) => { const lr = maxR + 28, lx = cx + lr * Math.cos(angles[idx]), ly = cy + lr * Math.sin(angles[idx]); return `<g transform="translate(${lx}, ${ly})"><text x="0" y="-5" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="600">${st[0]}</text><text x="0" y="12" text-anchor="middle" fill="${rankColor(st[1])}" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">${st[1]}</text></g>`; }).join('');
       return `<svg viewBox="0 0 320 300" class="w-full max-w-[300px] mx-auto drop-shadow-[0_0_15px_rgba(225,29,72,0.2)]"><defs><radialGradient id="jojoGrad" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.55" /><stop offset="100%" stop-color="#e11d48" stop-opacity="0.35" /></radialGradient></defs>${rings}${axes}<polygon points="${polyStr}" fill="url(#jojoGrad)" stroke="#fb7185" stroke-width="2.2" stroke-linejoin="round" />${dots}${labels}</svg>`;
     }
 
     function renderModalContent() {
-      const c = currentFilteredChars[currentModalCharIndex];
-      const isLupin = c.id === 'p0';
+      const c = currentFilteredChars[currentModalCharIndex], isLupin = c.id === 'p0';
       document.getElementById('modal-counter').textContent = `${currentModalCharIndex + 1} / ${currentFilteredChars.length}`;
       document.getElementById('modal-body').innerHTML = `
         <div class="lg:col-span-5 space-y-4">
@@ -1378,10 +1281,7 @@
             <button id="btn-mode-0" onclick="setCharImageMode(0)" class="flex-1 py-2 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition">🧑 기본 (0)</button>
             <button id="btn-mode-21" onclick="setCharImageMode(21)" class="flex-1 py-2 rounded-lg text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/15 transition">⚔ 전투 (21)</button>
           </div>
-          <div class="rounded-xl bg-black/40 border border-white/[0.08] p-4">
-            <div class="flex items-center justify-between mb-1"><span class="text-xs font-mono-code font-bold text-amber-400">PARAMETERS // STAND CHART</span><span class="text-[10px] text-slate-500">E → SS</span></div>
-            ${buildJojoHexSVG(c.stats)}
-          </div>
+          <div class="rounded-xl bg-black/40 border border-white/[0.08] p-4"><div class="flex items-center justify-between mb-1"><span class="text-xs font-mono-code font-bold text-amber-400">PARAMETERS // STAND CHART</span><span class="text-[10px] text-slate-500">E → SS</span></div>${buildJojoHexSVG(c.stats)}</div>
         </div>
         <div class="lg:col-span-7 space-y-5">
           <div class="border-b border-white/10 pb-4 space-y-3">
@@ -1398,40 +1298,14 @@
       `;
     }
 
-    // Global Search
-    function openGlobalSearch() {
-      const m = document.getElementById('search-modal'); m.classList.remove('hidden'); m.classList.add('flex');
-      const inp = document.getElementById('global-search-input'); inp.value = ''; setTimeout(() => inp.focus(), 50); runGlobalSearch();
-    }
-    function closeGlobalSearch() { const m = document.getElementById('search-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    function runGlobalSearch() {
-      const q = document.getElementById('global-search-input').value.trim().toLowerCase();
-      const box = document.getElementById('global-search-results');
-      if (!q) { box.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">검색어를 입력하세요. (예: 루팡, 종로, 블러드케이지, 도서관, !단검, 건도제)</div>`; return; }
-      const results = [];
-      CHARACTERS.forEach(c => { if (`${c.name} ${c.id} ${c.role} ${c.ability.name} ${c.faction}`.toLowerCase().includes(q)) results.push({ cat: '인물', color: 'text-rose-400', title: `${c.name} (${c.id})`, sub: `${c.role} · ${c.ability.name}`, action: () => { closeGlobalSearch(); goToChar(c.id); } }); });
-      SEOUL_DISTRICTS.forEach(d => { if (`${d.name} ${d.zone} ${d.facilities.map(f=>f.n).join(' ')}`.toLowerCase().includes(q)) results.push({ cat: '신서울', color: 'text-cyan-400', title: d.name, sub: d.facilities.map(f=>f.n).join(', '), action: () => { closeGlobalSearch(); goToSection('world', 'seoul'); selectDistrict(d.id); } }); });
-      UNDERCITY_DISTRICTS.forEach(d => { if (`${d.name} ${d.zone} ${d.facilities.map(f=>f.n).join(' ')}`.toLowerCase().includes(q)) results.push({ cat: '언더시티', color: 'text-orange-400', title: d.name, sub: d.facilities.map(f=>f.n).join(', '), action: () => { closeGlobalSearch(); goToSection('world', 'undercity'); selectDistrict(d.id); } }); });
-      STYX_FLOORS.forEach(f => { if (`${f.floor} ${f.title} ${f.tags.join(' ')} ${f.desc}`.toLowerCase().includes(q)) results.push({ cat: '스틱스 시설', color: 'text-amber-300', title: `${f.floor} · ${f.title}`, sub: f.tags.join(', '), action: () => { closeGlobalSearch(); goToSection('styx', 'facilities'); selectStyxFloor(f.floor); } }); });
-      [...FACTIONS_DATA.seoul, ...FACTIONS_DATA.under, ...FACTIONS_DATA.clubs].forEach(fac => { if (`${fac.name} ${fac.tag} ${fac.surface}`.toLowerCase().includes(q)) results.push({ cat: '세력/동아리', color: 'text-purple-400', title: fac.name, sub: fac.tag, action: () => { closeGlobalSearch(); goToSection('directory', 'factions'); } }); });
-      Object.entries(CALENDAR_EVENTS).forEach(([m, list]) => { list.forEach(ev => { if (`${ev.title} ${ev.loc} ${ev.desc}`.toLowerCase().includes(q)) results.push({ cat: '일정', color: 'text-emerald-400', title: `${m}/${ev.day} ${ev.title}`, sub: ev.loc, action: () => { closeGlobalSearch(); goToSection('styx', 'calendar'); renderCalendar(Number(m)); showCalendarEvent(Number(m), ev.day); } }); }); });
-      COMMANDS.forEach(cmd => { if (`${cmd.title} ${cmd.triggers.join(' ')} ${cmd.desc}`.toLowerCase().includes(q)) results.push({ cat: '명령어', color: 'text-cyan-300', title: cmd.title, sub: cmd.triggers.join(', '), action: () => { closeGlobalSearch(); switchMainTab('guide'); } }); });
-      if (!results.length) { box.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">일치하는 결과가 없습니다.</div>`; return; }
-      window._searchActions = results.map(r => r.action);
-      box.innerHTML = results.slice(0, 20).map((r, i) => `<button onclick="window._searchActions[${i}]()" class="w-full text-left p-3 rounded-xl bg-white/[0.04] hover:bg-white/10 border border-white/5 flex items-center justify-between gap-3 transition"><div class="min-w-0"><div class="text-sm font-semibold text-white truncate">${r.title}</div><div class="text-xs text-slate-400 truncate">${r.sub}</div></div><span class="px-2 py-0.5 rounded bg-black/60 text-[10px] font-mono-code font-semibold ${r.color} shrink-0">${r.cat}</span></button>`).join('');
-    }
-
-    // Terminal & Commands
+    // ==================== TERMINAL & COMMANDS ====================
     function switchTermSub(sub) {
       document.querySelectorAll('.term-sub-panel').forEach(el => el.classList.add('hidden'));
       document.getElementById(`tsub-${sub}`).classList.remove('hidden');
       document.querySelectorAll('.term-sub-btn').forEach(btn => {
-        btn.className = btn.dataset.tsub === sub
-          ? 'term-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-cyan-500 text-slate-950 transition'
-          : 'term-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10 transition';
+        btn.className = btn.dataset.tsub === sub ? 'term-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-950' : 'term-sub-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] text-slate-300 hover:bg-white/10';
       });
     }
-
     function renderMarketPreview(zoneFilter) {
       const items = MARKET_SAMPLES.filter(m => zoneFilter === 'all' || m.zone === zoneFilter);
       const trustCls = { '안전': 'text-emerald-400 bg-emerald-500/15', '보통': 'text-amber-300 bg-amber-500/15', '주의': 'text-rose-400 bg-rose-500/15' };
@@ -1444,7 +1318,6 @@
         </div>
       `).join('');
     }
-
     function renderDarkweb(type) {
       document.getElementById('dw-btn-stx').className = type === 'stx' ? 'px-3 py-1.5 rounded-lg bg-purple-600 text-white font-semibold' : 'px-3 py-1.5 rounded-lg bg-white/10 text-slate-300 font-semibold';
       document.getElementById('dw-btn-net').className = type === 'net' ? 'px-3 py-1.5 rounded-lg bg-purple-600 text-white font-semibold' : 'px-3 py-1.5 rounded-lg bg-white/10 text-slate-300 font-semibold';
@@ -1455,15 +1328,13 @@
         </div>
       `).join('');
     }
-
     function rotateRadio() {
       const pair = RADIO_SAMPLES[radioIndex % RADIO_SAMPLES.length]; radioIndex++;
       document.getElementById('radio-preview-box').innerHTML = `<div class="text-emerald-300">${pair[0]}</div><div class="text-amber-300 pt-1.5 border-t border-white/10">${pair[1]}</div>`;
     }
-
     function renderCommands() {
       const colorMap = { rose: 'border-rose-500/30 text-rose-300 bg-rose-500/10', amber: 'border-amber-500/30 text-amber-300 bg-amber-500/10', purple: 'border-purple-500/30 text-purple-300 bg-purple-500/10', cyan: 'border-cyan-500/30 text-cyan-300 bg-cyan-500/10', emerald: 'border-emerald-500/30 text-emerald-300 bg-emerald-500/10' };
-      document.getElementById('commands-grid').innerHTML = COMMANDS.map(cmd => `
+      document.getElementById('tsub-commands').innerHTML = COMMANDS.map(cmd => `
         <div class="rounded-2xl bg-[#0d1017] border border-white/[0.08] p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-2.5"><div class="flex items-center justify-between gap-2"><span class="px-2.5 py-0.5 rounded text-[11px] font-mono-code font-semibold border ${colorMap[cmd.color]}">${cmd.badge}</span><div class="flex flex-wrap gap-1">${cmd.triggers.map(t => `<code class="px-2 py-0.5 rounded bg-black/60 text-xs font-mono-code text-slate-300 border border-white/10">${t}</code>`).join('')}</div></div><h4 class="text-lg font-bold text-white">${cmd.title}</h4><p class="text-xs text-slate-400 leading-relaxed">${cmd.desc}</p></div>
           <div class="space-y-2 pt-3 border-t border-white/[0.08]">
@@ -1473,9 +1344,47 @@
         </div>
       `).join('');
     }
-
     function copyToClipboard(text) { navigator.clipboard.writeText(text).then(() => showToast('클립보드에 복사되었습니다!')); }
 
+    // ==================== GLOBAL SEARCH ====================
+    function openGlobalSearch() {
+      const m = document.getElementById('search-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+      const inp = document.getElementById('global-search-input'); inp.value = ''; setTimeout(() => inp.focus(), 50); runGlobalSearch();
+    }
+    function closeGlobalSearch() { const m = document.getElementById('search-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function runGlobalSearch() {
+      const q = document.getElementById('global-search-input').value.trim().toLowerCase();
+      const box = document.getElementById('global-search-results');
+      if (!q) { box.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">검색어를 입력하세요. (예: 루팡, 종로, 블러드케이지, 도서관, !단검, 건도제)</div>`; return; }
+      const results = [];
+      CHARACTERS.forEach(c => { if (`${c.name} ${c.id} ${c.role} ${c.ability.name} ${c.faction}`.toLowerCase().includes(q)) results.push({ cat: '인물', color: 'text-rose-400', title: `${c.name} (${c.id})`, sub: `${c.role} · ${c.ability.name}`, action: () => { closeGlobalSearch(); goToChar(c.id); } }); });
+      SEOUL_DISTRICTS.forEach(d => { if (`${d.name} ${d.zone} ${d.facilities.map(f=>f.n).join(' ')}`.toLowerCase().includes(q)) results.push({ cat: '신서울', color: 'text-cyan-400', title: d.name, sub: d.facilities.map(f=>f.n).join(', '), action: () => { closeGlobalSearch(); switchAtlasTab('seoul'); selectDistrict(d.id); document.getElementById('atlas').scrollIntoView({behavior:'smooth'}); } }); });
+      UNDERCITY_DISTRICTS.forEach(d => { if (`${d.name} ${d.zone} ${d.facilities.map(f=>f.n).join(' ')}`.toLowerCase().includes(q)) results.push({ cat: '언더시티', color: 'text-orange-400', title: d.name, sub: d.facilities.map(f=>f.n).join(', '), action: () => { closeGlobalSearch(); switchAtlasTab('undercity'); selectDistrict(d.id); document.getElementById('atlas').scrollIntoView({behavior:'smooth'}); } }); });
+      STYX_FLOORS.forEach(f => { if (`${f.floor} ${f.title} ${f.tags.join(' ')} ${f.desc}`.toLowerCase().includes(q)) results.push({ cat: '스틱스 시설', color: 'text-amber-300', title: `${f.floor} · ${f.title}`, sub: f.tags.join(', '), action: () => { closeGlobalSearch(); switchStyxSub('facilities'); selectStyxFloor(f.floor); document.getElementById('styx').scrollIntoView({behavior:'smooth'}); } }); });
+      [...FACTIONS_DATA.seoul, ...FACTIONS_DATA.under, ...FACTIONS_DATA.clubs].forEach(fac => { if (`${fac.name} ${fac.tag} ${fac.surface}`.toLowerCase().includes(q)) results.push({ cat: '세력/동아리', color: 'text-purple-400', title: fac.name, sub: fac.tag, action: () => { closeGlobalSearch(); switchAtlasTab('factions'); document.getElementById('atlas').scrollIntoView({behavior:'smooth'}); } }); });
+      Object.entries(CALENDAR_EVENTS).forEach(([m, list]) => { list.forEach(ev => { if (`${ev.title} ${ev.loc} ${ev.desc}`.toLowerCase().includes(q)) results.push({ cat: '일정', color: 'text-emerald-400', title: `${m}/${ev.day} ${ev.title}`, sub: ev.loc, action: () => { closeGlobalSearch(); switchStyxSub('calendar'); renderCalendar(Number(m)); showCalendarEvent(Number(m), ev.day); document.getElementById('styx').scrollIntoView({behavior:'smooth'}); } }); }); });
+      COMMANDS.forEach(cmd => { if (`${cmd.title} ${cmd.triggers.join(' ')} ${cmd.desc}`.toLowerCase().includes(q)) results.push({ cat: '명령어', color: 'text-cyan-300', title: cmd.title, sub: cmd.triggers.join(', '), action: () => { closeGlobalSearch(); switchTermSub('commands'); document.getElementById('terminal').scrollIntoView({behavior:'smooth'}); } }); });
+      if (!results.length) { box.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">일치하는 결과가 없습니다.</div>`; return; }
+      window._searchActions = results.map(r => r.action);
+      box.innerHTML = results.slice(0, 20).map((r, i) => `<button onclick="window._searchActions[${i}]()" class="w-full text-left p-3 rounded-xl bg-white/[0.04] hover:bg-white/10 border border-white/5 flex items-center justify-between gap-3 transition"><div class="min-w-0"><div class="text-sm font-semibold text-white truncate">${r.title}</div><div class="text-xs text-slate-400 truncate">${r.sub}</div></div><span class="px-2 py-0.5 rounded bg-black/60 text-[10px] font-mono-code font-semibold ${r.color} shrink-0">${r.cat}</span></button>`).join('');
+    }
+
+    // ==================== SCROLL SPY FOR NAV ====================
+    const sectionIds = ['hero','world','atlas','guide','start','styx','characters','terminal'];
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          document.querySelectorAll('.mob-nav-link').forEach(a => {
+            const match = a.getAttribute('href') === `#${id}` || (id === 'start' && a.getAttribute('href') === '#guide') || (id === 'world' && a.getAttribute('href') === '#atlas');
+            a.className = match ? 'mob-nav-link flex flex-col items-center justify-center py-1 rounded-lg text-white bg-rose-600/20' : 'mob-nav-link flex flex-col items-center justify-center py-1 rounded-lg text-slate-400';
+          });
+        }
+      });
+    }, { rootMargin: '-30% 0px -55% 0px' });
+    sectionIds.forEach(id => { const el = document.getElementById(id); if (el) observer.observe(el); });
+
+    // Keyboard & Backdrop Listeners
     document.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openGlobalSearch(); return; }
       if (!document.getElementById('search-modal').classList.contains('hidden')) { if (e.key === 'Escape') closeGlobalSearch(); return; }
@@ -1488,18 +1397,19 @@
     document.getElementById('char-modal').addEventListener('click', (e) => { if (e.target.id === 'char-modal') closeCharModal(); });
     document.getElementById('search-modal').addEventListener('click', (e) => { if (e.target.id === 'search-modal') closeGlobalSearch(); });
 
-    renderHomeThreat('D');
-    renderHomeFactions();
-    switchWorldSub('seoul');
+    // Init
+    switchAtlasTab('seoul');
+    renderFactions();
+    renderGuideFaq();
+    initPersonaBuilder();
     renderStyxFloorPills();
     renderStyxFloorDetail('6F');
     renderCalendar(3);
-    renderFactions();
     renderCharacters();
+    renderCommands();
     renderMarketPreview('all');
     renderDarkweb('stx');
     rotateRadio();
-    renderCommands();
   </script>
 </body>
 </html>
